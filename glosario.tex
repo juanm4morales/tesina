@@ -36,13 +36,13 @@
 }
 
 \newglossaryentry{accion}{
-    name={$a_i, A_t$ (acción)},
-    description={Decisión ejecutada por un agente. En formulaciones temporales, $A_t$ denota la variable aleatoria de acción en el paso $t$; en entornos multiagente, $a_i$ representa la acción local del agente $i$ y $\mathbf{a} = (a_1, \dots, a_n)$ la acción conjunta. En el control semafórico corresponde a la fase asignada a la intersección}
+    name={$a_i, A_t, a_t$ (acción)},
+    description={Decisión ejecutada por un agente. En formulaciones temporales, $A_t$ denota la variable aleatoria de acción en el paso $t$ y $a_t$ su valor muestreado; en entornos multiagente, $a_i$ representa la acción local del agente $i$ y $\mathbf{a} = (a_1, \dots, a_n)$ la acción conjunta. En el control semafórico corresponde a la fase asignada a la intersección}
 }
 
 \newglossaryentry{recompensa_t}{
-    name={$r_t$ (recompensa)},
-    description={Señal escalar recibida en el paso temporal $t$ después de ejecutar una acción. Se utiliza para orientar la actualización de la política o de la función de valor}
+    name={$R_{t+1}, r_{t+1}$ (recompensa)},
+    description={Señal escalar recibida tras ejecutar una acción en el paso temporal $t$; $R_{t+1}$ es la variable aleatoria y $r_{t+1}$ su valor muestreado. Se utiliza para orientar la actualización de la política o de la función de valor}
 }
 
 \newglossaryentry{gamma}{
@@ -77,12 +77,7 @@
 
 \newglossaryentry{tasa_aprendizaje_alpha}{
     name={$\alpha$ (tasa de aprendizaje)},
-    description={Paso de actualización que regula la magnitud del ajuste de los parámetros o valores en cada iteración de aprendizaje. En arquitecturas actor--crítico se especializa mediante subíndices, tales como $\alpha_\theta$ para la red del actor y $\alpha_\phi$ (o $\eta$) para el crítico}
-}
-
-\newglossaryentry{tasa_aprendizaje_eta}{
-    name={$\eta$ (tasa del optimizador)},
-    description={Tamaño de paso empleado por el optimizador en la actualización de parámetros mediante descenso de gradiente}
+    description={Paso de actualización que regula la magnitud del ajuste de los parámetros o valores en cada iteración de aprendizaje. En arquitecturas actor--crítico se especializa mediante subíndices, tales como $\alpha_\theta$ para la red del actor y $\alpha_\phi$ para el crítico}
 }
 
 \newglossaryentry{epsilon_exploracion}{
@@ -178,7 +173,7 @@
 }
 
 \newglossaryentry{checkpoint}{
-    name={\textit{checkpoint}},
+    name={\textit{Checkpoint}},
     text={\textit{checkpoint}},
     plural={\textit{checkpoints}},
     description={Archivo que guarda los parámetros del modelo y, si está implementado, el estado del entrenamiento en una iteración intermedia o final. Puede utilizarse para reanudar o evaluar desde ese punto. Su existencia no demuestra que el ensayo esté completo ni que sus resultados sean admisibles}
@@ -215,12 +210,12 @@
 }
 
 \newglossaryentry{valor_objetivo_vt}{
-    name={$R_t^{\text{target}}$ (retorno objetivo)},
+    name={$\hat{G}_t$ (retorno objetivo)},
     description={Estimación de retorno utilizada como referencia para ajustar la predicción de valor del crítico en el instante $t$}
 }
 
 \newglossaryentry{entropia_politica}{
-    name={$S[\pi_\theta]$ (entropía de la política)},
+    name={$\mathcal{H}[\pi_\theta]$ (entropía de la política)},
     description={Medida de la dispersión de la distribución de acciones de la política; su inclusión en el objetivo favorece la exploración}
 }
 
@@ -235,7 +230,7 @@
 }
 
 \newglossaryentry{rho_coop}{
-    name={$\rho_{\mathrm{coop}}$ (ponderación cooperativa)},
+    name={$\omega_{\mathrm{coop}}$ (ponderación cooperativa)},
     description={Coeficiente en $[0,1)$ que pondera la combinación entre la recompensa local de una intersección y la señal promedio de sus vecinos topológicos; los dominios de búsqueda pueden restringirlo a un intervalo menor}
 }
 
@@ -245,8 +240,8 @@
 }
 
 \newglossaryentry{gini_wait}{
-    name={$G_{\text{wait}}$ (coeficiente de Gini de esperas)},
-    description={Índice adimensional entre 0 y $(N-1)/N$ para $N$ agentes que cuantifica la desigualdad entre las medias temporales de espera por controlador semafórico; no describe la distribución entre vehículos}
+    name={$\mathrm{Gini}_{\mathrm{esp}}$ (coeficiente de Gini de esperas)},
+    description={Índice adimensional entre 0 y $(n-1)/n$ para $n$ agentes que cuantifica la desigualdad entre las medias temporales de espera por controlador semafórico; no describe la distribución entre vehículos}
 }
 
 \newglossaryentry{recompensa}{
@@ -431,7 +426,7 @@
 }
 
 \newglossaryentry{numero_acciones}{
-    name={$K_i$ (número de acciones)},
+    name={$|\mathcal{A}_i|$ (número de acciones)},
     description={Número de fases verdes seleccionables por el agente $i$. Las restricciones temporales pueden reducir el subconjunto admisible en cada decisión}
 }
 
@@ -441,18 +436,18 @@
 }
 
 \newglossaryentry{espera_interseccion}{
-    name={$W_i^{(t)}$ (espera atribuida a la intersección)},
+    name={$W_{i,t}$ (espera atribuida a la intersección)},
     description={Suma de las esperas atribuidas a los carriles controlados por el agente $i$ en el paso de decisión $t$, en veh·s. Se utiliza en la observación vecinal y en las diferencias de espera de la recompensa. Depende de la memoria temporal finita de SUMO y no equivale a la espera total por viaje de TripInfo}
 }
 
 \newglossaryentry{desfase_semaforico}{
-    name={desfase semafórico},
+    name={Desfase semafórico},
     text={desfase},
     plural={desfases},
     description={Relación temporal entre un punto de referencia de un programa semafórico local y el reloj común de coordinación}
 }
 \newglossaryentry{pendientes_ingreso}{
-    name={vehículos pendientes de ingreso},
+    name={Vehículos pendientes de ingreso},
     text={vehículo pendiente de ingreso},
     plural={vehículos pendientes de ingreso},
     description={Vehículos cuya salida programada ya corresponde, pero que todavía no han podido insertarse en la red vial; se distinguen de los vehículos retenidos dentro de ella}

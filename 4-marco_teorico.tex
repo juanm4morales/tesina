@@ -34,7 +34,7 @@ La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en un
     % Panel único: los ocho carriles de entrada numerados 1-8 en sentido
     % antihorario desde el norte; las flechas, sin rótulos, muestran los movimientos.
     \begin{tikzpicture}[
-            x=1.45cm, y=1.45cm, >=Stealth, font=\sffamily\small,
+            x=1.45cm, y=1.45cm, >=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont,
             calzada/.style={fill=black!8, draw=none},
             calzadaCruce/.style={fill=black!13, draw=none},
             borde/.style={draw=black!50, line width=1.2pt},
@@ -43,7 +43,7 @@ La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en un
             mov/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=azulDer},
             movA/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=violetaDer},
             movB/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=naranjaDer},
-            num/.style={circle, fill=white, draw=black!45, line width=0.8pt, inner sep=0pt, minimum size=26pt, font=\bfseries\large, text=black},
+            num/.style={circle, fill=white, draw=black!45, line width=0.8pt, inner sep=0pt, minimum size=26pt, font=\sffamily\fontsize{10.5}{12}\selectfont\bfseries, text=black},
             peaton/.style={{Stealth[length=11pt,width=8pt]}-{Stealth[length=11pt,width=8pt]}, draw=black!45, line width=1.6pt, dash pattern=on 8pt off 5.5pt, line cap=round},
         ]
             % Calzada de los accesos y plano diferenciado del interior del cruce
@@ -111,7 +111,7 @@ La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en un
             \node[num] at ( 3.30, 1.725) {8};
             % Orientación
             \draw[-{Stealth[length=8pt,width=6pt]}, black!38, line width=1.0pt] (4.85,3.85) -- (4.85,4.55);
-            \node[font=\normalsize\bfseries, black!45] at (4.85,3.60) {N};
+            \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, black!45] at (4.85,3.60) {N};
         \end{tikzpicture}}
     \caption[Movimientos vehiculares y trayectorias peatonales sobre los carriles numerados de una intersección de cuatro accesos]{Movimientos vehiculares y trayectorias peatonales en una intersección de cuatro accesos con circulación por la derecha. La numeración de los carriles de entrada comienza en el carril interior del acceso norte y avanza en sentido antihorario.}
     \label{fig:movimientos_fases_interseccion}
@@ -121,7 +121,7 @@ La Figura \ref{fig:conflictos_interseccion} presenta tres formas esquemáticas d
 
 \begin{figure}[htp]
     \centering
-    \begin{tikzpicture}[>=Stealth, thick, font=\sffamily\small, scale=0.9, transform shape]
+    \begin{tikzpicture}[>=Stealth, thick, font=\sffamily\fontsize{9.5}{11.5}\selectfont, scale=0.9]
         % Cruce
         \draw[->, colConflicto] (0, 0) -- (2, 0);
         \draw[->, colConflicto] (1, 1) -- (1, -1);
@@ -142,7 +142,7 @@ La Figura \ref{fig:conflictos_interseccion} presenta tres formas esquemáticas d
 
         % Leyenda: el punto de conflicto no se identifica solo por color.
         \filldraw[colConflicto] (3.70,-2.15) circle (0.1);
-        \node[anchor=west, font=\sffamily\small] at (3.88,-2.15) {Punto de conflicto};
+        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (3.88,-2.15) {Punto de conflicto};
     \end{tikzpicture}
     \caption{Representación esquemática de movimientos vehiculares y puntos de conflicto en una intersección semaforizada.}
     \label{fig:conflictos_interseccion}
@@ -202,12 +202,12 @@ La Figura \ref{fig:variables_microscopicas} complementa estas definiciones con l
 
 \begin{figure}[!htbp]
     \centering
-    \begin{tikzpicture}[>=Stealth, font=\sffamily\small, x=0.82cm, y=0.82cm,
+    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont, x=0.82cm, y=0.82cm,
         guiaEsp/.style={densely dashed, draw=colSeparacionEsp!85!black, line width=0.75pt},
         guiaTmp/.style={densely dashed, draw=colSeparacionTmp!85!black, line width=0.75pt},
         cotaEsp/.style={<->, draw=colSeparacionEsp!85!black, line width=1.05pt},
         cotaTmp/.style={<->, draw=colSeparacionTmp!85!black, line width=1.05pt},
-        rotulo/.style={font=\footnotesize\sffamily, inner sep=1pt}]
+        rotulo/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt}]
         % Eje de la calle
         \fill[black!4] (0.5,-0.08) rectangle (12.5,1.48);
         \draw[black!55, line width=0.8pt] (0.5,0) -- (12.5,0);
@@ -241,13 +241,13 @@ La Figura \ref{fig:variables_microscopicas} complementa estas definiciones con l
         \draw[cotaEsp] (2,-0.55) -- node[midway, above=2pt, rotulo] {largo $l$} (4,-0.55);
         \draw[cotaEsp] (4,-1.02) -- node[midway, above=2pt, rotulo] {separación libre $e$} (8,-1.02);
         \draw[cotaEsp] (4,-1.48) -- node[midway, below=2pt, rotulo] {espaciamiento $s$} (10,-1.48);
-    \node[anchor=east, font=\bfseries\footnotesize, text=colSeparacionEsp!80!black] at (1.65,-1.02) {Espacio (metros)};
+    \node[anchor=east, font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, text=colSeparacionEsp!80!black] at (1.65,-1.02) {Espacio (metros)};
 
         % Cotas Tiempo (Arriba)
         \draw[cotaTmp] (2,1.72) -- node[midway, above=2pt, rotulo] {avance $\beta$} (4,1.72);
         \draw[cotaTmp] (4,2.30) -- node[midway, above=2pt, rotulo] {brecha $g$} (8,2.30);
         \draw[cotaTmp] (4,2.88) -- node[midway, above=2pt, rotulo] {intervalo $h$} (10,2.88);
-        \node[anchor=east, font=\bfseries\footnotesize, text=colSeparacionTmp!80!black] at (1.65,2.30) {Tiempo (segundos)};
+        \node[anchor=east, font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, text=colSeparacionTmp!80!black] at (1.65,2.30) {Tiempo (segundos)};
     \end{tikzpicture}
     \caption{Relaciones temporales y espaciales entre vehículos consecutivos de una corriente de tránsito: intervalo ($h$) y espaciamiento ($s$).}
     \label{fig:variables_microscopicas}
@@ -294,7 +294,7 @@ En esta tesina, la limitación de los modelos analíticos motiva el uso de simul
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[font=\sffamily\small]
+\begin{tikzpicture}[font=\sffamily\fontsize{9.5}{11.5}\selectfont]
 \begin{axis}[
   width=0.78\textwidth,
   height=5.5cm,
@@ -304,8 +304,9 @@ En esta tesina, la limitación de los modelos analíticos motiva el uso de simul
   ymin=0, ymax=1.25,
   xtick={0,1,2,3,4,5},
   ytick={0,0.25,0.50,0.75,1.00,1.25},
-  yticklabel style={/pgf/number format/use comma},
-  legend style={at={(0.97,0.97)}, anchor=north east, font=\sffamily\footnotesize},
+  xticklabel style={font=\sffamily\fontsize{8.5}{10}\selectfont},
+  yticklabel style={/pgf/number format/use comma, font=\sffamily\fontsize{8.5}{10}\selectfont},
+  legend style={at={(0.97,0.97)}, anchor=north east, font=\sffamily\fontsize{8.5}{10}\selectfont},
   axis lines=left,
   every axis plot/.append style={line width=1.5pt}
 ]
@@ -323,7 +324,7 @@ En esta tesina, la limitación de los modelos analíticos motiva el uso de simul
 
   %% Línea vertical en h_min
   \draw[dotted, thick, gray] (axis cs:0.8,0) -- (axis cs:0.8,0.55)
-    node[above, font=\footnotesize, black] {$h_{\min}$};
+    node[above, font=\sffamily\fontsize{8.5}{10}\selectfont, black] {$h_{\min}$};
 \end{axis}
 \end{tikzpicture}
 \caption{Comparación esquemática de distribuciones de intervalos temporales entre vehículos en flujo libre y en una corriente con formación de agrupamientos vehiculares. Las curvas representan situaciones conceptuales y no una distribución empírica particular.}
@@ -348,7 +349,9 @@ Desde el punto de vista operativo, la capacidad de descarga de un acceso semafor
 
 \begin{figure}[!htbp]
     \centering
-    \begin{tikzpicture}[font=\sffamily\small, >=Stealth]
+    \begingroup
+    \setstretch{1}
+    \begin{tikzpicture}[font=\sffamily\fontsize{9.5}{11.5}\selectfont, >=Stealth]
     % Ejes
     \draw[->, thick, gray] (0,0) -- (10,0) node[right, text=black] {Tiempo (segundos)};
     \draw[->, thick, gray] (0,0) -- (0,5) node[above, text=black, rotate=90, anchor=south, yshift=1ex, xshift=-2em] {Flujo (vehículos por hora)};
@@ -369,7 +372,7 @@ Desde el punto de vista operativo, la capacidad de descarga de un acceso semafor
 
     % Etiquetas
     \draw[dashed, gray] (2.3, 4.0) -- (0, 4.0);
-    \node[above, font=\footnotesize] at (0.45, 4.0) {$q_{\max}$};
+    \node[above, font=\sffamily\fontsize{8.5}{10}\selectfont] at (0.45, 4.0) {$q_{\max}$};
     \node[align=center] at (4.9, 4.65) {Operación a flujo\\ de saturación};
 
     \draw[<->] (1.5, 4.25) -- (2.3, 4.25) node[midway, above=2pt] {Pérdida inicial ($l_1$)};
@@ -380,6 +383,7 @@ Desde el punto de vista operativo, la capacidad de descarga de un acceso semafor
     \draw[dashed, gray] (8.5, 0) -- (8.5, 3.55);
     \draw[dashed, gray] (8.8, 0) -- (8.8, 3.55);
     \end{tikzpicture}
+    \endgroup
     \caption{Distribución temporal de la tasa de descarga y pérdidas asociadas durante un intervalo de verde en una aproximación semaforizada.}
 \label{fig:verde_efectivo}
 \end{figure}
@@ -434,7 +438,7 @@ En este trabajo final de carrera \acrshort{acr-sumo} constituye el entorno opera
     \centering
     \begin{tikzpicture}[
         scale=0.86,
-        font=\sffamily\small,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         >=Stealth,
         roadAsphalt/.style={fill=black!75, draw=black!90, line width=1.4pt},
         stopLine/.style={draw=white, line width=2.5pt},
@@ -467,27 +471,27 @@ En este trabajo final de carrera \acrshort{acr-sumo} constituye el entorno opera
 
         % 3. ETIQUETAS DE CARRILES Y SENTIDOS DE CIRCULACIÓN (Manejo por la Derecha / Argentina)
         % Acceso Oeste (y < 0 es L_in ingresando al Este; y > 0 es L_out saliendo al Oeste)
-        \node[font=\small\bfseries, colEntorno] at (-3.2, -0.65) {$L_{\text{in}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno] at (-3.2, -0.65) {$L_{\text{in}}$};
         \draw[->, colEntorno, line width=1.2pt] (-4.0, -0.25) -- (-2.4, -0.25);
-        \node[font=\small\bfseries, white] at (-3.2, 0.65) {$L_{\text{out}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white] at (-3.2, 0.65) {$L_{\text{out}}$};
         \draw[<-, white, line width=1.2pt] (-4.0, 0.25) -- (-2.4, 0.25);
 
         % Acceso Este (y > 0 es L_in ingresando al Oeste; y < 0 es L_out saliendo al Este)
-        \node[font=\small\bfseries, colEntorno] at (3.2, 0.65) {$L_{\text{in}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno] at (3.2, 0.65) {$L_{\text{in}}$};
         \draw[<-, colEntorno, line width=1.2pt] (2.4, 0.25) -- (4.0, 0.25);
-        \node[font=\small\bfseries, white] at (3.2, -0.65) {$L_{\text{out}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white] at (3.2, -0.65) {$L_{\text{out}}$};
         \draw[->, white, line width=1.2pt] (2.4, -0.25) -- (4.0, -0.25);
 
         % Acceso Norte (x < 0 es L_in ingresando al Sur; x > 0 es L_out saliendo al Norte)
-        \node[font=\small\bfseries, colEntorno, rotate=-90] at (-0.65, 3.0) {$L_{\text{in}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno, rotate=-90] at (-0.65, 3.0) {$L_{\text{in}}$};
         \draw[->, colEntorno, line width=1.2pt] (-0.25, 3.8) -- (-0.25, 2.2);
-        \node[font=\small\bfseries, white, rotate=-90] at (0.65, 3.0) {$L_{\text{out}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white, rotate=-90] at (0.65, 3.0) {$L_{\text{out}}$};
         \draw[<-, white, line width=1.2pt] (0.25, 3.8) -- (0.25, 2.2);
 
         % Acceso Sur (x > 0 es L_in ingresando al Norte; x < 0 es L_out saliendo al Sur)
-        \node[font=\small\bfseries, colEntorno, rotate=90] at (0.65, -3.0) {$L_{\text{in}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno, rotate=90] at (0.65, -3.0) {$L_{\text{in}}$};
         \draw[->, colEntorno, line width=1.2pt] (0.25, -3.8) -- (0.25, -2.2);
-        \node[font=\small\bfseries, white, rotate=90] at (-0.65, -3.0) {$L_{\text{out}}$};
+        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white, rotate=90] at (-0.65, -3.0) {$L_{\text{out}}$};
         \draw[<-, white, line width=1.2pt] (-0.25, -3.8) -- (-0.25, -2.2);
 
         % Conexiones representadas en una fase con prioridad para el eje horizontal.
@@ -501,10 +505,10 @@ En este trabajo final de carrera \acrshort{acr-sumo} constituye el entorno opera
         % 5. LEYENDA AL PIE: los dos estados de señal de la fase ilustrada, centrada
         \begin{scope}[shift={(0, -5.75)}]
             \draw[linkStraight] (-3.85, 0.43) -- (-3.05, 0.43);
-            \node[anchor=west, font=\scriptsize] at (-2.95, 0.43) {Verde prioritario (\textbf{G})};
+            \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (-2.95, 0.43) {Verde prioritario (\textbf{G})};
 
             \draw[linkLeft] (1.75, 0.43) -- (2.55, 0.43);
-            \node[anchor=west, font=\scriptsize] at (2.65, 0.43) {Rojo (\textbf{r})};
+            \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (2.65, 0.43) {Rojo (\textbf{r})};
         \end{scope}
     \end{tikzpicture}
     \caption{Esquema conceptual de carriles y conexiones de una intersección semaforizada bajo circulación por la derecha.}
@@ -578,13 +582,15 @@ El marco matemático estándar para estudiar problemas de aprendizaje por refuer
 
 \begin{figure}[!htbp]
     \centering
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
         bloque/.style={rectangle, rounded corners=5pt, thick, align=center,
-            minimum width=4.0cm, minimum height=1.2cm, font=\sffamily\small},
+            minimum width=4.0cm, minimum height=1.2cm, font=\sffamily\fontsize{10}{12}\selectfont},
         bloqueAgente/.style={bloque, draw=colAgente!70!black, fill=colAgente!20},
         bloqueEntorno/.style={bloque, draw=colEntorno!70!black, fill=colEntorno!20},
         flecha/.style={-{Stealth[length=6pt]}, thick, line cap=round},
-        etiqueta/.style={font=\sffamily\footnotesize, inner sep=1pt, align=center}
+        etiqueta/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt, align=center}
     ]
         \node[bloqueAgente] (agente) at (0, 1.5) {\textbf{Agente}\\pol\'{i}tica $\pi$};
         \node[bloqueEntorno] (entorno) at (0, -1.5) {\textbf{Entorno}\\din\'{a}mica $p(s', r \mid s, a)$};
@@ -597,8 +603,9 @@ El marco matemático estándar para estudiar problemas de aprendizaje por refuer
         % texto se superponga con la flecha de retorno del entorno.
         \node[etiqueta, anchor=east] at (-2.25, -2.20) {Estado y recompensa\\$S_{t+1},\ R_{t+1}$};
 
-        \node[font=\sffamily\footnotesize, text=black!70] at (0, 0) {interacci\'{o}n en pasos discretos};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!70] at (0, 0) {interacci\'{o}n en pasos discretos};
     \end{tikzpicture}
+    \endgroup
     \caption{Interacción agente-entorno en un proceso de decisión de Markov.}
     \label{fig:agent_env_interaction}
 \end{figure}
@@ -610,7 +617,7 @@ La dinámica del entorno queda definida por la función $p(s', r \mid s, a)$, qu
     p(s', r \mid s, a) \doteq \Pr\{S_{t+1} = s', R_{t+1} = r \mid S_t = s, A_t = a\}.
     \label{eq:dinamica_mdp}
 \end{equation}
-En esta formulación, $S_t \in \mathcal{S}$ y $A_t \in \mathcal{A}$ denotan el estado y la acción en el instante $t$, mientras que $S_{t+1} \in \mathcal{S}$ y $R_{t+1} \in \mathbb{R}$ representan el estado sucesor y la recompensa escalar devueltos por el entorno. Si bien conceptualmente el estado comprende toda la información necesaria para determinar la dinámica, en el control semafórico el agente suele disponer de observaciones locales de tránsito que constituyen una representación parcial de dicho estado.
+En esta formulación, $S_t \in \mathcal{S}$ y $A_t \in \mathcal{A}$ denotan el estado y la acción en el instante $t$, mientras que $S_{t+1} \in \mathcal{S}$ y $R_{t+1} \in \mathbb{R}$ representan el estado sucesor y la recompensa escalar devueltos por el entorno. En esta tesina las mayúsculas ($S_t$, $A_t$, $R_{t+1}$) designan variables aleatorias y se usan en las definiciones. En las reglas de actualización, las pérdidas, los objetivos, los algoritmos y las figuras de entrenamiento se escriben en minúscula ($s_t$, $a_t$, $r_{t+1}$) los valores concretos muestreados de esas variables. Si bien conceptualmente el estado comprende toda la información necesaria para determinar la dinámica, en el control semafórico el agente suele disponer de observaciones locales de tránsito que constituyen una representación parcial de dicho estado.
 
 Una \gls{transicion_aprendizaje} registra el estado y la acción de un paso, junto con la recompensa y el estado siguiente. El proceso satisface la propiedad de Markov si la distribución condicional del próximo estado y recompensa depende exclusivamente del estado y la acción presentes, no de las transiciones previas \cite{suttonRL}.
 
@@ -679,7 +686,7 @@ La Figura \ref{fig:metodo_basado_valor} muestra cómo se elige una fase a partir
 
         \filldraw[fill=colAgente!14, draw=colAgente!70!black, line width=0.8pt, rounded corners=2pt] (4.60, -0.35) rectangle (8.50, 0.23);
         \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (4.76, -0.06) {Fase 2};
-        \node[anchor=east] at (8.34, -0.06) {\textbf{$-4{,}2$} {\scriptsize(máximo)}};
+        \node[anchor=east] at (8.34, -0.06) {\textbf{$-4{,}2$} {\sffamily\fontsize{8.5}{10}\selectfont(máximo)}};
 
         \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.60, -1.10) rectangle (8.50, -0.52);
         \node[anchor=west] at (4.76, -0.81) {Fase 3};
@@ -711,9 +718,9 @@ La Figura \ref{fig:metodo_basado_valor} muestra cómo se elige una fase a partir
         \draw[draw=black!75, line width=0.8pt] (8.8, 0) -- (9.85, 0);
         \fill[black!75] (9.85, 0) circle (1.8pt);
         \draw[draw=black!75, line width=0.8pt] (9.85, 0) -- (9.85, 0.76);
-        \draw[mv/arrow] (9.85, 0.76) -- node[font=\scriptsize\sffamily, inner sep=1pt, above=2pt, fill=white] {$1-\epsilon_{\mathrm{exp}}$} (11.5, 0.76);
+        \draw[mv/arrow] (9.85, 0.76) -- node[font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt, above=2pt, fill=white] {$1-\epsilon_{\mathrm{exp}}$} (11.5, 0.76);
         \draw[draw=black!75, line width=0.8pt] (9.85, 0) -- (9.85, -1.15);
-        \draw[mv/arrow] (9.85, -1.15) -- node[font=\scriptsize\sffamily, inner sep=1pt, above=2pt, fill=white] {$\epsilon_{\mathrm{exp}}$} (11.5, -1.15);
+        \draw[mv/arrow] (9.85, -1.15) -- node[font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt, above=2pt, fill=white] {$\epsilon_{\mathrm{exp}}$} (11.5, -1.15);
     \end{tikzpicture}
     \endgroup
     \caption[Esquema de un método basado en valor]{Esquema ilustrativo de selección $\epsilon_{\mathrm{exp}}$-greedy. Si se explora, cada fase se elige con probabilidad $1/3$.}
@@ -733,10 +740,10 @@ Las ecuaciones de Bellman caracterizan los valores mediante la esperanza de la r
 
 Q-learning es un método basado en valor que utiliza actualizaciones de diferencias temporales para aprender los valores de las acciones. En el caso tabular, Q-learning converge a la función óptima $q_*(s,a)$ si cada par estado--acción se visita indefinidamente y las tasas de aprendizaje satisfacen las condiciones de convergencia del aprendizaje estocástico \cite{marlbook}. Su regla de actualización incorpora la recompensa observada y el mayor valor estimado para una acción posible en el estado sucesor:
 \begin{equation}
-    Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha \left[ R_{t+1} + \gamma \max_a Q(S_{t+1}, a) - Q(S_t, A_t) \right]
+    Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma \max_a Q(s_{t+1}, a) - Q(s_t, a_t) \right]
     \label{eq:q_learning}
 \end{equation}
-donde $\alpha \in (0, 1]$ es la tasa de aprendizaje (\textit{learning rate}) que pondera la magnitud del ajuste, $R_{t+1}$ es la recompensa inmediata observada, y el término $\max_a Q(S_{t+1}, a)$ aproxima el retorno óptimo alcanzable desde el estado sucesor $S_{t+1}$.
+donde $\alpha \in (0, 1]$ es la tasa de aprendizaje (\textit{learning rate}) que pondera la magnitud del ajuste, $r_{t+1}$ es la recompensa inmediata observada, y el término $\max_a Q(s_{t+1}, a)$ aproxima el retorno óptimo alcanzable desde el estado sucesor $s_{t+1}$.
 
 Q-learning es un algoritmo \textit{off-policy}, lo que significa que la política que genera los datos de interacción puede diferir de la política objetivo cuya función de valor se estima. En cambio, en el aprendizaje \textit{on-policy} se evalúa o mejora la misma política que se utiliza para tomar decisiones \cite{suttonRL}.
 
@@ -842,16 +849,16 @@ La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \c
 \Needspace{5\baselineskip}
 Una vez definida la política parametrizada $\pi_\theta$, el aprendizaje consiste en buscar valores de sus parámetros $\theta$ que maximicen el retorno esperado, denotado por $J(\theta)$. Para ajustar dichos parámetros se utiliza el ascenso de gradiente, cuya actualización se expresa como:
 \begin{equation}
-    \theta_{t+1} = \theta_t + \alpha \nabla J(\theta_t)
+    \theta \leftarrow \theta + \alpha \nabla_\theta J(\theta)
     \label{eq:ascenso_gradiente}
 \end{equation}
-donde $\nabla J(\theta_t)$ es el gradiente del retorno esperado respecto de los parámetros en el paso $t$, y $\alpha>0$ determina la magnitud del paso de actualización. En la práctica, este gradiente se estima a partir de muestras de interacción, como describen Chu et al. en su aplicación al control semafórico multiagente \cite{Chu2019}. La actualización busca aumentar el retorno esperado de acuerdo con las recompensas definidas para el problema.
+donde $\nabla_\theta J(\theta)$ es el gradiente del retorno esperado respecto de los parámetros vigentes y $\alpha>0$ es la tasa de aprendizaje, que determina la magnitud del paso de actualización. En la práctica, este gradiente se estima a partir de muestras de interacción, como describen Chu et al. en su aplicación al control semafórico multiagente \cite{Chu2019}. La actualización busca aumentar el retorno esperado de acuerdo con las recompensas definidas para el problema.
 
 Dentro de los métodos basados en política, los enfoques actor-crítico (\textit{actor-critic}) combinan una política parametrizada con una aproximación de la función de valor \cite{konda2003actorcritic}. El actor representa la política $\pi_\theta(a\mid s)$ y determina cómo se seleccionan las acciones, mientras que el crítico aprende una función de valor que orienta la actualización de la política. En la formulación de un paso que se presenta aquí, el crítico estima el valor de estado $V_\phi(s)$ y obtiene una señal de aprendizaje a partir del error de diferencia temporal. Los parámetros $\theta$ y $\phi$ pueden optimizarse de forma independiente o compartir una representación común de las observaciones de tránsito.
 
-Después de ejecutar $A_t$ en $S_t$, el entorno devuelve la recompensa $R_{t+1}$, el estado $S_{t+1}$ y el indicador terminal $d_{t+1}$. Con esta transición, el crítico calcula el error de diferencia temporal:
+Después de ejecutar $a_t$ en $s_t$, el entorno devuelve la recompensa $r_{t+1}$, el estado $s_{t+1}$ y el indicador terminal $d_{t+1}$. Con esta transición, el crítico calcula el error de diferencia temporal:
 \begin{equation}
-    \delta_t = R_{t+1} + \gamma(1-d_{t+1})V_\phi(S_{t+1}) - V_\phi(S_t).
+    \delta_t = r_{t+1} + \gamma(1-d_{t+1})V_\phi(s_{t+1}) - V_\phi(s_t).
     \label{eq:actor_critic_td}
 \end{equation}
 \Needspace{3\baselineskip}
@@ -861,48 +868,51 @@ Después de ejecutar $A_t$ en $S_t$, el entorno devuelve la recompensa $R_{t+1}$
 En la Ecuación \eqref{eq:actor_critic_td}, el factor $(1-d_{t+1})$ anula la contribución del estado siguiente ante transiciones terminales. Cuando $V_\phi$ aproxima adecuadamente el valor real $V^\pi$, $\delta_t$ actúa como un estimador de un paso de la \gls{ventaja}. La Ecuación \eqref{eq:funcion_ventaja} define la ventaja como la diferencia entre el retorno esperado al elegir una acción y seguir luego la política $\pi$ y el retorno esperado al seguir esa misma política desde el estado. Un valor positivo de $\delta_t$ sugiere que la fase ejecutada superó la estimación actual del crítico para ese estado, mientras que uno negativo sugiere lo contrario. El crítico ajusta sus parámetros $\phi$ minimizando el error temporal, mientras que el actor utiliza esta misma señal $\delta_t$ para modular la actualización de la política según la Ecuación \eqref{eq:actor_critic_update}.
 \begin{equation}
     \theta \leftarrow \theta + \alpha_\theta\,\delta_t\,
-    \nabla_\theta \log \pi_\theta(A_t\mid S_t).
+    \nabla_\theta \log \pi_\theta(a_t\mid s_t).
     \label{eq:actor_critic_update}
 \end{equation}
 \endgroup
-En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de aprendizaje del actor y $\nabla_\theta \log \pi_\theta(A_t\mid S_t)$ indica cómo cambiar sus parámetros para aumentar la probabilidad de la acción elegida. Un error $\delta_t$ positivo favorece esa acción, mientras que uno negativo reduce su probabilidad. Los métodos posteriores emplean estimadores de ventaja de varios pasos, como \glsdisp{acr-gae}{Estimación Generalizada de Ventaja (\glsentryuseri{acr-gae}, \glsentryshort{acr-gae})}, y procesan conjuntos de transiciones llamados \glsdisp{batch_entrenamiento}{lotes} (\textit{batches}). La Figura \ref{fig:actor_critic} sintetiza el flujo operativo entre actor y entorno y muestra el circuito de evaluación del crítico, que produce el error temporal o la ventaja usados para actualizar el actor.
+En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de aprendizaje del actor y $\nabla_\theta \log \pi_\theta(a_t\mid s_t)$ indica cómo cambiar sus parámetros para aumentar la probabilidad de la acción elegida. Un error $\delta_t$ positivo favorece esa acción, mientras que uno negativo reduce su probabilidad. Los métodos posteriores emplean estimadores de ventaja de varios pasos, como \glsdisp{acr-gae}{Estimación Generalizada de Ventaja (\glsentryuseri{acr-gae}, \glsentryshort{acr-gae})}, y procesan conjuntos de transiciones llamados \glsdisp{batch_entrenamiento}{lotes} (\textit{batches}). La Figura \ref{fig:actor_critic} sintetiza el flujo operativo entre actor y entorno y muestra el circuito de evaluación del crítico, que produce el error temporal o la ventaja usados para actualizar el actor.
 
 \begin{figure}[!htbp]
     \centering
-    \resizebox{0.97\textwidth}{!}{%
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\small,
-        bloque/.style={draw, rounded corners=4pt, line width=1pt, align=center, minimum height=1.05cm},
-        dato/.style={bloque, fill=catVerdeMenta!28, draw=catVerdeMenta!65!black, text width=2.7cm},
-        actor/.style={bloque, fill=catRosaSalmon!28, draw=catRosaSalmon!65!black, text width=3.0cm},
-        critico/.style={bloque, fill=catMelocoton!45, draw=catMelocoton!75!black, text width=3.0cm},
-        entorno/.style={bloque, fill=catAzulCielo!28, draw=catAzulCielo!65!black, text width=3.2cm},
-        senal/.style={bloque, fill=catLilaSuave!30, draw=catLilaSuave!65!black, text width=3.15cm},
-        flujo/.style={-{Stealth[length=6pt,width=5pt]}, line width=1.1pt, draw=black!72},
-        aprendizaje/.style={flujo, dashed, draw=black!58},
-        etiqueta/.style={font=\scriptsize\sffamily, inner sep=1pt, align=center}
+        font=\sffamily\fontsize{10}{12}\selectfont,
+        bloque/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, minimum height=1.2cm, inner xsep=5pt, inner ysep=4pt},
+        dato/.style={bloque, fill=colEntorno!18, draw=colEntorno!75!black, text width=3.2cm},
+        actor/.style={bloque, fill=colAgente!20, draw=colAgente!75!black, text width=3.8cm},
+        entorno/.style={bloque, fill=catVerdeMenta!26, draw=catVerdeMenta!65!black, text width=4.0cm},
+        senal/.style={bloque, fill=catLilaSuave!28, draw=catLilaSuave!65!black, text width=3.8cm},
+        critico/.style={bloque, fill=catMelocoton!38, draw=catMelocoton!75!black, text width=4.0cm},
+        flujo/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.95pt, draw=black!75},
+        aprendizaje/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.95pt, dashed, draw=colConflicto!85!black},
+        etiqueta/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=2pt, align=center}
     ]
-        \node[dato] (obs) at (-6.15,1.55) {\textbf{Estado}\\tránsito $S_t$};
-        \node[actor] (actor) at (-2.2,1.55) {\textbf{Actor}\\política $\pi_\theta(a\mid S_t)$};
-        \node[entorno] (env) at (2.65,1.55) {\textbf{Entorno}\\red vial en \acrshort{acr-sumo}};
-        \node[senal] (td) at (-2.2,-1.35) {\textbf{Evaluación}\\$\delta_t$ o $\hat A_t$};
-        \node[critico] (critic) at (2.65,-1.35) {\textbf{Crítico}\\$V_\phi(S_t)$ y $V_\phi(S_{t+1})$};
+        \node[dato] (obs) at (-5.85,1.55) {\textbf{Estado}\\tránsito $s_t$};
+        \node[actor] (actor) at (-0.45,1.55) {\textbf{Actor}\\política $\pi_\theta(a\mid s_t)$};
+        \node[entorno] (env) at (5.45,1.55) {\textbf{Entorno}\\red vial en \acrshort{acr-sumo}};
+        \node[senal] (td) at (-0.45,-1.45) {\textbf{Evaluación}\\$\delta_t$ o $\hat A_t$};
+        \node[critico] (critic) at (5.45,-1.45) {\textbf{Crítico}\\$V_\phi(s_t)$ y $V_\phi(s_{t+1})$};
 
         \draw[flujo] (obs.east) -- (actor.west);
-        \draw[flujo] (actor.east) -- node[etiqueta, above=3pt] {acción $A_t$} (env.west);
-        \draw[flujo] (obs.south) -- ++(0,-3.55) coordinate (statepath) -| (critic.south);
-        \node[etiqueta, above] at ($(statepath)!0.72!(statepath -| critic.south)$) {$S_t$};
-        \draw[flujo] (env.south) -- node[etiqueta, right] {$S_{t+1}$} (critic.north);
-        \draw[flujo] ([xshift=-0.85cm]env.south) -- ++(0,-0.42)
-            -- node[etiqueta, above=3pt] {$R_{t+1},\,d_{t+1}$} (-1.3,0.60)
-            -- ([xshift=0.9cm]td.north);
+        \draw[flujo] (actor.east) -- node[etiqueta, above=3pt] {Acción $a_t$} (env.west);
+        \draw[flujo] (obs.south) -- ++(0,-3.65) coordinate (statepath) -| (critic.south);
+        \node[etiqueta, above=2pt] at ($(statepath)!0.5!(statepath -| critic.south)$) {$s_t$};
+        \draw[flujo] (env.south) -- node[etiqueta, right=3pt] {$s_{t+1}$} (critic.north);
+        \coordinate (tdIn) at ([xshift=1.1cm]td.north);
+        \draw[flujo] ([xshift=-1.1cm]env.south) -- ++(0,-0.55) coordinate (rewY)
+            -- (rewY -| tdIn)
+            -- (tdIn);
+        \node[etiqueta, above=2pt] at ($(rewY)!0.5!(rewY -| tdIn)$) {$r_{t+1},\,d_{t+1}$};
         \draw[flujo] ([yshift=4pt]critic.west) -- ([yshift=4pt]td.east);
-        \draw[aprendizaje] ([yshift=-4pt]td.east) -- node[etiqueta, below=2pt] {$\phi$} ([yshift=-4pt]critic.west);
-        \draw[aprendizaje] (td.north) -- node[etiqueta, right] {$\theta$} (actor.south);
-        \draw[flujo] (env.north) -- ++(0,0.78) -| node[etiqueta, pos=0.48, above] {$S_{t+1}$} (obs.north);
-        \path (8.5847,0); % Conserva la escala original sin dibujar la caja de Transición.
-    \end{tikzpicture}%
-    }
+        \draw[aprendizaje] ([yshift=-4pt]td.east) -- node[etiqueta, below=3pt] {$\phi$} ([yshift=-4pt]critic.west);
+        \draw[aprendizaje] (td.north) -- node[etiqueta, right=3pt] {$\theta$} (actor.south);
+        \draw[flujo] (env.north) -- ++(0,0.75) coordinate (topY) -| (obs.north);
+        \node[etiqueta, above=2pt] at ($(topY)!0.5!(topY -| obs.north)$) {$s_{t+1}$};
+    \end{tikzpicture}
+    \endgroup
     \caption[Arquitectura actor-crítico aplicada al control semafórico]{Arquitectura actor-crítico aplicada al control semafórico en la formulación de un \acrshort{acr-mdp} \cite{konda2003actorcritic}.}
     \label{fig:actor_critic}
 \end{figure}
@@ -935,21 +945,23 @@ En esta expresión, $\mathbf{x} = (x_1, \dots, x_n)^{\top}$ es el vector de entr
 
 \begin{figure}[!htbp]
     \centering
-    \begin{tikzpicture}[>=Stealth, font=\sffamily\small,
+    \begingroup
+    \setstretch{1}
+    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{10}{12}\selectfont,
         entrada/.style={circle, draw=catVerdeMenta!65!black, fill=catVerdeMenta!28, line width=1pt, minimum size=0.82cm, inner sep=0pt},
-        suma/.style={circle, draw=catAzulCielo!65!black, fill=catAzulCielo!30, line width=1.2pt, minimum size=1.38cm, font=\Large},
-        activacion/.style={circle, draw=catRosaSalmon!65!black, fill=catRosaSalmon!28, line width=1.2pt, minimum size=1.38cm, font=\Large},
+        suma/.style={circle, draw=catAzulCielo!65!black, fill=catAzulCielo!30, line width=1.2pt, minimum size=1.38cm, font=\sffamily\Large},
+        activacion/.style={circle, draw=catRosaSalmon!65!black, fill=catRosaSalmon!28, line width=1.2pt, minimum size=1.38cm, font=\sffamily\Large},
         sesgo/.style={circle, draw=catMelocoton!75!black, fill=catMelocoton!45, line width=1pt, minimum size=0.9cm},
         flujo/.style={-{Stealth[length=6pt,width=5pt]}, line width=1.05pt, draw=black!72},
-        peso/.style={font=\scriptsize\sffamily, inner sep=1pt}]
+        peso/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt}]
         \node[entrada] (x1) at (0,1.65) {$x_1$};
         \node[entrada] (x2) at (0,0.55) {$x_2$};
-        \node[font=\large] at (0,-0.45) {$\vdots$};
+        \node[font=\sffamily\large] at (0,-0.45) {$\vdots$};
         \node[entrada] (xn) at (0,-1.45) {$x_n$};
         \node[suma] (sum) at (4.15,0.10) {$\sum$};
         \node[sesgo] (bias) at (4.15,-1.65) {$b$};
         \node[activacion] (act) at (7.05,0.10) {$g$};
-        \node[font=\Large, text=catVerdeMenta!55!black] (out) at (9.25,0.10) {$y$};
+        \node[font=\sffamily\Large, text=catVerdeMenta!55!black] (out) at (9.25,0.10) {$y$};
 
         \draw[flujo] (x1.east) -- (sum.west);
         \draw[flujo] (x2.east) -- (sum.west);
@@ -958,17 +970,18 @@ En esta expresión, $\mathbf{x} = (x_1, \dots, x_n)^{\top}$ es el vector de entr
         \node[peso] at (1.25,1.46) {$w_1$};
         \node[peso] at (1.25,0.66) {$w_2$};
         \node[peso] at (1.25,-0.78) {$w_n$};
-        \node[peso, anchor=west] at (4.62,-1.18) {sesgo};
-        \draw[flujo] (sum.east) -- node[font=\scriptsize\sffamily, above=3pt] {$z$} (act.west);
+        \node[peso, anchor=west] at (4.62,-1.18) {Sesgo};
+        \draw[flujo] (sum.east) -- node[peso, above=3pt] {$z$} (act.west);
         \draw[flujo] (act.east) -- (out.west);
-        \node[font=\scriptsize\sffamily, text=black!65, align=center] at (4.15,1.45) {suma ponderada\\$+$ sesgo};
-        \node[font=\scriptsize\sffamily, text=black!65, align=center] at (7.05,1.35) {función de\\activación};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] at (4.15,1.45) {Suma ponderada\\$+$ Sesgo};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] at (7.05,1.35) {Función de\\activación};
     \end{tikzpicture}
+    \endgroup
     \caption{Cálculo de una neurona artificial a partir de la suma ponderada de las entradas, la incorporación del sesgo y la aplicación de una función de activación.}
     \label{fig:neurona_artificial}
 \end{figure}
 
-Entre las funciones de activación más empleadas en las capas intermedias se encuentran la \glsdisp{acr-relu}{Unidad Lineal Rectificada (\glsentryuseri{acr-relu}, \glsentryshort{acr-relu})}, $g(z) = \max\{0,z\}$, que propaga linealmente las activaciones positivas y bloquea las negativas; la variante con pendiente filtrada (\textit{Leaky ReLU}), $g(z) = \max\{0,z\} + \alpha\min\{0,z\}$, con $\alpha \ll 1$, que conserva una pendiente pequeña en el semieje negativo para mitigar la inactivación de unidades; y la tangente hiperbólica, $g(z) = \tanh(z)$, que ofrece una respuesta no lineal diferenciable y acotada en $(-1,1)$.
+Entre las funciones de activación más empleadas en las capas intermedias se encuentran la \glsdisp{acr-relu}{Unidad Lineal Rectificada (\glsentryuseri{acr-relu}, \glsentryshort{acr-relu})}, $g(z) = \max\{0,z\}$, que propaga linealmente las activaciones positivas y bloquea las negativas; la variante con pendiente filtrada (\textit{Leaky ReLU}), $g(z) = \max\{0,z\} + \nu\min\{0,z\}$, con $\nu \ll 1$, que conserva una pendiente pequeña en el semieje negativo para mitigar la inactivación de unidades; y la tangente hiperbólica, $g(z) = \tanh(z)$, que ofrece una respuesta no lineal diferenciable y acotada en $(-1,1)$.
 
 \subsubsection{Las redes neuronales}
 
@@ -986,40 +999,41 @@ donde $\mathbf{W}_k$ y $\mathbf{b}_k$ denotan la matriz de pesos y el vector de 
 
 \begin{figure}[!htbp]
     \centering
-    \resizebox{0.94\textwidth}{!}{%
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
         >=Stealth,
-        font=\sffamily\small,
-        neurona/.style={circle, draw=colDatoPrimario!80!black, fill=colDatoPrimario!15, line width=1pt, minimum size=0.78cm, inner sep=0pt},
-        oculta/.style={circle, draw=colAgente!80!black, fill=colAgente!15, line width=1pt, minimum size=0.78cm, inner sep=0pt},
-        salida/.style={circle, draw=colInterfaz!80!black, fill=colInterfaz!25, line width=1pt, minimum size=0.78cm, inner sep=0pt},
+        font=\sffamily\fontsize{10}{12}\selectfont,
+        neurona/.style={circle, draw=colDatoPrimario!80!black, fill=colDatoPrimario!15, line width=1pt, minimum size=0.86cm, inner sep=0pt},
+        oculta/.style={circle, draw=colAgente!80!black, fill=colAgente!15, line width=1pt, minimum size=0.86cm, inner sep=0pt},
+        salida/.style={circle, draw=colInterfaz!80!black, fill=colInterfaz!25, line width=1pt, minimum size=0.86cm, inner sep=0pt},
         conexion/.style={-{Stealth[length=5pt,width=4pt]}, draw=black!62, line width=0.8pt},
-        titulo/.style={font=\sffamily\small\bfseries}
+        titulo/.style={font=\sffamily\fontsize{10}{12}\selectfont\bfseries}
     ]
         % Layout: four aligned columns with left-to-right acyclic flow.
-        \node[titulo] at (0,2.65) {Entrada};
-        \node[titulo] at (3.1,2.65) {Capa oculta 1};
-        \node[titulo] at (6.2,2.65) {Capa oculta 2};
-        \node[titulo] at (9.3,2.65) {Salida};
+        \node[titulo] at (0,2.85) {Entrada};
+        \node[titulo] at (3.8,2.85) {Capa oculta 1};
+        \node[titulo] at (7.6,2.85) {Capa oculta 2};
+        \node[titulo] at (11.4,2.85) {Salida};
 
-        \node[neurona] (i1) at (0,1.8) {$x_1$};
-        \node[neurona] (i2) at (0,0.6) {$x_2$};
-        \node[font=\large] at (0,-0.6) {$\vdots$};
-        \node[neurona] (in) at (0,-1.8) {$x_n$};
+        \node[neurona] (i1) at (0,1.9) {$x_1$};
+        \node[neurona] (i2) at (0,0.65) {$x_2$};
+        \node[font=\sffamily\large] at (0,-0.6) {$\vdots$};
+        \node[neurona] (in) at (0,-1.85) {$x_n$};
 
-        \node[oculta] (h11) at (3.1,1.8) {};
-        \node[oculta] (h12) at (3.1,0.6) {};
-        \node[font=\large] at (3.1,-0.6) {$\vdots$};
-        \node[oculta] (h14) at (3.1,-1.8) {};
+        \node[oculta] (h11) at (3.8,1.9) {};
+        \node[oculta] (h12) at (3.8,0.65) {};
+        \node[font=\sffamily\large] at (3.8,-0.6) {$\vdots$};
+        \node[oculta] (h14) at (3.8,-1.85) {};
 
-        \node[oculta] (h21) at (6.2,1.8) {};
-        \node[oculta] (h22) at (6.2,0.6) {};
-        \node[font=\large] at (6.2,-0.6) {$\vdots$};
-        \node[oculta] (h24) at (6.2,-1.8) {};
+        \node[oculta] (h21) at (7.6,1.9) {};
+        \node[oculta] (h22) at (7.6,0.65) {};
+        \node[font=\sffamily\large] at (7.6,-0.6) {$\vdots$};
+        \node[oculta] (h24) at (7.6,-1.85) {};
 
-        \node[salida] (o1) at (9.3,1.2) {$y_1$};
-        \node[font=\large] at (9.3,0) {$\vdots$};
-        \node[salida] (o2) at (9.3,-1.2) {$y_r$};
+        \node[salida] (o1) at (11.4,1.25) {$y_1$};
+        \node[font=\sffamily\large] at (11.4,0) {$\vdots$};
+        \node[salida] (o2) at (11.4,-1.25) {$y_r$};
 
         \foreach \source in {i1,i2,in}
             \foreach \target in {h11,h12,h14}
@@ -1031,8 +1045,8 @@ donde $\mathbf{W}_k$ y $\mathbf{b}_k$ denotan la matriz de pesos y el vector de 
             \foreach \target in {o1,o2}
                 \draw[conexion] (\source) -- (\target);
 
-    \end{tikzpicture}%
-    }
+    \end{tikzpicture}
+    \endgroup
     \caption{Arquitectura conceptual de una red neuronal \textit{feedforward} con dos capas ocultas.}
     \label{fig:red_feedforward}
 \end{figure}
@@ -1046,10 +1060,10 @@ El Teorema de Aproximación Universal establece que una red \textit{feedforward}
 El entrenamiento de una red neuronal enlaza el cálculo de sus salidas con el ajuste de sus parámetros. En la propagación hacia adelante, la red procesa las entradas y produce una predicción. En el aprendizaje supervisado, esta se compara con un blanco de entrenamiento, como una etiqueta conocida. La función de pérdida $\mathcal{L}(\theta)$ cuantifica la discrepancia y es la cantidad que se minimiza. En aprendizaje por refuerzo no hay una etiqueta externa universal. Según el algoritmo, las recompensas y las estimaciones de retorno pueden construir blancos para aprender valores o contribuir a un objetivo orientado a maximizar el retorno esperado. La retropropagación (\textit{backpropagation}) calcula las derivadas de la pérdida respecto de los pesos y sesgos mediante la regla de la cadena, desde las capas de salida hacia las de entrada \cite{bishop2024deep}.
 Los parámetros se actualizan en sentido opuesto al gradiente de la pérdida:
 \begin{equation}
-    \theta_{t+1}=\theta_t-\eta\nabla_{\theta}\mathcal{L}(\theta_t),
+    \theta \leftarrow \theta-\alpha\nabla_{\theta}\mathcal{L}(\theta),
     \label{eq:descenso_gradiente}
 \end{equation}
-donde $\theta$ reúne los parámetros entrenables de la red, $\nabla_{\theta}\mathcal{L}(\theta_t)$ es el gradiente de la función de pérdida y $\eta>0$ es la tasa de aprendizaje.
+donde $\theta$ reúne los parámetros entrenables de la red, $\nabla_{\theta}\mathcal{L}(\theta)$ es el gradiente de la función de pérdida y $\alpha>0$ es la tasa de aprendizaje.
 
 Los pesos y sesgos son parámetros que se ajustan durante el aprendizaje. Los \glspl{hiperparametro}, como la tasa de aprendizaje y el tamaño de las capas ocultas, se fijan antes de entrenar y pueden seleccionarse mediante una búsqueda. Una \gls{epoca_entrenamiento} es un recorrido completo por los datos que se utilizan para actualizar los parámetros. Si el entrenamiento los procesa en subconjuntos llamados \glspl{mini_lote} (\textit{minibatches}), aumentar el tamaño del minilote reduce el número de actualizaciones por época para un conjunto de datos fijo \cite{bishop2024deep}. Adam adapta el tamaño del paso para cada parámetro a partir de promedios móviles del gradiente y de su cuadrado.
 
@@ -1075,32 +1089,35 @@ En los métodos basados en valor, \acrshort{acr-dqn} sustituye la tabla de estad
 Para mitigar la inestabilidad de la tríada mortal —en particular el problema del valor objetivo cambiante, donde actualizar el valor de un estado altera impredeciblemente las estimaciones de estados adyacentes—, \acrshort{acr-dqn} incorpora dos componentes estructurales \cite{mnih2015}:
 \begin{itemize}
     \item \textbf{Redes objetivo (\textit{Target Networks}):} una red secundaria idéntica cuyos parámetros $\theta^-$ se congelan temporalmente. Esta red se utiliza exclusivamente para calcular el término de \textit{bootstrapping} del valor objetivo \acrshort{acr-td}, desacoplando la estimación en curso del objetivo de aprendizaje y amortiguando oscilaciones.
-    \item \textbf{\gls{replay_buffer}:} estructura $\mathcal{D}$ que almacena transiciones de pasos anteriores para volver a muestrearlas. Cada registro contiene $(s_t, a_t, r_{t+1}, s_{t+1}, d_{t+1})$, donde $d_{t+1}$ indica si la transición termina el episodio. Extraer minilotes del \textit{replay buffer} permite reutilizar experiencias y reducir la correlación temporal entre muestras.
+    \item \textbf{\Gls{replay_buffer}:} estructura $\mathcal{D}$ que almacena transiciones de pasos anteriores para volver a muestrearlas. Cada registro contiene $(s_t, a_t, r_{t+1}, s_{t+1}, d_{t+1})$, donde $d_{t+1}$ indica si la transición termina el episodio. Extraer minilotes del \textit{replay buffer} permite reutilizar experiencias y reducir la correlación temporal entre muestras.
 \end{itemize}
 
 En la repetición de experiencias priorizada, las transiciones con mayor magnitud de error de diferencia temporal tienen mayor probabilidad de ser muestreadas. Las actualizaciones se ponderan para atenuar el sesgo de este muestreo no uniforme \cite{schaul2016prioritized}.
 
-La Figura \ref{fig:arquitectura_dqn} muestra cómo \acrshort{acr-dqn} reúne y reutiliza experiencias. En cada decisión, la red en línea estima los valores $Q$ de las fases admisibles en el estado $S_t$. En explotación, la regla $\epsilon_{\mathrm{exp}}$-greedy selecciona una fase admisible con el mayor valor estimado. \acrshort{acr-sumo} ejecuta la fase seleccionada $A_t$ y la transición resultante se guarda en la memoria de experiencias $\mathcal{D}$.
+La Figura \ref{fig:arquitectura_dqn} muestra cómo \acrshort{acr-dqn} reúne y reutiliza experiencias. En cada decisión, la red en línea estima los valores $Q$ de las fases admisibles en el estado $s_t$. En explotación, la regla $\epsilon_{\mathrm{exp}}$-greedy selecciona una fase admisible con el mayor valor estimado. \acrshort{acr-sumo} ejecuta la fase seleccionada $a_t$ y la transición resultante se guarda en la memoria de experiencias $\mathcal{D}$.
 
-Para entrenar, se extrae un minilote de esa memoria. Se usa esa misma red en línea para estimar el valor de la fase $a_j$ registrada en cada transición: $Q_j=Q(s_j,a_j;\theta)$. La pérdida \acrshort{acr-td} compara esa predicción con el valor objetivo $y_j$.
+Para entrenar, se extrae un minilote de esa memoria. Se usa esa misma red en línea para estimar el valor de la fase $a_j$ registrada en cada transición: $Q_j=Q(s_j,a_j;\theta)$. La pérdida \acrshort{acr-td} compara esa predicción con el valor objetivo $y_j$. El índice $t$ numera los pasos de interacción y el índice $j$ numera las transiciones extraídas al azar del \textit{buffer}.
 
 Si la transición termina el episodio, $y_j$ es la recompensa inmediata. En caso contrario, incorpora además una estimación descontada del valor futuro obtenida con la red objetivo. El gradiente de la pérdida actualiza solo la red en línea. Cada $C$ decisiones, los parámetros $\theta$ de esa red se copian a la red objetivo, cuyos parámetros $\theta^-$ permanecen fijos entre copias.
 
 \begin{figure}[!htbp]
     \centering
-    \resizebox{0.98\textwidth}{!}{%
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\small,
-        bloque/.style={draw, rounded corners=3pt, thick, align=center, minimum height=0.95cm, inner sep=3pt, font=\sffamily\small},
-        dato/.style={bloque, fill=colDatoPrimario!15, draw=colDatoPrimario!80!black, text width=1.8cm},
-        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, minimum width=2.8cm, minimum height=1.05cm},
-        salida/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, minimum width=2.5cm},
-        entorno/.style={bloque, fill=colEntorno!20, draw=colEntorno!80!black, minimum width=2.15cm},
-        calc/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, minimum width=2.8cm, minimum height=1.05cm},
-        flujo/.style={-{Stealth[length=5pt]}, thick, draw=black!80},
-        gradiente/.style={-{Stealth[length=5pt]}, thick, dashed, draw=colConflicto!85!black},
-        copia/.style={-{Stealth[length=5pt]}, very thick, densely dotted, draw=colDatoPrimario!85!black},
-        etiqueta/.style={font=\sffamily\scriptsize, inner sep=1pt, align=center},
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
+        bloque/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, minimum height=1.10cm, inner xsep=5pt, inner ysep=4pt},
+        dato/.style={bloque, fill=colEntorno!18, draw=colEntorno!75!black},
+        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, minimum width=3.15cm},
+        redObj/.style={bloque, fill=colAgente!11, draw=colAgente!65!black, minimum width=3.15cm},
+        operacion/.style={bloque, fill=divAltDos!20, draw=divAltDos!80!black},
+        sumo/.style={bloque, fill=catVerdeMenta!26, draw=catVerdeMenta!65!black},
+        aprendizajeBox/.style={bloque, fill=catLilaSuave!26, draw=catLilaSuave!65!black},
+        flujo/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, draw=black!75},
+        gradiente/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, dashed, draw=colConflicto!85!black},
+        copia/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=1.1pt, densely dotted, draw=colDatoPrimario!85!black},
+        etiqueta/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1.5pt, align=center},
+        fase/.style={font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!50, anchor=west},
         neticon/.pic={
             \foreach \yi in {-0.17,0.17} {
                 \foreach \yh in {-0.22,0,0.22} {
@@ -1117,52 +1134,56 @@ Si la transición termina el episodio, $y_j$ es la recompensa inmediata. En caso
             }
         }
     ]
+        % Separación sutil de fases
+        \draw[draw=black!22, dashed, line width=0.6pt] (-7.4,1.90) -- (4.35,1.90);
+        \node[fase] at (-7.4,2.12) {Interacción};
+        \node[fase] at (-7.4,1.65) {Entrenamiento};
+
         % Interacción: estado, política, entorno y almacenamiento.
-        \node[dato] (state) at (-6.7,3.15) {Estado\\$S_t$};
-        \node[red] (onlineAct) at (-3.45,3.15) {};
-        \pic at ($(onlineAct.west)+(0.17,0)$) {neticon};
-        \node[align=center, font=\sffamily\small] at ($(onlineAct.center)+(0.58,0)$) {En línea\\$\theta$};
-        \node[salida] (policy) at (-0.1,3.15) {$\epsilon_{\mathrm{exp}}$-greedy};
-        \node[entorno] (env) at (3.2,3.15) {SUMO\\ejecuta fase};
+        \node[dato, text width=1.40cm] (state) at (-6.55,3.25) {Estado\\$s_t$};
+        \node[red] (onlineAct) at (-3.55,3.25) {};
+        \pic at ($(onlineAct.west)+(0.14,0)$) {neticon};
+        \node[align=center, text width=2.05cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(onlineAct.center)+(0.43,0)$) {Red en línea\\$\theta$};
+        \node[operacion, minimum width=2.35cm] (policy) at (0.25,3.25) {$\epsilon_{\mathrm{exp}}$-greedy};
+        \node[sumo, minimum width=1.80cm] (env) at (3.75,3.25) {SUMO};
 
         \draw[flujo] (state) -- (onlineAct);
         \draw[flujo] (onlineAct) -- node[etiqueta, above=2pt] {$Q$} (policy);
-        \draw[flujo] (policy) -- node[etiqueta, above=2pt] {$A_t$} (env);
+        \draw[flujo] (policy) -- node[etiqueta, above=2pt] {$a_t$} (env);
 
-        % Memoria de experiencias representada por celdas.
-        \draw[rounded corners=3pt, thick, draw=catMelocoton!80!black, fill=catMelocoton!35]
-            (4.65,0.95) rectangle (7.85,2.15);
-        \node[font=\sffamily\small] at (6.25,1.86) {Buffer $\mathcal D$};
-        \foreach \x in {4.95,5.62,6.29,6.96} {
-            \draw[draw=catMelocoton!80!black, fill=white, line width=.55pt]
-                (\x,1.18) rectangle ++(0.55,0.42);
-            \draw[draw=catMelocoton!80!black, line width=.45pt]
-                (\x+0.12,1.39) -- (\x+0.43,1.39);
-        }
-        \draw[flujo] (env.south) -- node[etiqueta, right=2pt, fill=white] {transición} (6.25,2.15);
+        % Memoria de experiencias: pila de transiciones almacenadas.
+        \draw[rounded corners=4pt, line width=0.85pt, draw=catMelocoton!75!black, fill=catMelocoton!32]
+            (4.75,0.90) rectangle (7.65,2.35);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont] at (6.20,2.10) {Buffer $\mathcal{D}$};
+        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.98,1.10) rectangle (7.50,1.88);
+        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.88,1.00) rectangle (7.40,1.78);
+        \node[align=center, inner sep=0pt, font=\sffamily\fontsize{8.5}{10}\selectfont] at (6.14,1.39) {$(s_t,\,a_t,\,r_{t+1},$\\$s_{t+1},\,d_{t+1})$};
+        \draw[flujo] (env.east) -| (6.20,2.35);
+        \node[etiqueta, above=2pt] at ($(env.east)!0.5!(6.20,3.25)$) {Transición};
 
         % Minilote y sus tres entradas independientes.
-        \node[red] (onlineBatch) at (-4.5,-0.8) {};
-        \pic at ($(onlineBatch.west)+(0.17,0)$) {neticon};
-        \node[align=center, font=\sffamily\small] at ($(onlineBatch.center)+(0.58,0)$) {En línea\\$\theta$};
-        \node[red] (target) at (0.7,-0.8) {};
-        \pic at ($(target.west)+(0.17,0)$) {neticon};
-        \node[align=center, font=\sffamily\small] at ($(target.center)+(0.58,0)$) {Objetivo\\$\theta^-$};
-        \node[calc, text width=2.8cm] (targetCalc) at (5.5,-0.8) {Cálculo de $y_j$};
-        \node[salida, minimum width=2.5cm] (loss) at (-4.5,-2.75) {Pérdida TD};
+        \node[red] (onlineBatch) at (-4.55,-0.85) {};
+        \pic at ($(onlineBatch.west)+(0.14,0)$) {neticon};
+        \node[align=center, text width=2.05cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(onlineBatch.center)+(0.43,0)$) {Red en línea\\$\theta$};
+        \node[redObj] (target) at (1.20,-0.85) {};
+        \pic at ($(target.west)+(0.14,0)$) {neticon};
+        \node[align=center, text width=2.05cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(target.center)+(0.43,0)$) {Red objetivo\\$\theta^-$};
+        \node[aprendizajeBox, minimum width=2.65cm] (targetCalc) at (5.50,-0.85) {Cálculo de $y_j$};
+        \node[aprendizajeBox, minimum width=2.85cm] (loss) at (-4.55,-2.75) {Pérdida TD\\$\mathcal{L}(\theta)$};
 
-        \draw[flujo, -] (6.25,0.95) -- node[etiqueta, right=2pt, fill=white] {minilote} (6.25,0.35) -- (-4.5,0.35);
-        \draw[flujo] (-4.5,0.35) -- node[etiqueta, left=2pt] {$s_j,a_j$} (onlineBatch.north);
+        \draw[flujo, -] (6.20,0.90) -- node[etiqueta, right=3pt] {Minilote} (6.20,0.35) -- (-4.55,0.35);
+        \draw[flujo] (-4.55,0.35) -- node[etiqueta, left=2pt] {$s_j,a_j$} (onlineBatch.north);
         \draw[flujo] (target.north |- 0,0.35) -- node[etiqueta, left=2pt] {$s_{j+1}$} (target.north);
-        \draw[flujo] (5.5,0.35) -- node[etiqueta, right=2pt] {$r_{j+1},d_{j+1}$} (targetCalc.north);
+        \draw[flujo] (5.50,0.35) -- node[etiqueta, right=2pt] {$r_{j+1},d_{j+1}$} (targetCalc.north);
 
         \draw[flujo] (onlineBatch.south) -- node[etiqueta, right=2pt] {$Q_j$} (loss.north);
         \draw[flujo] (target.east) -- node[etiqueta, above=2pt] {$\hat Q$} (targetCalc.west);
-        \draw[flujo] (targetCalc.south) |- node[etiqueta, right=3pt, pos=0.15] {$y_j$} (loss.east);
-        \draw[gradiente] (loss.west) -- (-7.5,-2.75) |- node[etiqueta, left=2pt, pos=0.55] {$\nabla_\theta$} (onlineBatch.west);
-        \draw[copia] (onlineBatch.east) -- node[etiqueta, above=3pt, fill=white, inner sep=1pt] {Copiar parámetros} (target.west);
-    \end{tikzpicture}%
-    }
+        \draw[flujo] (targetCalc.south) |- node[etiqueta, right=3pt, pos=0.18] {$y_j$} (loss.east);
+        \draw[gradiente] (loss.west) -- (-7.15,-2.75) |- (onlineBatch.west);
+        \node[etiqueta, left=2pt, text=colConflicto!85!black] at (-7.15,-1.80) {$\nabla_\theta$};
+        \draw[copia] (onlineBatch.east) -- node[etiqueta, above=3pt] {Copiar parámetros} (target.west);
+    \end{tikzpicture}
+    \endgroup
     \caption[Flujo conceptual de DQN con repetición de experiencias y red objetivo]{Flujo de DQN con repetición de experiencias y red objetivo \cite{mnih2015}.}
     \label{fig:arquitectura_dqn}
 \end{figure}
@@ -1193,9 +1214,9 @@ El procedimiento ilustrativo de \acrshort{acr-dqn} combina la recolección de ex
 \caption{Deep Q-Network con repetición de experiencias}
 \label{alg:dqn}
 \begin{algorithmic}[1]
-\Statex \textbf{Entrada:} entorno, fases admisibles $\mathcal{A}(\cdot)$, capacidad $N$, tamaño de minilote $B$, período de sincronización $C$, horizonte $T$ en pasos de decisión, $\gamma$ y $\epsilon_{\mathrm{exp}}$
+\Statex \textbf{Entrada:} entorno, fases admisibles $\mathcal{A}(\cdot)$, capacidad $|\mathcal{D}|_{\max}$, tamaño de minilote $B$, período de sincronización $C$, horizonte $T$ en pasos de decisión, $\gamma$ y $\epsilon_{\mathrm{exp}}$
 \Statex \textbf{Salida:} parámetros entrenados $\theta$ de la red de acción-valor
-\State Inicializar el \textit{buffer} de experiencias $\mathcal{D}$ (capacidad $N$) y el contador $c \leftarrow 0$
+\State Inicializar el \textit{buffer} de experiencias $\mathcal{D}$ (capacidad $|\mathcal{D}|_{\max}$) y el contador $c \leftarrow 0$
 \State Inicializar $Q(s,a;\theta)$ aleatoriamente y la red objetivo $\hat{Q}(s,a;\theta^-)$ con $\theta^- \leftarrow \theta$
 \For{episodio $= 1, 2, \dots$}
     \State Inicializar el estado $s_1$
@@ -1238,31 +1259,33 @@ En esta formulación, el agente desacopla la recolección de experiencias en el 
 \begingroup
 \widowpenalty=10000
 \displaywidowpenalty=10000
-En los métodos basados en política, una red neuronal parametriza directamente la regla de decisión $\pi_\theta(a \mid s)$ \cite{marlbook}. A diferencia de \acrshort{acr-dqn}, que estima valores $Q$, la red de política produce probabilidades de acción. En un \acrshort{acr-mdp} con $m$ acciones discretas, la red recibe el estado $s$ y devuelve el vector $z \in \mathbb{R}^m$, con un puntaje sin normalizar por acción. La función \gls{softmax} convierte estos puntajes (\glspl{logit}) en probabilidades \cite{bishop2024deep}:
+En los métodos basados en política, una red neuronal parametriza directamente la regla de decisión $\pi_\theta(a \mid s)$ \cite{marlbook}. A diferencia de \acrshort{acr-dqn}, que estima valores $Q$, la red de política produce probabilidades de acción. En un \acrshort{acr-mdp} con $|\mathcal{A}|$ acciones discretas, la red recibe el estado $s$ y devuelve el vector $\mathbf{z} \in \mathbb{R}^{|\mathcal{A}|}$, con un puntaje sin normalizar por acción. La función \gls{softmax} convierte estos puntajes (\glspl{logit}) en probabilidades. El índice $c$ numera las acciones y $z_c$ es el puntaje de la acción $c$ \cite{bishop2024deep}:
 \begin{equation}
-    \pi_\theta(a_i \mid s) = \frac{e^{z_i}}{\sum_{j=1}^m e^{z_j}}
+    \pi_\theta(a = c \mid s) = \frac{e^{z_c}}{\sum_{c'=1}^{|\mathcal{A}|} e^{z_{c'}}}
     \label{eq:softmax_policy}
 \end{equation}
 \endgroup
 La función softmax garantiza valores estrictamente positivos que suman la unidad. En este ejemplo, las acciones corresponden a las fases semafóricas admisibles: las variables del estado de tránsito ingresan a la red y sus salidas representan probabilidades sobre dicho conjunto de acciones. Las políticas basadas en observaciones locales se formalizan posteriormente mediante \glsdisp{acr-decpomdp}{Proceso de Decisión de Markov Parcialmente Observable Descentralizado (\glsentryuseri{acr-decpomdp}, \glsentryshort{acr-decpomdp})}. La acción puede muestrearse de esa distribución durante el entrenamiento, preservando la exploración estocástica.
 
-La Figura \ref{fig:red_politica} distingue la selección de la acción de la actualización de la política. La ventaja se estima a partir de las transiciones recolectadas y los valores que predice el crítico (Figura \ref{fig:actor_critic}). Durante el entrenamiento, la ventaja pondera el gradiente del logaritmo de la probabilidad de la acción registrada; no interviene en la selección.
+La Figura \ref{fig:red_politica} distingue la selección de la acción de la actualización de la política. La ventaja se estima a partir de las transiciones recolectadas en el lote $\mathcal{B}$ y los valores que predice el crítico (Figura \ref{fig:actor_critic}). El bloque inferior representa el objetivo $J(\theta)$, cuyo gradiente se aproxima con la Ecuación \eqref{eq:gradiente_politica}. Durante el entrenamiento, la ventaja pondera el gradiente del logaritmo de la probabilidad de la acción registrada; no interviene en la selección.
 
 \begin{figure}[!htbp]
     \centering
-    \resizebox{0.96\textwidth}{!}{%
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\small,
-        bloque/.style={draw, rounded corners=4pt, thick, align=center, minimum height=0.95cm, inner sep=3pt, font=\sffamily\small},
-        entrada/.style={bloque, fill=colDatoPrimario!15, draw=colDatoPrimario!80!black, text width=1.65cm},
-        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, minimum width=2.8cm, minimum height=1.55cm},
-        salida/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=1.8cm},
-        accion/.style={bloque, fill=colEntorno!20, draw=colEntorno!80!black, text width=1.7cm},
-        ventaja/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=1.8cm},
-        actualiza/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=3.0cm},
-        flecha/.style={-{Stealth[length=5pt]}, thick, draw=black!80},
-        aprendizaje/.style={-{Stealth[length=5pt]}, thick, dashed, draw=colConflicto!85!black},
-        etiqueta/.style={font=\sffamily\scriptsize, inner sep=1.5pt, align=center},
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
+        bloque/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, minimum height=1.10cm, inner xsep=5pt, inner ysep=4pt},
+        dato/.style={bloque, fill=colEntorno!18, draw=colEntorno!75!black},
+        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, minimum width=3.35cm},
+        critico/.style={bloque, fill=catMelocoton!38, draw=catMelocoton!75!black, minimum width=3.35cm},
+        operacion/.style={bloque, fill=divAltDos!20, draw=divAltDos!80!black},
+        sumo/.style={bloque, fill=catVerdeMenta!26, draw=catVerdeMenta!65!black},
+        aprendizajeBox/.style={bloque, fill=catLilaSuave!26, draw=catLilaSuave!65!black},
+        flujo/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, draw=black!75},
+        gradiente/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, dashed, draw=colConflicto!85!black},
+        etiqueta/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1.5pt, align=center},
+        fase/.style={font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!50, anchor=west},
         neticon/.pic={
             \foreach \yi in {-0.17,0.17} {
                 \foreach \yh in {-0.22,0,0.22} {
@@ -1277,41 +1300,73 @@ La Figura \ref{fig:red_politica} distingue la selección de la acción de la act
             \foreach \yh in {-0.22,0,0.22} {
                 \filldraw[fill=white, draw=colAgente!80!black, line width=.45pt] (0.42,\yh) circle (1.5pt);
             }
+        },
+        criticicon/.pic={
+            \foreach \yi in {-0.17,0.17} {
+                \foreach \yh in {-0.22,0,0.22} {
+                    \draw[black!65, line width=.35pt] (0.08,\yi) -- (0.42,\yh);
+                    \draw[black!65, line width=.35pt] (0.42,\yh) -- (0.76,\yi);
+                }
+            }
+            \foreach \yi in {-0.17,0.17} {
+                \filldraw[fill=white, draw=catMelocoton!75!black, line width=.45pt] (0.08,\yi) circle (1.5pt);
+                \filldraw[fill=white, draw=catMelocoton!75!black, line width=.45pt] (0.76,\yi) circle (1.5pt);
+            }
+            \foreach \yh in {-0.22,0,0.22} {
+                \filldraw[fill=white, draw=catMelocoton!75!black, line width=.45pt] (0.42,\yh) circle (1.5pt);
+            }
         }
     ]
-        % Inferencia: estado a distribución y muestra de fase admisible.
-        \node[entrada] (state) at (-6.7,1.2) {Estado\\$S_t$};
-        \node[red] (policy) at (-3.6,1.2) {};
-        \pic at ($(policy.west)+(0.17,0)$) {neticon};
-        \node[align=center, text width=1.2cm, font=\sffamily\small] at ($(policy.center)+(0.58,0)$) {Red de\\política\\$\theta$};
-        \node[salida] (scores) at (-0.5,1.2) {Puntajes\\$z$};
-        \node[salida] (dist) at (2.4,1.2) {Softmax\\$\pi_\theta(\cdot\mid S_t)$};
-        \node[accion] (sample) at (5.9,1.2) {Acción\\$A_t$};
+        % Separación sutil de fases (idéntica a la Figura DQN)
+        \draw[draw=black!22, dashed, line width=0.6pt] (-7.40,1.90) -- (4.35,1.90);
+        \node[fase] at (-7.40,2.12) {Interacción};
+        \node[fase] at (-7.40,1.65) {Entrenamiento};
 
-        \draw[flecha] (state) -- (policy);
-        \draw[flecha] (policy) -- (scores);
-        \draw[flecha] (scores) -- (dist);
-        \draw[flecha] (dist) -- node[etiqueta, above=2pt, fill=white] {Muestreo} (sample);
+        % Interacción: estado, red de política, muestreo y ejecución en SUMO.
+        \node[dato, text width=1.40cm] (state) at (-6.65,3.25) {Estado\\$s_t$};
+        \node[red] (policyAct) at (-3.75,3.25) {};
+        \pic at ($(policyAct.west)+(0.14,0)$) {neticon};
+        \node[align=center, text width=2.30cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(policyAct.center)+(0.45,0)$) {Red de política\\$\theta$};
+        \node[operacion, minimum width=2.25cm] (dist) at (0.55,3.25) {Softmax\\$\pi_\theta(\cdot\mid s_t)$};
+        \node[sumo, minimum width=1.80cm] (env) at (4.00,3.25) {SUMO};
 
-        % Aprendizaje: log-probabilidad de la acción y ventaja separada.
-        \node[salida, text width=2.6cm, font=\sffamily\small] (logprob) at (5.9,-0.45) {Logaritmo\\$\log \pi_\theta(A_t\mid S_t)$};
-        \node[ventaja] (adv) at (-2.0,-0.45) {Ventaja\\$\hat A_t$};
-        \node[actualiza] (update) at (1.8,-2.84) {Actualización\\de política};
+        \draw[flujo] (state) -- (policyAct);
+        \draw[flujo] (policyAct) -- node[etiqueta, above=2pt] {Puntajes\\$\mathbf{z}$} (dist);
+        \draw[flujo] (dist) -- node[etiqueta, above=2pt] {Muestreo} node[etiqueta, below=2pt] {$a_t$} (env);
 
-        % Entradas independientes por el borde superior de la actualización.
-        \draw[flecha] (sample.south) -- (logprob.north);
-        \draw[flecha] (dist.south) -- (dist.south |- logprob.west) -- (logprob.west);
-        \coordinate (updateRouteY) at ([yshift=0.40cm]update.north);
-        \coordinate (updateRight) at ([xshift=0.4cm]update.north);
-        \coordinate (updateLeft) at ([xshift=-0.4cm]update.north);
-        \draw[flecha] (logprob.south) -- (logprob.south |- updateRouteY) -- (updateRight |- updateRouteY) -- (updateRight);
-        \draw[flecha] (adv.south) -- (adv.south |- updateRouteY) -- (updateLeft |- updateRouteY) -- (updateLeft);
-        \coordinate (policyPort) at ([xshift=-0.7cm]policy.south);
-        \coordinate (returnLane) at (policyPort |- update.west);
-        \draw[aprendizaje] (update.west) -- (returnLane) -- (policyPort);
+        % Lote recolectado de transiciones (análogo on-policy al Buffer de DQN).
+        \draw[rounded corners=4pt, line width=0.85pt, draw=catMelocoton!75!black, fill=catMelocoton!32]
+            (4.75,0.90) rectangle (7.65,2.35);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont] at (6.20,2.10) {Lote $\mathcal{B}$};
+        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.98,1.10) rectangle (7.50,1.88);
+        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.88,1.00) rectangle (7.40,1.78);
+        \node[align=center, inner sep=0pt, font=\sffamily\fontsize{8.5}{10}\selectfont] at (6.14,1.39) {$(s_t,\,a_t,\,r_{t+1},$\\$s_{t+1},\,d_{t+1})$};
+        \draw[flujo] (env.east) -| (6.20,2.35);
+        \node[etiqueta, above=2pt] at ($(env.east)!0.5!(6.20,3.25)$) {Transición};
 
-    \end{tikzpicture}%
-    }
+        % Entrenamiento: política, crítico, ventaja y actualización de parámetros.
+        \node[red] (policyBatch) at (-4.35,-0.85) {};
+        \pic at ($(policyBatch.west)+(0.14,0)$) {neticon};
+        \node[align=center, text width=2.30cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(policyBatch.center)+(0.45,0)$) {Red de política\\$\theta$};
+        \node[critico] (critic) at (1.05,-0.85) {};
+        \pic at ($(critic.west)+(0.14,0)$) {criticicon};
+        \node[align=center, text width=2.30cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(critic.center)+(0.45,0)$) {Red del crítico\\$\phi$};
+        \node[aprendizajeBox, minimum width=2.65cm] (adv) at (5.50,-0.85) {Cálculo de $\hat{A}_t$};
+        \node[aprendizajeBox, minimum width=2.85cm] (update) at (-4.35,-2.75) {Objetivo\\$J(\theta)$};
+
+        \draw[flujo, -] (6.20,0.90) -- node[etiqueta, right=3pt] {Muestras} (6.20,0.35) -- (-4.35,0.35);
+        \draw[flujo] (-4.35,0.35) -- node[etiqueta, left=2pt] {$s_t, a_t$} (policyBatch.north);
+        \draw[flujo] (critic.north |- 0,0.35) -- node[etiqueta, left=2pt] {$s_t, s_{t+1}$} (critic.north);
+        \draw[flujo] (5.50,0.35) -- node[etiqueta, right=2pt] {$r_{t+1}, d_{t+1}$} (adv.north);
+
+        \draw[flujo] (policyBatch.south) -- node[etiqueta, right=3pt] {$\log \pi_\theta(a_t\mid s_t)$} (update.north);
+        \draw[flujo] (critic.east) -- node[etiqueta, above=2pt] {$V_\phi$} (adv.west);
+        \draw[flujo] (adv.south) |- node[etiqueta, right=3pt, pos=0.18] {$\hat{A}_t$} (update.east);
+        \draw[gradiente] (update.west) -- (-7.15,-2.75) |- (policyBatch.west);
+        \node[etiqueta, left=2pt, text=colConflicto!85!black] at (-7.15,-1.80) {$\nabla_\theta$};
+
+    \end{tikzpicture}
+    \endgroup
     \caption[Red de política para un espacio discreto de acciones]{Red de política para un espacio discreto de acciones \cite{konda2003actorcritic}.}
     \label{fig:red_politica}
 \end{figure}
@@ -1327,19 +1382,19 @@ La optimización de políticas se fundamenta en aislar la contribución específ
 \end{equation}
 En esta expresión, $Q^\pi(s, a)$ es el retorno esperado al seleccionar la acción $a$ en el estado $s$ bajo la política $\pi$, y $V^\pi(s) = \mathbb{E}_{a\sim\pi}[Q^\pi(s,a)]$ representa el valor esperado medio en dicho estado. Un valor $A^\pi(s, a) > 0$ señala que la fase semafórica ejecutada supera el desempeño promedio de la intersección ante esas condiciones de cola, mientras que $A^\pi(s, a) < 0$ indica una decisión comparativamente deficiente.
 
-El estimador \acrshort{acr-gae} combina errores de diferencia temporal de varios pasos \cite{schulman2015high}. Para una secuencia finita de transiciones de un mismo episodio, sea $T$ el índice de la última transición observada, que va de $S_T$ a $S_{T+1}$:
+El estimador \acrshort{acr-gae} combina errores de diferencia temporal de varios pasos \cite{schulman2015high}. Para una secuencia finita de transiciones de un mismo episodio, sea $T$ el índice de la última transición observada, que va de $s_T$ a $s_{T+1}$:
 \begin{equation}
     \hat{A}_t^{\text{GAE}(\gamma, \lambda)} \doteq \sum_{l=0}^{T-t} (\gamma \lambda)^l \delta_{t+l}^V
     \label{eq:gae}
 \end{equation}
-donde $\delta_t^V=R_{t+1}+\gamma(1-d_{t+1})V_\phi(S_{t+1})-V_\phi(S_t)$ es el residuo de diferencia temporal del crítico. El indicador $d_{t+1}$ vale uno cuando termina el episodio y cero en otro caso. Si la recolección se interrumpe antes de un estado terminal, el último residuo conserva el término $\gamma V_\phi(S_{T+1})$. El parámetro $\lambda\in[0,1]$ regula el peso de los residuos posteriores. Con $\lambda=0$ solo se usa el residuo de un paso, que depende de la estimación del crítico; con $\lambda=1$ y un episodio completo se obtiene el retorno descontado observado menos el valor estimado del estado, con mayor varianza en general.
+donde $\delta_t^V=r_{t+1}+\gamma(1-d_{t+1})V_\phi(s_{t+1})-V_\phi(s_t)$ es el residuo de diferencia temporal del crítico; coincide con el error $\delta_t$ de la Ecuación \eqref{eq:actor_critic_td}. El indicador $d_{t+1}$ vale uno cuando termina el episodio y cero en otro caso. Si la recolección se interrumpe antes de un estado terminal, el último residuo conserva el término $\gamma V_\phi(s_{T+1})$. El parámetro $\lambda\in[0,1]$ regula el peso de los residuos posteriores. Con $\lambda=0$ solo se usa el residuo de un paso, que depende de la estimación del crítico; con $\lambda=1$ y un episodio completo se obtiene el retorno descontado observado menos el valor estimado del estado, con mayor varianza en general.
 
 El Teorema del Gradiente de Política (\textit{Policy Gradient Theorem}) \cite{sutton1999policygradient} fundamenta la optimización directa del retorno esperado $J(\theta)$. Para reducir la varianza, se usa el valor del estado como línea de base: al restarlo del valor de la acción se obtiene la ventaja. El gradiente se aproxima mediante un promedio sobre un lote de transiciones:
 \begin{equation}
-    \nabla_\theta J(\theta) \approx \hat{\mathbb{E}}_t \left[ \nabla_\theta \log \pi_\theta(A_t \mid S_t) \hat{A}_t \right]
+    \nabla_\theta J(\theta) \approx \hat{\mathbb{E}}_t \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \hat{A}_t \right]
     \label{eq:gradiente_politica}
 \end{equation}
-donde $\pi_\theta(A_t \mid S_t)$ denota la probabilidad asignada a la fase $A_t$ bajo los parámetros $\theta$, y $\hat{A}_t$ es la ventaja estimada mediante \acrshort{acr-gae}. La esperanza muestral promedia los productos correspondientes a las transiciones recolectadas. Una ventaja positiva favorece la probabilidad de la fase observada, mientras que una negativa la reduce; esta interpretación describe la dirección de la actualización, no garantiza que cada paso de entrenamiento aumente el retorno observado.
+donde $\pi_\theta(a_t \mid s_t)$ denota la probabilidad asignada a la fase $a_t$ bajo los parámetros $\theta$, y $\hat{A}_t$ es la ventaja estimada mediante \acrshort{acr-gae}. La esperanza muestral promedia los productos correspondientes a las transiciones recolectadas. Una ventaja positiva favorece la probabilidad de la fase observada, mientras que una negativa la reduce; esta interpretación describe la dirección de la actualización, no garantiza que cada paso de entrenamiento aumente el retorno observado.
 
 \subsubsection[Proximal Policy Optimization (PPO)]{Proximal Policy Optimization (\acrshort{acr-ppo}) y control de las actualizaciones}
 
@@ -1358,22 +1413,22 @@ La implementación de TRPO optimiza el objetivo sustituto sujeto a un límite so
 
 Como alternativa de primer orden, \acrshort{acr-ppo} \cite{schulman2017ppo} reemplaza la restricción formal por el \glsdisp{acr-clip}{\textit{Clipped Surrogate Objective} (\glsentryshort{acr-clip})}, que busca limitar actualizaciones excesivas, sin transferir automáticamente la garantía teórica de \acrshort{acr-trpo}. Para construir este objetivo, \acrshort{acr-ppo} compara la probabilidad de una misma acción en un mismo estado bajo la política actual y bajo la política que recolectó el lote de transiciones. La razón entre ambas probabilidades se define en la Ecuación \eqref{eq:razon_ppo}.
 \begin{equation}
-    r_t(\theta) \doteq \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
+    \rho_t(\theta) \doteq \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
     \label{eq:razon_ppo}
 \end{equation}
 En esta expresión, $\pi_{\theta_{\text{old}}}$ representa la política que recolectó el lote. A partir de esta razón, \acrshort{acr-ppo} construye el objetivo recortado definido en la Ecuación \eqref{eq:objetivo_clip_ppo}, que maximiza durante el entrenamiento.
 \begin{equation}
-    L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( r_t(\theta) \hat{A}_t, \, \text{clip}(r_t(\theta), 1-\epsilon_{\mathrm{clip}}, 1+\epsilon_{\mathrm{clip}}) \hat{A}_t \right) \right]
+    J^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( \rho_t(\theta) \hat{A}_t, \, \text{clip}(\rho_t(\theta), 1-\epsilon_{\mathrm{clip}}, 1+\epsilon_{\mathrm{clip}}) \hat{A}_t \right) \right]
     \label{eq:objetivo_clip_ppo}
 \end{equation}
 En la Ecuación \eqref{eq:objetivo_clip_ppo}, $\epsilon_{\mathrm{clip}}>0$ fija el margen de recorte. La función $\operatorname{clip}(x,l,u)$ conserva $x$ si está entre $l$ y $u$, devuelve $l$ si queda por debajo y $u$ si lo supera. Así, una ventaja positiva deja de incentivar aumentos de la razón por encima de $1+\epsilon_{\mathrm{clip}}$, y una ventaja negativa deja de incentivar reducciones por debajo de $1-\epsilon_{\mathrm{clip}}$. Este mecanismo limita el incentivo del objetivo; no impone una restricción estricta al cambio de la política.
 
 En la arquitectura actor-crítico, este objetivo de política se combina con la regresión del crítico y un término de regularización entrópica:
 \begin{equation}
-    J^{\text{PPO}}(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - R_t^{\text{target}} \right)^2 \right] + c_2 \hat{\mathbb{E}}_t\left[S[\pi_\theta](s_t)\right]
+    J^{\text{PPO}}(\theta, \phi) = J^{\text{CLIP}}(\theta) - c_1 \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - \hat{G}_t \right)^2 \right] + c_2 \hat{\mathbb{E}}_t\left[\mathcal{H}[\pi_\theta](s_t)\right]
     \label{eq:objetivo_combinado_ppo}
 \end{equation}
-donde $\phi$ son los parámetros del crítico, $R_t^{\text{target}}$ es el retorno objetivo estimado (calculado antes de las actualizaciones como $\hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ con los parámetros previos $\phi_{\text{old}}$ y mantenido fijo durante la optimización de $\phi$), $S[\pi_\theta](s_t) \doteq -\sum_a \pi_\theta(a \mid s_t) \log \pi_\theta(a \mid s_t)$ es la entropía de Shannon de la política en $s_t$, y $c_1, c_2 > 0$ son coeficientes de ponderación \cite{schulman2017ppo}. La inclusión del término entrópico favorece la exploración activa al penalizar distribuciones excesivamente concentradas, favoreciendo que se consideren distintas fases durante el aprendizaje.
+donde $\phi$ son los parámetros del crítico, $\hat{G}_t$ es el retorno objetivo estimado (calculado antes de las actualizaciones como $\hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ con los parámetros previos $\phi_{\text{old}}$ y mantenido fijo durante la optimización de $\phi$), $\mathcal{H}[\pi_\theta](s_t) \doteq -\sum_a \pi_\theta(a \mid s_t) \log \pi_\theta(a \mid s_t)$ es la entropía de Shannon de la política en $s_t$, y $c_1, c_2 > 0$ son coeficientes de ponderación \cite{schulman2017ppo}. La inclusión del término entrópico favorece la exploración activa al penalizar distribuciones excesivamente concentradas, favoreciendo que se consideren distintas fases durante el aprendizaje.
 
 Cada \gls{iteracion_entrenamiento} de \acrshort{acr-ppo} comienza con la recolección de secuencias de transiciones (\glspl{rollout}) mediante la política vigente $\pi_{\theta_{\text{old}}}$. El algoritmo reúne las secuencias en un lote, lo reutiliza durante un número acotado de épocas de optimización y luego lo descarta. De este modo, cada lote nuevo procede de la política vigente en esa iteración. El Algoritmo \ref{alg:ppo} describe el ciclo.
 
@@ -1381,7 +1436,7 @@ Cada \gls{iteracion_entrenamiento} de \acrshort{acr-ppo} comienza con la recolec
 \caption{Proximal Policy Optimization (\acrshort{acr-ppo})}
 \label{alg:ppo}
 \begin{algorithmic}[1]
-\Statex \textbf{Entrada:} entorno, horizonte de recolección, épocas $K$, $\gamma$, $\lambda_{\mathrm{GAE}}$ y $\epsilon_{\mathrm{clip}}$
+\Statex \textbf{Entrada:} entorno, horizonte de recolección, épocas $K$, $\gamma$, $\lambda$ y $\epsilon_{\mathrm{clip}}$
 \Statex \textbf{Salida:} parámetros entrenados $\theta$ del actor y $\phi$ del crítico
 \State Inicializar los parámetros del actor $\theta$ y del crítico $\phi$
 \State Inicializar la política de recolección con $\theta_{\mathrm{old}} \leftarrow \theta$
@@ -1390,8 +1445,8 @@ Cada \gls{iteracion_entrenamiento} de \acrshort{acr-ppo} comienza con la recolec
     \State Calcular los retornos objetivo y las ventajas estimadas $\hat{A}_t$
     \For{época $= 1$ hasta $K$}
         \State Muestrear minilotes del conjunto de trayectorias recolectado
-        \State Calcular $r_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)}$
-        \State Actualizar $\theta$ maximizando $L^{\mathrm{CLIP}}(\theta)$
+        \State Calcular $\rho_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)}$
+        \State Actualizar $\theta$ maximizando $J^{\mathrm{CLIP}}(\theta)$
         \State Actualizar $\phi$ minimizando el error cuadrático del valor
         \State Incorporar, si corresponde, un término de entropía para favorecer la exploración
     \EndFor
@@ -1412,17 +1467,19 @@ La Figura \ref{fig:marl_interaction} muestra dos intersecciones vecinas y ejempl
 
 \begin{figure}[!htbp]
     \centering
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\small,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         asphalt/.style={fill=black!72,draw=none},
-        junctionA/.style={fill=catMelocoton!88,draw=catMelocoton!55!black,line width=1pt},
-        junctionB/.style={fill=catVerdeMenta!88,draw=catVerdeMenta!45!black,line width=1pt},
+        junctionA/.style={fill=catRosaSalmon!60,draw=catRosaSalmon!70!black,line width=1pt},
+        junctionB/.style={fill=seqNivelTres!72,draw=seqNivelTres!75!black,line width=1pt},
         curb/.style={draw=black!90,line width=1pt},
         lane/.style={draw=white!55,line width=0.8pt,dash pattern=on 5pt off 4pt},
         movement/.style={-{Stealth[length=10pt,width=7pt]},draw=catAzulCielo,line width=2.7pt,line cap=round},
         car/.style={rectangle,rounded corners=2pt,draw=black!88,fill=white,line width=0.8pt,minimum width=0.76cm,minimum height=0.38cm,inner sep=0pt},
-        agentA/.style={draw=catMelocoton!65!black,fill=catMelocoton,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt},
-        agentB/.style={draw=catVerdeMenta!50!black,fill=catVerdeMenta,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt}
+        agentA/.style={draw=catRosaSalmon!70!black,fill=catRosaSalmon!60,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt},
+        agentB/.style={draw=seqNivelTres!75!black,fill=seqNivelTres!72,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt}
     ]
         \def\roadW{2.7}
         \pgfmathsetmacro{\halfRoad}{\roadW/2}
@@ -1473,12 +1530,12 @@ La Figura \ref{fig:marl_interaction} muestra dos intersecciones vecinas y ejempl
         \node[agentB] (agentTwo) at (\crossTwo,2.75) {\textbf{Agente 2}};
         % Leaders externos vinculan cada agente con la esquina de su cruce;
         % evitan confundirse con movimientos sobre la calzada.
-        \draw[catMelocoton!65!black,line width=0.8pt] (agentOne.west) -- (-5.8,2.75) -- (-5.8,0.22) -- (-5.35,0.05);
-        \fill[catMelocoton!65!black] (-5.35,0.05) circle (1.6pt);
-        \draw[catVerdeMenta!50!black,line width=0.8pt] (agentTwo.east) -- (5.8,2.75) -- (5.8,0.22) -- (5.35,0.05);
-        \fill[catVerdeMenta!50!black] (5.35,0.05) circle (1.6pt);
-        \node[font=\sffamily\normalsize\bfseries,text=black!85] at (\crossOne,-0.33) {Cruce 1};
-        \node[font=\sffamily\normalsize\bfseries,text=black!85] at (\crossTwo,-0.33) {Cruce 2};
+        \draw[catRosaSalmon!70!black,line width=0.8pt] (agentOne.west) -- (-5.8,2.75) -- (-5.8,0.22) -- (-5.35,0.05);
+        \fill[catRosaSalmon!70!black] (-5.35,0.05) circle (1.6pt);
+        \draw[seqNivelTres!75!black,line width=0.8pt] (agentTwo.east) -- (5.8,2.75) -- (5.8,0.22) -- (5.35,0.05);
+        \fill[seqNivelTres!75!black] (5.35,0.05) circle (1.6pt);
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries,text=black!85] at (\crossOne,-0.33) {Cruce 1};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries,text=black!85] at (\crossTwo,-0.33) {Cruce 2};
 
         % Dos accesos entrantes adicionales esperan antes de sus cruces.
         % Norte -> sur: carril oeste; sur -> norte: carril este (circulación derecha).
@@ -1496,8 +1553,8 @@ La Figura \ref{fig:marl_interaction} muestra dos intersecciones vecinas y ejempl
                 \fill[catAzulCielo!50] (0.035,-0.105) rectangle (0.22,0.105);
             \end{scope}
         }
-        \node[font=\sffamily\small\bfseries,text=black!80,anchor=west] at (-2.53,1.15) {En espera};
-        \node[font=\sffamily\small\bfseries,text=black!80,anchor=east] at (2.53,-3.92) {En espera};
+        \node[font=\sffamily\fontsize{9}{11}\selectfont\bfseries,text=black!80,anchor=west] at (-2.53,1.15) {En espera};
+        \node[font=\sffamily\fontsize{9}{11}\selectfont\bfseries,text=black!80,anchor=east] at (2.53,-3.92) {En espera};
 
         % Movimiento ilustrativo directo: sale del cruce 1 y termina en la
         % aproximación al cruce 2. Los vehículos quedan sobre esa misma trayectoria.
@@ -1509,10 +1566,11 @@ La Figura \ref{fig:marl_interaction} muestra dos intersecciones vecinas y ejempl
         }
 
         % Etiqueta breve del acceso de llegada, fuera de la calzada.
-        \node[font=\sffamily\small,align=center,text=black!85] (llegada) at (0.2,-3.05) {Arribos al cruce 2};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont,align=center,text=black!85] (llegada) at (0.2,-3.05) {Arribos al cruce 2};
         \draw[white,line width=1.05pt] (llegada.north) -- (2.34,\pathY);
         \fill[white,draw=black!55,line width=0.4pt] (2.34,\pathY) circle (1.55pt);
     \end{tikzpicture}
+    \endgroup
     \caption[Movimiento entre intersecciones vecinas]{Ejemplo conceptual del movimiento de vehículos entre dos intersecciones vecinas.}
     \label{fig:marl_interaction}
 \end{figure}
@@ -1556,7 +1614,7 @@ La transición desde el aprendizaje individual hacia el dominio multiagente intr
         \left|\boldsymbol{\mathcal{A}}\right| = \prod_{i=1}^{n} \left|\mathcal{A}_i\right|.
         \label{eq:espacio_acciones_conjunto}
     \end{equation}
-    Cuando todos los agentes poseen $A$ acciones, esta cardinalidad es $A^n$ y, por tanto, crece exponencialmente con el número de agentes. Para una red de escala urbana, evaluar o enumerar exhaustivamente $\boldsymbol{\mathcal{A}}$ deja de ser una alternativa viable, lo que motiva el diseño de enfoques escalables, como políticas de decisión localmente descentralizadas.
+    Cuando todos los agentes tienen el mismo número de acciones, $|\mathcal{A}_i| = |\mathcal{A}|$, esta cardinalidad es $|\mathcal{A}|^n$ y, por tanto, crece exponencialmente con el número de agentes. Para una red de escala urbana, evaluar o enumerar exhaustivamente $\boldsymbol{\mathcal{A}}$ deja de ser una alternativa viable, lo que motiva el diseño de enfoques escalables, como políticas de decisión localmente descentralizadas.
 
     \item \textbf{No estacionariedad y el problema del valor objetivo cambiante:} desde la perspectiva local del agente $i$, la función de transición ambiental percibida se expresa en la Ecuación \eqref{eq:no_estacionariedad}.
     \begin{equation}
@@ -1590,53 +1648,56 @@ Los algoritmos multiagente pueden clasificarse según la información disponible
 
 \begin{figure}[!htbp]
     \centering
-    \resizebox{0.96\textwidth}{!}{%
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\small,
-        box/.style={draw, rounded corners=4pt, thick, align=center, font=\sffamily\small, fill=catAzulCielo!12},
-        actor/.style={box, draw=colAgente!80!black, fill=colAgente!15, minimum width=2.2cm, minimum height=1cm},
-        critic/.style={box, draw=colConflicto, fill=catRosaSalmon!20, minimum width=5.5cm, minimum height=1.2cm},
-        arr/.style={-{Stealth[length=5pt]}, thick, draw=black!70},
-        lbl/.style={font=\sffamily\footnotesize, inner sep=1pt}
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
+        box/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, font=\sffamily\fontsize{9.5}{11.5}\selectfont, fill=colEntorno!18},
+        actor/.style={box, draw=colAgente!80!black, fill=colAgente!20, minimum width=2.2cm, minimum height=1.05cm},
+        critic/.style={box, draw=catMelocoton!75!black, fill=catMelocoton!38, minimum width=5.2cm, minimum height=1.2cm},
+        arr/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, draw=black!75},
+        lbl/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=2pt}
     ]
         % --- ETAPA DE ENTRENAMIENTO ---
-        \node[font=\bfseries\small] at (-0.5, 4.3) {1. Entrenamiento};
-        \draw[dashed, draw=gray!70, rounded corners, fill=gray!5] (-4.8, -1) rectangle (3.8, 4.0);
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (-3.5, 4.35) {1. Entrenamiento};
+        \draw[dashed, draw=gray!70, rounded corners, fill=gray!5] (-7.7, -1.1) rectangle (0.7, 4.0);
 
         % Estado Global
-        \node[box, fill=colEntorno!25, draw=colEntorno!80!black, minimum width=4cm] (estado) at (-0.5, 3.2) {Estado Global ($s$)};
+        \node[box, fill=colEntorno!18, draw=colEntorno!75!black, minimum width=4.0cm, minimum height=0.95cm] (estado) at (-3.5, 3.25) {Estado Global ($s$)};
 
         % Crítico centralizado
-        \node[critic] (critico) at (-0.5, 1.5) {Crítico centralizado\\$V_\phi(s)$};
+        \node[critic] (critico) at (-3.5, 1.55) {Crítico centralizado\\$V_\phi(s)$};
 
         % Actores
-        \node[actor] (actor1) at (-2.5, -0.2) {Actor 1\\$\pi_{\theta_1}$};
-        \node[actor] (actor2) at (1.5, -0.2) {Actor $n$\\$\pi_{\theta_n}$};
-        \node[text=black!50] at (-0.5, -0.2) {$\dots$};
+        \node[actor] (actor1) at (-5.35, -0.25) {Actor 1\\$\pi_{\theta_1}$};
+        \node[actor] (actor2) at (-1.65, -0.25) {Actor $n$\\$\pi_{\theta_n}$};
+        \node[text=black!50] at (-3.5, -0.25) {$\dots$};
 
         % Conexiones Entrenamiento
         \draw[arr] (estado) -- (critico);
-        \draw[arr, dashed, draw=colConflicto!72!black] (critico.210) |- (-2.5, 0.6) -- node[left, font=\scriptsize, text=colConflicto!72!black] {Ventaja / valor} (actor1.north);
-        \draw[arr, dashed, draw=colConflicto!72!black] (critico.330) |- (1.5, 0.6) -- node[right, font=\scriptsize, text=colConflicto!72!black] {Ventaja / valor} (actor2.north);
+        \draw[arr, dashed, draw=colConflicto!80!black] (critico.200) -| (actor1.north);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=east] at (-5.45, 0.72) {Ventaja /\\valor};
+        \draw[arr, dashed, draw=colConflicto!80!black] (critico.340) -| (actor2.north);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=west] at (-1.55, 0.72) {Ventaja /\\valor};
 
-        \draw[arr] (-2.5, -1.6) -- node[left, lbl] {$o_1$} (actor1);
-        \draw[arr] (1.5, -1.6) -- node[right, lbl] {$o_n$} (actor2);
+        \draw[arr] (-5.35, -1.65) -- node[left, lbl] {$o_1$} (actor1);
+        \draw[arr] (-1.65, -1.65) -- node[right, lbl] {$o_n$} (actor2);
 
         % --- ETAPA DE EJECUCIÓN ---
-        \node[font=\bfseries\small] at (7.1, 4.3) {2. Ejecución};
-        \draw[dashed, draw=gray!70, rounded corners, fill=gray!5] (4.6, -1) rectangle (9.6, 4.0);
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (4.45, 4.35) {2. Ejecución};
+        \draw[dashed, draw=gray!70, rounded corners, fill=gray!5] (1.3, -1.1) rectangle (7.6, 4.0);
 
-        \node[actor] (actor1_ex) at (5.6, 1.5) {Actor 1\\$\pi_{\theta_1}$};
-        \node[actor] (actor2_ex) at (8.6, 1.5) {Actor $n$\\$\pi_{\theta_n}$};
-        \node[text=black!50] at (7.1, 1.5) {$\dots$};
+        \node[actor] (actor1_ex) at (2.85, 1.55) {Actor 1\\$\pi_{\theta_1}$};
+        \node[actor] (actor2_ex) at (6.05, 1.55) {Actor $n$\\$\pi_{\theta_n}$};
+        \node[text=black!50] at (4.45, 1.55) {$\dots$};
 
         % Conexiones Ejecución
-        \draw[arr] (5.6, -0.2) -- node[left, lbl] {$o_1$} (actor1_ex);
-        \draw[arr] (8.6, -0.2) -- node[right, lbl] {$o_n$} (actor2_ex);
-        \draw[arr] (actor1_ex) -- node[left, lbl] {$a_1$} (5.6, 3.2);
-        \draw[arr] (actor2_ex) -- node[right, lbl] {$a_n$} (8.6, 3.2);
-    \end{tikzpicture}%
-    }
+        \draw[arr] (2.85, -0.25) -- node[left, lbl] {$o_1$} (actor1_ex);
+        \draw[arr] (6.05, -0.25) -- node[right, lbl] {$o_n$} (actor2_ex);
+        \draw[arr] (actor1_ex) -- node[left, lbl] {$a_1$} (2.85, 3.35);
+        \draw[arr] (actor2_ex) -- node[right, lbl] {$a_n$} (6.05, 3.35);
+    \end{tikzpicture}
+    \endgroup
     \caption[Paradigma de entrenamiento centralizado con ejecución descentralizada (CTDE)]{Paradigma de entrenamiento centralizado con ejecución descentralizada (\mbox{\acrshort{acr-ctde}}).}
     \label{fig:ctde_architecture}
 \end{figure}
@@ -1662,12 +1723,12 @@ Las ecuaciones \eqref{eq:objetivo_mappo} y \eqref{eq:perdida_valor_mappo}, junto
 
 El objetivo de optimización de los actores, en ese esquema simplificado, promedia los términos individuales de recorte \acrshort{acr-ppo} sobre los $n$ agentes, como se expresa en la Ecuación \eqref{eq:objetivo_mappo}.
 \begin{equation}
-    L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \frac{1}{n} \sum_{i=1}^n \min\left( r_t^i(\theta) \hat{A}_t(s_t, \mathbf{a}_t), \, \text{clip}(r_t^i(\theta), 1-\epsilon_{\mathrm{clip}}, 1+\epsilon_{\mathrm{clip}}) \hat{A}_t(s_t, \mathbf{a}_t) \right) \right].
+    J^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \frac{1}{n} \sum_{i=1}^n \min\left( \rho_{i,t}(\theta) \hat{A}_t(s_t, \mathbf{a}_t), \, \text{clip}(\rho_{i,t}(\theta), 1-\epsilon_{\mathrm{clip}}, 1+\epsilon_{\mathrm{clip}}) \hat{A}_t(s_t, \mathbf{a}_t) \right) \right].
     \label{eq:objetivo_mappo}
 \end{equation}
-En esta función objetivo, $r_t^i(\theta) = \frac{\pi_{\theta_i}(a_t^i \mid o_t^i)}{\pi_{\theta_{i,\text{old}}}(a_t^i \mid o_t^i)}$ denota la razón de probabilidad local de cada agente y $\epsilon_{\mathrm{clip}}$ es el margen de recorte. En el mismo esquema, el crítico centralizado se actualiza minimizando el error cuadrático frente al retorno objetivo $R_t^{\text{target}}$, estimado empíricamente sobre el lote de transiciones mediante la suma de la ventaja \acrshort{acr-gae} y el valor de estado previo $\hat{A}_t(s_t, \mathbf{a}_t) + V_{\phi_{\text{old}}}(s_t)$, calculado con los parámetros $\phi_{\text{old}}$ previos a la optimización y mantenido fijo al actualizar $\phi$ \cite{yu2022surprising,schulman2015high}:
+En esta función objetivo, $\rho_{i,t}(\theta) = \frac{\pi_{\theta_i}(a_{i,t} \mid o_{i,t})}{\pi_{\theta_{i,\text{old}}}(a_{i,t} \mid o_{i,t})}$ denota la razón de probabilidad local de cada agente y $\epsilon_{\mathrm{clip}}$ es el margen de recorte. En el mismo esquema, el crítico centralizado se actualiza minimizando el error cuadrático frente al retorno objetivo $\hat{G}_t$, estimado empíricamente sobre el lote de transiciones mediante la suma de la ventaja \acrshort{acr-gae} y el valor de estado previo $\hat{A}_t(s_t, \mathbf{a}_t) + V_{\phi_{\text{old}}}(s_t)$, calculado con los parámetros $\phi_{\text{old}}$ previos a la optimización y mantenido fijo al actualizar $\phi$ \cite{yu2022surprising,schulman2015high}:
 \begin{equation}
-    \mathcal{L}^{\text{VF}}(\phi) = \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - R_t^{\text{target}} \right)^2 \right].
+    \mathcal{L}^{\text{VF}}(\phi) = \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - \hat{G}_t \right)^2 \right].
     \label{eq:perdida_valor_mappo}
 \end{equation}
 
@@ -1686,40 +1747,40 @@ El Algoritmo \ref{alg:mappo} especifica el ciclo computacional de \acrshort{acr-
 \caption{Algoritmo Multi-Agent Proximal Policy Optimization (\acrshort{acr-mappo})}
 \label{alg:mappo}
 \begin{algorithmic}[1]
-\Statex \textbf{Entrada:} entorno multiagente, $n$ agentes, horizonte de recolección, épocas $K$, $\gamma$, $\lambda_{\mathrm{GAE}}$ y $\epsilon_{\mathrm{clip}}$
+\Statex \textbf{Entrada:} entorno multiagente, $n$ agentes, horizonte de recolección, épocas $K$, $\gamma$, $\lambda$ y $\epsilon_{\mathrm{clip}}$
 \Statex \textbf{Salida:} parámetros entrenados de los actores $\theta$ y del crítico centralizado $\phi$
 \State Inicializar los parámetros de la política (actor) $\theta$ y del valor (crítico) $\phi$
 \State Inicializar la política de recolección con $\theta_{\mathrm{old}} \leftarrow \theta$
-\State Inicializar el \textit{buffer} de datos $\mathcal{D} \leftarrow \emptyset$
+\State Inicializar el lote de datos $\mathcal{B} \leftarrow \emptyset$
 \For{iteración $= 1, 2, \dots$}
     \State Recolectar trayectorias \textit{on-policy} para todos los agentes utilizando la política conjunta $\boldsymbol{\pi}_{\theta_{\mathrm{old}}}$
     \State Calcular las ventajas conjuntas $\hat{A}_t(s_t, \mathbf{a}_t)$ mediante \acrshort{acr-gae} a partir del crítico centralizado $V_\phi(s_t)$
-    \State Calcular los retornos objetivos $R_t^{\text{target}}$ para el crítico
-    \State Almacenar las transiciones $(s_t, \mathbf{o}_t, \mathbf{a}_t, \hat{A}_t, R_t^{\text{target}})$ en $\mathcal{D}$
+    \State Calcular los retornos objetivo $\hat{G}_t$ para el crítico
+    \State Almacenar las transiciones $(s_t, \mathbf{o}_t, \mathbf{a}_t, \hat{A}_t, \hat{G}_t)$ en $\mathcal{B}$
     \For{época $= 1$ hasta $K$}
-        \State Muestrear minilotes de datos desde $\mathcal{D}$
+        \State Muestrear minilotes de datos desde $\mathcal{B}$
         \State Actualizar la política maximizando el objetivo de recorte por agente (Ecuación \eqref{eq:objetivo_mappo})
         \State Actualizar el crítico $\phi$ minimizando la pérdida de valor (Ecuación \eqref{eq:perdida_valor_mappo})
     \EndFor
     \State Actualizar la política de recolección: $\theta_{\mathrm{old}} \leftarrow \theta$
-    \State Vaciar el \textit{buffer} de datos $\mathcal{D} \leftarrow \emptyset$
+    \State Vaciar el lote de datos $\mathcal{B} \leftarrow \emptyset$
 \EndFor
 \end{algorithmic}
 \end{algorithm}
-Durante el entrenamiento, el crítico centralizado $V_\phi(s)$ procesa el estado global de la red vial para calcular ventajas conjuntas mediante \acrshort{acr-gae}, guiando la optimización paralela de los actores locales $\pi_{\theta_i}$ con el objetivo recortado. Al finalizar cada iteración, el \textit{buffer} $\mathcal{D}$ se descarta por completo para preservar el régimen \textit{on-policy} del método. En la etapa de ejecución, el crítico se desacopla y cada agente actúa con autonomía computacional a partir de su vector local $o_t^i$. Los hiperparámetros de entrenamiento y la arquitectura de las redes se detallan en el Capítulo \ref{capitulo:metodologia}.
+Durante el entrenamiento, el crítico centralizado $V_\phi(s)$ procesa el estado global de la red vial para calcular ventajas conjuntas mediante \acrshort{acr-gae}, guiando la optimización paralela de los actores locales $\pi_{\theta_i}$ con el objetivo recortado. Al finalizar cada iteración, el lote $\mathcal{B}$ se descarta por completo para preservar el régimen \textit{on-policy} del método. En la etapa de ejecución, el crítico se desacopla y cada agente actúa con autonomía computacional a partir de su vector local $o_{i,t}$. Los hiperparámetros de entrenamiento y la arquitectura de las redes se detallan en el Capítulo \ref{capitulo:metodologia}.
 
 \subsection[HAPPO]{Heterogeneous-Agent Proximal Policy Optimization}\label{subsec:happo}
 
 En sistemas de control complejos, los agentes pueden presentar asimetrías físicas y operacionales: diferencias en la configuración de actuadores, distintos espacios de acciones o demandas regionales contrapuestas. En entornos homogéneos, compartir parámetros puede mejorar la eficiencia de aprendizaje; en entornos heterogéneos, esa práctica puede limitar la especialización. Además, las actualizaciones independientes no poseen una garantía general de convergencia debido al aprendizaje simultáneo no coordinado \cite{kuba2021trust}.
 
-Kuba et al. y Zhong et al. propusieron algoritmos de aprendizaje por refuerzo multiagente para políticas heterogéneas, sin exigir que todos los agentes compartan parámetros. Esta línea se denomina \glsdisp{acr-harl}{Aprendizaje por Refuerzo con Agentes Heterogéneos (\glsentryuseri{acr-harl}, \glsentryshort{acr-harl})}. Cada agente $i$ puede mantener su propia arquitectura y parámetros $\theta^i$, adaptados a su espacio de acciones local $\mathcal{A}_i$. En esta línea, \glsdisp{acr-hatrpo}{Optimización de Política por Región de Confianza con Agentes Heterogéneos (\glsentryuseri{acr-hatrpo}, \glsentryshort{acr-hatrpo})} y \glsdisp{acr-happo}{Optimización de Política Proximal con Agentes Heterogéneos (\glsentryuseri{acr-happo}, \glsentryshort{acr-happo})} emplean una actualización secuencial de los agentes. \acrshort{acr-happo} sustituye la restricción \acrshort{acr-kl} de la formulación de región de confianza por un objetivo recortado. Zhong et al. lo encuadran en el marco de \glsdisp{acr-haml}{Aprendizaje Espejo con Agentes Heterogéneos (\glsentryuseri{acr-haml}, \glsentryshort{acr-haml})}, que establece resultados de mejora monótona y convergencia bajo sus condiciones, entre ellas una recompensa compartida \cite{kuba2021trust,zhong2024heterogeneous}.
+Kuba et al. y Zhong et al. propusieron algoritmos de aprendizaje por refuerzo multiagente para políticas heterogéneas, sin exigir que todos los agentes compartan parámetros. Esta línea se denomina \glsdisp{acr-harl}{Aprendizaje por Refuerzo con Agentes Heterogéneos (\glsentryuseri{acr-harl}, \glsentryshort{acr-harl})}. Cada agente $i$ puede mantener su propia arquitectura y parámetros $\theta_i$, adaptados a su espacio de acciones local $\mathcal{A}_i$. En esta línea, \glsdisp{acr-hatrpo}{Optimización de Política por Región de Confianza con Agentes Heterogéneos (\glsentryuseri{acr-hatrpo}, \glsentryshort{acr-hatrpo})} y \glsdisp{acr-happo}{Optimización de Política Proximal con Agentes Heterogéneos (\glsentryuseri{acr-happo}, \glsentryshort{acr-happo})} emplean una actualización secuencial de los agentes. \acrshort{acr-happo} sustituye la restricción \acrshort{acr-kl} de la formulación de región de confianza por un objetivo recortado. Zhong et al. lo encuadran en el marco de \glsdisp{acr-haml}{Aprendizaje Espejo con Agentes Heterogéneos (\glsentryuseri{acr-haml}, \glsentryshort{acr-haml})}, que establece resultados de mejora monótona y convergencia bajo sus condiciones, entre ellas una recompensa compartida \cite{kuba2021trust,zhong2024heterogeneous}.
 
 \subsubsection{Compartición de parámetros y políticas heterogéneas}
 
 Una distinción central entre \acrshort{acr-mappo} y \acrshort{acr-happo} radica en la homogeneidad de las políticas y en el orden de actualización:
 \begin{itemize}
     \item \textbf{Compartición de parámetros:} en \acrshort{acr-mappo} se utiliza habitualmente cuando los agentes poseen espacios de observación y acción compatibles. Todos los agentes pueden compartir los mismos pesos $\theta_1 = \dots = \theta_n = \theta$, aunque la formulación de \acrshort{acr-mappo} también puede implementarse sin esta restricción.
-    \item \textbf{Políticas heterogéneas y actualización secuencial:} \acrshort{acr-happo} permite que cada agente mantenga una política independiente $\pi_{\theta^i}(a_i \mid o_i)$ y actualiza los actores siguiendo una permutación. El lote de trayectorias de la iteración actual se reutiliza de forma limitada; esto no equivale a un \textit{buffer} histórico de \textit{experience sharing} como el empleado por algoritmos específicos de compartición de experiencia.
+    \item \textbf{Políticas heterogéneas y actualización secuencial:} \acrshort{acr-happo} permite que cada agente mantenga una política independiente $\pi_{\theta_i}(a_i \mid o_i)$ y actualiza los actores siguiendo una permutación. El lote de trayectorias de la iteración actual se reutiliza de forma limitada; esto no equivale a un \textit{buffer} histórico de \textit{experience sharing} como el empleado por algoritmos específicos de compartición de experiencia.
 \end{itemize}
 
 \subsubsection{Lema de descomposición de la ventaja multiagente}
@@ -1748,34 +1809,34 @@ La descomposición de la ventaja es una identidad exacta bajo los supuestos coop
 
 Para explotar analíticamente esta descomposición teniendo en cuenta los cambios de los agentes ya actualizados, \acrshort{acr-happo} actualiza las políticas de los agentes de manera secuencial dentro de cada iteración $k$. En cada ciclo se sortea una permutación de los agentes $i_{1:n} \in \text{Sym}(n)$ (donde $\text{Sym}(n)$ representa el conjunto de todas las permutaciones posibles de los $n$ agentes) para que ningún agente ocupe siempre la misma posición en la secuencia \cite{kuba2021trust,wang2023order}.
 
-Cuando corresponde el turno del agente $i_m$, los agentes previos en la secuencia ($i_{1:m-1}$) ya han actualizado sus parámetros a $\theta_{k+1}^{i_j}$, mientras que los agentes posteriores ($i_{m+1:n}$) conservan aún sus parámetros previos $\theta_k^{i_j}$. Kuba et al. \cite{kuba2021trust} muestran que la esperanza de la ventaja marginal puede calcularse a partir de muestras de la política de referencia, ponderando la ventaja conjunta $A^{\boldsymbol{\pi}_k}(s, \mathbf{a})$ por las razones de los agentes ya actualizados y por la razón de la política candidata del agente en turno menos uno. La Ecuación \eqref{eq:happo_factor_m} agrupa la ventaja conjunta y la ponderación de los predecesores en el factor $M_{i_{1:m}}$:
+Cuando corresponde el turno del agente $i_m$, los agentes previos en la secuencia ($i_{1:m-1}$) ya han actualizado sus parámetros a $\theta_{i_j,k+1}$, mientras que los agentes posteriores ($i_{m+1:n}$) conservan aún sus parámetros previos $\theta_{i_j,k}$, que equivalen a $\theta_{i_j,\text{old}}$ de \acrshort{acr-ppo} y \acrshort{acr-mappo}. Kuba et al. \cite{kuba2021trust} muestran que la esperanza de la ventaja marginal puede calcularse a partir de muestras de la política de referencia, ponderando la ventaja conjunta $A^{\boldsymbol{\pi}_k}(s, \mathbf{a})$ por las razones de los agentes ya actualizados y por la razón de la política candidata del agente en turno menos uno. La Ecuación \eqref{eq:happo_factor_m} agrupa la ventaja conjunta y la ponderación de los predecesores en el factor $M_{i_{1:m}}$:
 \begin{equation}
-    M_{i_{1:m}}(s_t, \mathbf{a}_t) \doteq \left( \prod_{j=1}^{m-1} \frac{\pi_{\theta_{k+1}^{i_j}}^{i_j}(a_t^{i_j} \mid o_t^{i_j})}{\pi_{\theta_k^{i_j}}^{i_j}(a_t^{i_j} \mid o_t^{i_j})} \right) A^{\boldsymbol{\pi}_k}(s_t, \mathbf{a}_t)
+    M_{i_{1:m}}(s_t, \mathbf{a}_t) \doteq \left( \prod_{j=1}^{m-1} \frac{\pi_{\theta_{i_j,k+1}}(a_{i_j,t} \mid o_{i_j,t})}{\pi_{\theta_{i_j,k}}(a_{i_j,t} \mid o_{i_j,t})} \right) A^{\boldsymbol{\pi}_k}(s_t, \mathbf{a}_t)
     \label{eq:happo_factor_m}
 \end{equation}
-donde $\pi_{\theta_{k+1}^{i_j}}^{i_j}$ es la política recién optimizada del agente $i_j$ y $\pi_{\theta_k^{i_j}}^{i_j}$ es su versión previa. Para el primer agente ($m=1$), la productoria es vacía y $M_{i_1}(s_t, \mathbf{a}_t) \equiv A^{\boldsymbol{\pi}_k}(s_t, \mathbf{a}_t)$. En la formulación algorítmica práctica, el término acumulado $M_{i_{1:m}}$ se mantiene en una variable de memoria $M_{i_m}$ por cada agente, la cual se actualiza recursivamente conforme avanzan las optimizaciones precedentes. El factor $M_{i_{1:m}}$ actúa como un estimador de importancia que ajusta la ventaja conjunta al nuevo perfil de comportamiento sin requerir simulaciones adicionales en el entorno \cite{kuba2021trust}.
+donde $\pi_{\theta_{i_j,k+1}}$ es la política recién optimizada del agente $i_j$ y $\pi_{\theta_{i_j,k}}$ es su versión previa. Para el primer agente ($m=1$), la productoria es vacía y $M_{i_1}(s_t, \mathbf{a}_t) \equiv A^{\boldsymbol{\pi}_k}(s_t, \mathbf{a}_t)$. En la formulación algorítmica práctica, el término acumulado $M_{i_{1:m}}$ se mantiene en una variable de memoria $M_{i_m}$ por cada agente, la cual se actualiza recursivamente conforme avanzan las optimizaciones precedentes. El factor $M_{i_{1:m}}$ actúa como un estimador de importancia que ajusta la ventaja conjunta al nuevo perfil de comportamiento sin requerir simulaciones adicionales en el entorno \cite{kuba2021trust}.
 
 Así, la política del agente $i_m$ se optimiza maximizando el objetivo \acrshort{acr-clip} ponderado por $M_{i_{1:m}}$:
 \begin{equation}
     \begin{aligned}
-    L^{\text{HAPPO}}(\theta^{i_m}) = \hat{\mathbb{E}}_t \Big[\min\Big(&
-        r_t^{i_m}(\theta^{i_m}) M_{i_{1:m}}(s_t, \mathbf{a}_t), \\
-        &\text{clip}\!\left(r_t^{i_m}(\theta^{i_m}),
+    J^{\text{HAPPO}}(\theta_{i_m}) = \hat{\mathbb{E}}_t \Big[\min\Big(&
+        \rho_{i_m,t}(\theta_{i_m}) M_{i_{1:m}}(s_t, \mathbf{a}_t), \\
+        &\text{clip}\!\left(\rho_{i_m,t}(\theta_{i_m}),
         1-\epsilon_{\mathrm{clip}},1+\epsilon_{\mathrm{clip}}\right)
         M_{i_{1:m}}(s_t, \mathbf{a}_t)\Big)\Big]
     \end{aligned}
     \label{eq:happo_objetivo_clip}
 \end{equation}
-donde $r_t^{i_m}(\theta^{i_m}) = \frac{\pi_{\theta^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}{\pi_{\theta_k^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}$ representa la razón de probabilidad individual del agente.
+donde $\rho_{i_m,t}(\theta_{i_m}) = \frac{\pi_{\theta_{i_m}}(a_{i_m,t} \mid o_{i_m,t})}{\pi_{\theta_{i_m,k}}(a_{i_m,t} \mid o_{i_m,t})}$ representa la razón de probabilidad individual del agente.
 
-Concluida la optimización de $\theta^{i_m}$, se computa para cada muestra la razón post-optimización, evaluada en la misma acción y observación respecto de la política recolectora:
+Concluida la optimización de $\theta_{i_m}$, se computa para cada muestra la razón post-optimización, evaluada en la misma acción y observación respecto de la política recolectora:
 \begin{equation}
-    \rho_{\text{post},t}^{i_m} \doteq \frac{\pi_{\theta_{k+1}^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}{\pi_{\theta_k^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}
+    \rho^{\text{post}}_{i_m,t} \doteq \frac{\pi_{\theta_{i_m,k+1}}(a_{i_m,t} \mid o_{i_m,t})}{\pi_{\theta_{i_m,k}}(a_{i_m,t} \mid o_{i_m,t})}
     \label{eq:happo_rho_post}
 \end{equation}
 y se propaga recursivamente hacia los agentes pendientes mediante:
 \begin{equation}
-    M_{i_{1:m+1}}(s_t, \mathbf{a}_t) \leftarrow \rho_{\text{post},t}^{i_m} \cdot M_{i_{1:m}}(s_t, \mathbf{a}_t).
+    M_{i_{1:m+1}}(s_t, \mathbf{a}_t) \leftarrow \rho^{\text{post}}_{i_m,t} \cdot M_{i_{1:m}}(s_t, \mathbf{a}_t).
     \label{eq:happo_actualizacion_recursiva}
 \end{equation}
 
@@ -1792,42 +1853,44 @@ La garantía de \acrshort{acr-hatrpo} no se transfiere automáticamente al susti
 
 \begin{figure}[!htbp]
     \centering
+    \begingroup
+    \setstretch{1}
     \begin{tikzpicture}[
-        scale=0.84,
         >=Stealth,
-        font=\sffamily\small,
-        box/.style={draw, rounded corners=4pt, thick, align=center, font=\sffamily\small, fill=catAzulCielo!12, minimum height=1.1cm, minimum width=2.25cm},
-        old/.style={box, draw=gray!60, fill=gray!15, text=gray!80!black},
-        new/.style={box, draw=colDatoPrimario!90!black, fill=colDatoPrimario!20},
-        arr/.style={-{Stealth[length=6pt]}, thick, draw=black!70},
-        lbl/.style={font=\scriptsize, align=right, inner sep=2pt}
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
+        box/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, font=\sffamily\fontsize{9.5}{11.5}\selectfont, minimum height=1.15cm, minimum width=2.2cm},
+        old/.style={box, draw=colAgente!65!black, fill=colAgente!14, text=black!78},
+        new/.style={box, draw=seqNivelTres!82!black, fill=seqNivelTres!40, text=black!92},
+        arr/.style={-{Stealth[length=5.5pt,width=4.5pt]}, line width=0.9pt, draw=black!75},
+        lbl/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, align=center, inner sep=2pt}
     ]
-        % Etiquetas de Iteración a la izquierda (ancladas a la derecha con anchor=east para 0% superposición)
-        \node[font=\bfseries\small, text=gray!80!black, anchor=east] at (-1.5, 2.5) {Iteración $k$};
-        \node[font=\bfseries\small, text=colDatoPrimario!90!black, anchor=east] at (-1.5, 0) {Iteración $k+1$};
+        % Etiquetas de Iteración a la izquierda (ancladas a la derecha con anchor=east)
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=colAgente!65!black, anchor=east] at (-1.55, 2.4) {Iteración $k$};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=seqNivelTres!82!black, anchor=east] at (-1.55, 0) {Iteración $k+1$};
 
         % Nodos de Agentes en Iteración k (fila superior)
-        \node[old] (pi1k) at (0, 2.5) {Agente $i_1$\\$\pi_{\theta_k^{i_1}}^{i_1}$};
-        \node[old] (pi2k) at (5.2, 2.5) {Agente $i_2$\\$\pi_{\theta_k^{i_2}}^{i_2}$};
-        \node[old] (pink) at (12.2, 2.5) {Agente $i_n$\\$\pi_{\theta_k^{i_n}}^{i_n}$};
+        \node[old] (pi1k) at (0, 2.4) {Agente $i_1$\\$\pi_{\theta_{i_1,k}}$};
+        \node[old] (pi2k) at (4.35, 2.4) {Agente $i_2$\\$\pi_{\theta_{i_2,k}}$};
+        \node[old] (pink) at (10.55, 2.4) {Agente $i_n$\\$\pi_{\theta_{i_n,k}}$};
 
         % Nodos de Agentes en Iteración k+1 (fila inferior)
-        \node[new] (pi1new) at (0, 0) {Agente $i_1$\\$\pi_{\theta_{k+1}^{i_1}}^{i_1}$};
-        \node[new] (pi2new) at (5.2, 0) {Agente $i_2$\\$\pi_{\theta_{k+1}^{i_2}}^{i_2}$};
-        \node[new] (pinnew) at (12.2, 0) {Agente $i_n$\\$\pi_{\theta_{k+1}^{i_n}}^{i_n}$};
+        \node[new] (pi1new) at (0, 0) {Agente $i_1$\\$\pi_{\theta_{i_1,k+1}}$};
+        \node[new] (pi2new) at (4.35, 0) {Agente $i_2$\\$\pi_{\theta_{i_2,k+1}}$};
+        \node[new] (pinnew) at (10.55, 0) {Agente $i_n$\\$\pi_{\theta_{i_n,k+1}}$};
 
         % Actualizaciones verticales (flechas discontinuas; texto despejado a la izquierda)
-        \draw[arr, dashed] (pi1k) -- node[midway, left=3pt, font=\scriptsize, align=right] {Ventaja\\conjunta $\hat{A}$} (pi1new);
+        \draw[arr, dashed] (pi1k) -- node[midway, left=3pt, font=\sffamily\fontsize{8.5}{10}\selectfont, align=right] {Ventaja\\conjunta $\hat{A}$} (pi1new);
         \draw[arr, dashed] (pi2k) -- (pi2new);
         \draw[arr, dashed] (pink) -- (pinnew);
 
         % Propagación secuencial de M con interrupción explícita por agentes omitidos
-        \draw[arr, draw=colDatoPrimario!72!black, thick] (pi1new.east) -- node[above=10pt, align=center, font=\scriptsize, text=colDatoPrimario!72!black] {Factor de ventaja\\$M_{i_{1:2}}$} (pi2new.west);
-        \draw[draw=colDatoPrimario!72!black, thick] (pi2new.east) -- (7.15, 0);
-        \node[font=\large, text=black!60] at (7.85, 2.5) {$\cdots$};
-        \node[font=\large, text=colDatoPrimario!72!black] at (7.85, 0) {$\cdots$};
-        \draw[arr, draw=colDatoPrimario!72!black, thick] (8.55, 0) -- node[pos=0.44, above=10pt, align=center, font=\scriptsize, text=colDatoPrimario!72!black] {Factor de ventaja\\$M_{i_{1:n}}$} (pinnew.west);
+        \draw[arr, draw=seqNivelTres!82!black, line width=0.95pt] (pi1new.east) -- node[above=6pt, align=center, font=\sffamily\fontsize{8.5}{10}\selectfont, text=seqNivelTres!82!black] {Factor de ventaja\\$M_{i_{1:2}}$} (pi2new.west);
+        \draw[draw=seqNivelTres!82!black, line width=0.95pt] (pi2new.east) -- (6.10, 0);
+        \node[font=\sffamily\large, text=colAgente!65!black] at (6.55, 2.4) {$\cdots$};
+        \node[font=\sffamily\large, text=seqNivelTres!82!black] at (6.55, 0) {$\cdots$};
+        \draw[arr, draw=seqNivelTres!82!black, line width=0.95pt] (7.00, 0) -- node[pos=0.48, above=6pt, align=center, font=\sffamily\fontsize{8.5}{10}\selectfont, text=seqNivelTres!82!black] {Factor de ventaja\\$M_{i_{1:n}}$} (pinnew.west);
     \end{tikzpicture}
+    \endgroup
     \caption[Esquema de actualización secuencial de HAPPO]{Esquema teórico de actualización secuencial de \acrshort{acr-happo} con ventaja conjunta estimada $\hat{A}$.}
     \label{fig:happo_sequential}
 \end{figure}
@@ -1838,33 +1901,33 @@ El Algoritmo \ref{alg:happo} presenta la secuencia completa de optimización de 
 \caption{Algoritmo Heterogeneous-Agent Proximal Policy Optimization (\acrshort{acr-happo})}
 \label{alg:happo}
 \begin{algorithmic}[1]
-\Statex \textbf{Entrada:} entorno multiagente, conjunto $\mathcal{N}$ de $n$ agentes, horizonte de recolección, $\gamma$, $\lambda_{\mathrm{GAE}}$ y $\epsilon_{\mathrm{clip}}$
-\Statex \textbf{Salida:} políticas heterogéneas entrenadas $\{\theta^i\}_{i=1}^n$ y crítico centralizado $\phi$
-\State Inicializar los parámetros de las políticas individuales $\{\theta^i, \forall i \in \mathcal{N}\}$ y del crítico centralizado $V_\phi(s)$
+\Statex \textbf{Entrada:} entorno multiagente, conjunto $\mathcal{N}$ de $n$ agentes, horizonte de recolección, $\gamma$, $\lambda$ y $\epsilon_{\mathrm{clip}}$
+\Statex \textbf{Salida:} políticas heterogéneas entrenadas $\{\theta_i\}_{i=1}^n$ y crítico centralizado $\phi$
+\State Inicializar los parámetros de las políticas individuales $\{\theta_i, \forall i \in \mathcal{N}\}$ y del crítico centralizado $V_\phi(s)$
 \For{iteración $k = 1, 2, \dots$}
-    \State Fijar $\theta_k \leftarrow \theta$ y recolectar un conjunto de trayectorias $\mathcal{D}$ utilizando la política conjunta $\boldsymbol{\pi}_{\theta_k}$
+    \State Fijar $\theta_k \leftarrow \theta$ y recolectar un conjunto de trayectorias $\mathcal{B}$ utilizando la política conjunta $\boldsymbol{\pi}_{\theta_k}$
     \State Calcular el estimador de ventaja conjunta $\hat{A}(s, \mathbf{a})$ con \acrshort{acr-gae} a partir del crítico $V_\phi(s)$
-    \State Calcular los retornos objetivo $R_t^{\text{target}}$ utilizados para ajustar el crítico
+    \State Calcular los retornos objetivo $\hat{G}_t$ utilizados para ajustar el crítico
     \State Sortear una permutación de los agentes $i_{1:n} \in \text{Sym}(n)$
     \State Inicializar el factor acumulado: $M_{i_{1:1}}(s_t, \mathbf{a}_t) \leftarrow \hat{A}(s_t, \mathbf{a}_t)$
     \For{$m = 1 \dots n$}
-        \State Actualizar $\theta_k^{i_m}$ a $\theta_{k+1}^{i_m}$ maximizando el objetivo recortado (Ecuación \eqref{eq:happo_objetivo_clip}) con $M_{i_{1:m}}(s_t, \mathbf{a}_t)$
-        \State Recalcular la razón post-optimización: $\rho_{\text{post},t}^{i_m} \leftarrow \frac{\pi_{\theta_{k+1}^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}{\pi_{\theta_k^{i_m}}^{i_m}(a_t^{i_m} \mid o_t^{i_m})}$
+        \State Actualizar $\theta_{i_m,k}$ a $\theta_{i_m,k+1}$ maximizando el objetivo recortado (Ecuación \eqref{eq:happo_objetivo_clip}) con $M_{i_{1:m}}(s_t, \mathbf{a}_t)$
+        \State Recalcular la razón post-optimización: $\rho^{\text{post}}_{i_m,t} \leftarrow \frac{\pi_{\theta_{i_m,k+1}}(a_{i_m,t} \mid o_{i_m,t})}{\pi_{\theta_{i_m,k}}(a_{i_m,t} \mid o_{i_m,t})}$
         \If{$m < n$}
-            \State Actualizar el factor acumulado: $M_{i_{1:m+1}}(s_t, \mathbf{a}_t) \leftarrow \rho_{\text{post},t}^{i_m} \cdot M_{i_{1:m}}(s_t, \mathbf{a}_t)$
+            \State Actualizar el factor acumulado: $M_{i_{1:m+1}}(s_t, \mathbf{a}_t) \leftarrow \rho^{\text{post}}_{i_m,t} \cdot M_{i_{1:m}}(s_t, \mathbf{a}_t)$
         \EndIf
     \EndFor
-    \State Actualizar $\theta \leftarrow \{\theta_{k+1}^{i_m}\}_{m=1}^n$
+    \State Actualizar $\theta \leftarrow \{\theta_{i_m,k+1}\}_{m=1}^n$
     \State Actualizar el crítico centralizado $\phi$ mediante descenso de gradiente:
-    \Statex $\mathcal{L}^{\text{VF}}(\phi) = \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - R_t^{\text{target}} \right)^2 \right]$
+    \Statex $\mathcal{L}^{\text{VF}}(\phi) = \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - \hat{G}_t \right)^2 \right]$
 \EndFor
 \end{algorithmic}
 \end{algorithm}
-El procedimiento de \acrshort{acr-happo} organiza secuencialmente la actualización de los actores locales mediante la permutación aleatoria $i_{1:n}$ y la propagación recursiva de los factores acumulados $M_{i_{1:m}}$. Tras optimizar sucesivamente a los $n$ agentes sobre el lote de transiciones $\mathcal{D}$, el crítico centralizado $V_\phi$ ajusta sus parámetros mediante descenso de gradiente sobre los retornos acumulados. Durante la etapa de ejecución descentralizada, cada política local selecciona $a_i$ a partir de $o_i$, sin requerir evaluar el crítico centralizado ni comunicación entre agentes para seleccionar su acción \cite{kuba2021trust}.
+El procedimiento de \acrshort{acr-happo} organiza secuencialmente la actualización de los actores locales mediante la permutación aleatoria $i_{1:n}$ y la propagación recursiva de los factores acumulados $M_{i_{1:m}}$. Tras optimizar sucesivamente a los $n$ agentes sobre el lote de transiciones $\mathcal{B}$, el crítico centralizado $V_\phi$ ajusta sus parámetros mediante descenso de gradiente sobre los retornos acumulados. Durante la etapa de ejecución descentralizada, cada política local selecciona $a_i$ a partir de $o_i$, sin requerir evaluar el crítico centralizado ni comunicación entre agentes para seleccionar su acción \cite{kuba2021trust}.
 
 \begingroup
 \widowpenalty=10000
-La adaptación para control semafórico de este trabajo conserva la actualización sucesiva de los actores, pero asigna a cada agente pendiente un factor propio inicializado con su ventaja individual estandarizada $\hat{A}_i(s, \mathbf{a})$ —calculada mediante el crítico centralizado multi-salida a partir de las señales de recompensa individuales— y reiniciado en cada época. Tras optimizar a cada actor $i_m$, su razón $\rho_{\text{post},t}^{i_m}$ (calculada para cada muestra en la misma acción y observación respecto de la política recolectora) multiplica los factores de los agentes aún pendientes, sin recalcular las ventajas ni aplicar pasos de gradiente adicionales sobre estos. A diferencia del Algoritmo \ref{alg:happo}, la implementación actualiza el crítico al comienzo de cada época, antes de los actores (Sección \ref{subsec:mecanismos_algoritmos}).
+La adaptación para control semafórico de este trabajo conserva la actualización sucesiva de los actores, pero asigna a cada agente pendiente un factor propio inicializado con su ventaja individual estandarizada $\hat{A}_i(s, \mathbf{a})$ —calculada mediante el crítico centralizado multi-salida a partir de las señales de recompensa individuales— y reiniciado en cada época. Tras optimizar a cada actor $i_m$, su razón $\rho^{\text{post}}_{i_m,t}$ (calculada para cada muestra en la misma acción y observación respecto de la política recolectora) multiplica los factores de los agentes aún pendientes, sin recalcular las ventajas ni aplicar pasos de gradiente adicionales sobre estos. A diferencia del Algoritmo \ref{alg:happo}, la implementación actualiza el crítico al comienzo de cada época, antes de los actores (Sección \ref{subsec:mecanismos_algoritmos}).
 \par
 \endgroup
 
@@ -1881,11 +1944,11 @@ Para finalizar el estudio comparativo de los algoritmos derivados de \acrshort{a
 \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
 \hline
 \textbf{Eje de análisis} & \textbf{\acrshort{acr-ppo} de agente único} & \textbf{\acrshort{acr-ippo} independiente} & \textbf{\acrshort{acr-mappo} / \acrshort{acr-ctde}} & \textbf{\acrshort{acr-happo} / \acrshort{acr-harl}} \\ \hline
- \textbf{Paradigma} & agente único & \acrshort{acr-il} (descentralizado) & \acrshort{acr-ctde} (centralizado/desc.) & \acrshort{acr-ctde}; familia \acrshort{acr-harl} \\ \hline
- \textbf{Actores} & único $\pi_\theta(a \mid s)$ & $n$ políticas locales & actores locales; puede compartir parámetros & $n$ políticas heterogéneas \\ \hline
- \textbf{Arquitectura del crítico} & único $V_\phi(s)$ & $n$ críticos locales $V_{\phi_i}(o_i)$ & un crítico centralizado $V_\phi(s)$ & un crítico centralizado $V_\phi(s)$ \\ \hline
- \textbf{Optimización} & \acrshort{acr-ppo} estándar & \acrshort{acr-ppo} local simultáneo & \acrshort{acr-ppo} local con crítico global & actualización secuencial $i_{1:n}$ \\ \hline
- \textbf{Señal de ventaja} & ventaja local $\hat{A}(s, a)$ & ventaja local $\hat{A}_i(o_i, a_i)$ & ventaja conjunta $\hat{A}(s, \mathbf{a})$ & factor compuesto $M_{i_{1:m}}(s, \mathbf{a})$ \\ \hline
+ \textbf{Paradigma} & Agente único & \acrshort{acr-il} (descentralizado) & \acrshort{acr-ctde} (centralizado/desc.) & \acrshort{acr-ctde}; familia \acrshort{acr-harl} \\ \hline
+ \textbf{Actores} & Único $\pi_\theta(a \mid s)$ & $n$ políticas locales & Actores locales; puede compartir parámetros & $n$ políticas heterogéneas \\ \hline
+ \textbf{Arquitectura del crítico} & Único $V_\phi(s)$ & $n$ críticos locales $V_{\phi_i}(o_i)$ & Un crítico centralizado $V_\phi(s)$ & Un crítico centralizado $V_\phi(s)$ \\ \hline
+ \textbf{Optimización} & \acrshort{acr-ppo} estándar & \acrshort{acr-ppo} local simultáneo & \acrshort{acr-ppo} local con crítico global & Actualización secuencial $i_{1:n}$ \\ \hline
+ \textbf{Señal de ventaja} & Ventaja local $\hat{A}(s, a)$ & Ventaja local $\hat{A}_i(o_i, a_i)$ & Ventaja conjunta $\hat{A}(s, \mathbf{a})$ & Factor compuesto $M_{i_{1:m}}(s, \mathbf{a})$ \\ \hline
 \textbf{Mejora monótona} & No estricta para \acrshort{acr-ppo} & Sin garantía general & Sin garantía estricta & Bajo las condiciones de \acrshort{acr-haml} \\ \hline
 \textbf{Tipo de agente} & No aplica & Depende de la implementación & Pensado para agentes homogéneos; la compartición de parámetros es opcional & Pensado para agentes heterogéneos \\ \hline
 \end{tabular}

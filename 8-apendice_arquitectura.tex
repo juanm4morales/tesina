@@ -33,7 +33,7 @@ La Figura \ref{fig:uml_entorno_agentes} organiza las responsabilidades del entor
     rounded corners=2pt, thick
   },
   abstractclass/.style={
-    umlclass, fill=colEntorno!10
+    umlclass, fill=colInterfaz!14
   }
 ]
 
@@ -114,18 +114,19 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{0.98\textwidth}{!}{%
+\begingroup
+\setstretch{1}
 \begin{tikzpicture}[
   font=\sffamily\scriptsize,
-  node distance=0.6cm and 0.5cm,
+  node distance=0.6cm and 0.45cm,
   >=Stealth,
   umlclass/.style={
     rectangle, draw=colDatoPrimario!65!black, fill=catAzulCielo!10,
-    text width=4.8cm, inner sep=3pt,
+    text width=4.55cm, inner sep=3pt,
     rounded corners=2pt, thick
   },
   abstractclass/.style={
-    umlclass, fill=colInterfaz!10
+    umlclass, fill=colInterfaz!14
   }
 ]
 
@@ -142,7 +143,7 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
   };
 
   % DiffAccumulatedWaitingTimeReward
-  \node[umlclass, below left=of rewardfn, xshift=-0.2cm] (diffacc) {
+  \node[umlclass, below left=of rewardfn, xshift=0cm] (diffacc) {
     \begin{center}\textbf{DiffAccWaitingTimeNormalized}\end{center}
     \rule{\linewidth}{0.4pt}
     + \texttt{compute\_reward(tl\_id: str): float}
@@ -159,10 +160,10 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
   };
 
   % NeighborhoodRelevanceReward
-  \node[umlclass, below right=of rewardfn, xshift=0.2cm] (neighrel) {
+  \node[umlclass, below right=of rewardfn, xshift=0cm] (neighrel) {
     \begin{center}\textbf{NeighborhoodRelevanceReward}\end{center}
     \rule{\linewidth}{0.4pt}
-    - \texttt{neighborhood\_relevance: float ($\rho_{\mathrm{coop}}$)}\\
+    - \texttt{neighborhood\_relevance: float ($\omega_{\mathrm{coop}}$)}\\
     - \texttt{\_base\_reward\_fn: RewardFn}\\
     - \texttt{\_neighbor\_reward\_fn:}\\
     \phantom{- }\texttt{NeighborAvgReward}\\
@@ -177,9 +178,9 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
   \draw[->, thick, line width=1pt] (neighrel) -- (rewardfn);
   \draw[-{Stealth[length=5pt]}, dashed, thick, line width=0.8pt] (neighrel.south west) -- ++(0,-0.55cm) coordinate (componeA2Right) -- node[above, font=\sffamily\scriptsize] {compone} (neighavg.south |- componeA2Right) -- (neighavg.south);
 
-\end{tikzpicture}%
-}
-\caption[Especificación UML del módulo de recompensas.]{Diagrama de clases \acrshort{acr-uml} del módulo de recompensas. Las subclases implementan la interfaz \texttt{RewardFn}; \texttt{NeighborhoodRelevanceReward} combina la señal local con el promedio vecinal ponderado por $\rho_{\mathrm{coop}}$.}
+\end{tikzpicture}
+\endgroup
+\caption[Especificación UML del módulo de recompensas.]{Diagrama de clases \acrshort{acr-uml} del módulo de recompensas. Las subclases implementan la interfaz \texttt{RewardFn}; \texttt{NeighborhoodRelevanceReward} combina la señal local con el promedio vecinal ponderado por $\omega_{\mathrm{coop}}$.}
 \label{fig:uml_recompensas}
 \end{figure}
 
@@ -219,10 +220,10 @@ El manifiesto canónico \path{nets/Mendoza/mendoza_220k_balance/mendoza_220k_bal
 \subsubsection{Programas semafóricos}
 \label{sec:mendoza_plan_fijo_apendice}
 
-El plan canónico parte de los 74 programas históricos de 5\,s. Conserva la secuencia de estados, los desfases y el ciclo de 90\,s. Fija en cuatro segundos los intervalos con amarillo y mantiene las duraciones de todo rojo. Para repartir el verde restante, se denota por $\mathcal{G}$ el conjunto de intervalos con verde y sin amarillo, y por $\mathcal{D}$ el de los demás intervalos. La duración verde anterior del intervalo $p$ es $d_p^0$ y la duración reservada para cada intervalo $j\in\mathcal{D}$ es $d_j$, ambas en segundos. La cuota proporcional de verde $\widetilde g_p$, previa al redondeo, se calcula como:
+El plan canónico parte de los 74 programas históricos de 5\,s. Conserva la secuencia de estados, los desfases y el ciclo de 90\,s. Fija en cuatro segundos los intervalos con amarillo y mantiene las duraciones de todo rojo. Para repartir el verde restante, se denota por $\mathcal{I}_{\mathrm{ver}}$ el conjunto de intervalos con verde y sin amarillo, y por $\mathcal{I}_{\mathrm{otr}}$ el de los demás intervalos. La duración verde anterior del intervalo $p$ es $\tau_p^0$ y la duración reservada para cada intervalo $j\in\mathcal{I}_{\mathrm{otr}}$ es $\tau_j$, ambas en segundos. La cuota proporcional de verde $\widetilde\tau_p$, previa al redondeo, se calcula como:
 \begin{equation}
- \widetilde g_p=\left(90-\sum_{j\in\mathcal{D}}d_j\right)
- \frac{d_p^0}{\sum_{k\in\mathcal{G}}d_k^0},\qquad p\in\mathcal{G}.
+ \widetilde\tau_p=\left(90-\sum_{j\in\mathcal{I}_{\mathrm{otr}}}\tau_j\right)
+ \frac{\tau_p^0}{\sum_{k\in\mathcal{I}_{\mathrm{ver}}}\tau_k^0},\qquad p\in\mathcal{I}_{\mathrm{ver}}.
  \label{eq:mendoza_conversion_fija}
 \end{equation}
 Primero se toma la parte entera de cada cuota. Los segundos restantes se asignan a los intervalos con mayor parte fraccionaria, resolviendo los empates según el orden del programa. Se verifica que cada verde dure al menos cinco segundos y que el ciclo sume 90 segundos. Por ejemplo, con este reparto los verdes de Benegas--Civit, que duraban 18 y 60\,s, pasan a durar 18 y 62\,s.
@@ -286,7 +287,7 @@ Las Heras & \texttt{227837259} & 250 \\\hline
 
 La biblioteca se construye sobre las conexiones existentes. El costo por tramo utiliza su longitud y una velocidad de referencia limitada a $13{,}89$\,m/s. Para una conexión semaforizada se agrega $90(1-f)^2/2$ segundos, con $f$ igual a la fracción de servicio anterior. Para una conexión minoritaria sin semáforo se agregan 20 segundos. Al ingresar en los tramos de la Tabla \ref{tab:mendoza_topes_diseno} o en el tramo \texttt{249657488\#2} de Perú, se añade una penalización de 120 segundos multiplicada por un factor de exploración. Se prueban sucesivamente los factores $0$, $1$, $3$, $6$ y $10$, acumulando además diez segundos por tramo de cada ruta encontrada para favorecer alternativas. La enumeración concluye al reunir tres rutas distintas o agotar esos factores. La biblioteca resultante no contiene itinerarios con el giro izquierdo Benegas→Civit. Esa ausencia restringe la demanda servida por dicho movimiento.
 
-Cada problema horario se resolvió con HiGHS mediante \texttt{scipy.optimize.linprog} \cite{scipy_linprog_2026}. La tasa escrita en SUMO es \texttt{period=exp($\lambda$)}, con $\lambda=q_{od,h}/3600$ en vehículos por segundo; el intervalo entre solicitudes sigue la Ecuación \ref{eq:intervalo_exponencial} del Capítulo \ref{cap:marco_teorico}. La probabilidad de cada itinerario es $x_{p,h}/q_{od,h}$. El redondeo de tasas a 18 posiciones decimales se compensa en el par de mayor flujo para preservar el total horario escrito. Una vez elegido el itinerario, no se aplica reasignación dinámica de rutas.
+Cada problema horario se resolvió con HiGHS mediante \texttt{scipy.optimize.linprog} \cite{scipy_linprog_2026}. La tasa escrita en SUMO es \texttt{period=exp($\mu$)}, con $\mu=q_{od,h}/3600$ en vehículos por segundo; el intervalo entre solicitudes sigue la Ecuación \ref{eq:intervalo_exponencial} del Capítulo \ref{cap:marco_teorico}. La probabilidad de cada itinerario es $x_{p,h}/q_{od,h}$. El redondeo de tasas a 18 posiciones decimales se compensa en el par de mayor flujo para preservar el total horario escrito. Una vez elegido el itinerario, no se aplica reasignación dinámica de rutas.
 
 El cociente entre la suma de incrementos positivos de flujo y el total horario de referencia cuantifica la fracción redistribuida: $\sum_{(o,d)}\max(q_{od,h}-b_{od,h},0)/\sum_{(o,d)}b_{od,h}$. En el diseño conservado varía entre el $11{,}6\%$ y el $23{,}6\%$. Esta modificación conjunta de tasas y rutas cambia también las distancias previstas; la conservación del total de solicitudes no equivale a conservar el trabajo de transporte.
 
@@ -398,9 +399,9 @@ La Tabla \ref{tab:arquitecturas_busqueda} resume la arquitectura prevista para l
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.8cm}}\hline
 \rowcolor{catAzulCielo!25}
 Algoritmo & Red & Capas ocultas \\\hline
-\acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times1$ & dos de 256 unidades \\
-\acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times3$, $4\times4\_H$ & dos de 128 unidades \\
-\acrshort{acr-happo}, \acrshort{acr-idqn} & $3\times1$, $3\times3$, $4\times4\_H$ & dos de 128 unidades \\
+\acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times1$ & Dos de 256 unidades \\
+\acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times3$, $4\times4\_H$ & Dos de 128 unidades \\
+\acrshort{acr-happo}, \acrshort{acr-idqn} & $3\times1$, $3\times3$, $4\times4\_H$ & Dos de 128 unidades \\
 \hline
 \end{tabular}\end{table}
 
@@ -451,10 +452,10 @@ En la etapa exploratoria se entrenaron cinco variantes (A--E) sobre la red $4\ti
 \caption{Variantes examinadas en la prueba preliminar sobre la red $4\times4\_H$.}\label{tab:variantes_vecinales}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.7cm}}\hline
 \textbf{Variante} & \textbf{Observación} & \textbf{Recompensa} \\\hline
-A & Local: fase activa y señales de carriles propios. & Diferencia local de espera acumulada ($\rho_{\mathrm{coop}}=0$). \\
-B & Local y suma de espera acumulada de cada vecino. & Diferencia local y vecinal sin normalización por carriles ($\rho_{\mathrm{coop}}=0{,}1$). \\
-C & Local y vecinal: espera media por carril de cada vecino. & Diferencia local y vecinal normalizada por carriles ($\rho_{\mathrm{coop}}=0{,}1$). \\
-D & Local, suma de espera vecinal y $\ln(1+m_j)$ de cada vecino. & Igual que C ($\rho_{\mathrm{coop}}=0{,}1$). \\
+A & Local: fase activa y señales de carriles propios. & Diferencia local de espera acumulada ($\omega_{\mathrm{coop}}=0$). \\
+B & Local y suma de espera acumulada de cada vecino. & Diferencia local y vecinal sin normalización por carriles ($\omega_{\mathrm{coop}}=0{,}1$). \\
+C & Local y vecinal: espera media por carril de cada vecino. & Diferencia local y vecinal normalizada por carriles ($\omega_{\mathrm{coop}}=0{,}1$). \\
+D & Local, suma de espera vecinal y $\ln(1+m_j)$ de cada vecino. & Igual que C ($\omega_{\mathrm{coop}}=0{,}1$). \\
 E & Local: fase activa y señales de carriles propios. & Negativo de la diferencia absoluta de vehículos detenidos entre carriles de entrada y salida. \\\hline
 \end{tabular}\end{table}
 
@@ -465,16 +466,16 @@ La comparación utiliza una misma configuración de hiperparámetros de \acrshor
 
 En la versión conservada para esta comparación, las atribuciones almacenadas en otros carriles no se actualizan cuando vence la memoria, lo que puede subestimar la espera atribuida al carril actual. La salida de vehículos, los cambios de carril y el vencimiento de la ventana también pueden reducir la señal local sin que disminuya la espera acumulada por viaje. Esta última se evalúa con \texttt{TripInfo.waitingTime}, que acumula la espera durante todo el viaje sin esa ventana de olvido \cite{SUMO2026_TripInfo}.
 
-En la variante C, el vector de observación local definido en la Ecuación \eqref{eq:observacion_local_metodologia} se amplía con un término codificado $e\bigl(W_j^{(t)}/m_j\bigr)$ por cada vecino directo $j \in \mathcal{N}(i)$, escalado según el umbral vecinal $M_{\mathrm{vec}}$ documentado en la Sección \ref{subsec:calibraciones_cooperacion}.
+En la variante C, el vector de observación local definido en la Ecuación \eqref{eq:observacion_local_metodologia} se amplía con un término codificado $e\bigl(W_{j,t}/m_j\bigr)$ por cada vecino directo $j \in \mathcal{N}(i)$, escalado según el umbral vecinal $M_{\mathrm{vec}}$ documentado en la Sección \ref{subsec:calibraciones_cooperacion}.
 
-La recompensa local $L_i^{(t)}$ se define en la Ecuación \eqref{eq:recompensa_local}. En la variante C, cada agente $i$ complementa esa señal con el promedio de las variaciones de espera de sus vecinos directos $j \in \mathcal{N}(i)$, normalizadas por el número de carriles entrantes $m_j$. El peso de cooperación se fija en $\rho_{\mathrm{coop}}=0{,}1$. Como todas las intersecciones controladas de los escenarios estudiados tienen al menos un vecino ($|\mathcal{N}(i)|\geq1$), el término vecinal por carril $N_{i,\mathrm{carril}}^{(t)}$ y la recompensa compuesta $R_i^{(t)}$ quedan definidos por:
+La recompensa local $R^{\mathrm{loc}}_{i,t+1}$ se define en la Ecuación \eqref{eq:recompensa_local}. En la variante C, cada agente $i$ complementa esa señal con el promedio de las variaciones de espera de sus vecinos directos $j \in \mathcal{N}(i)$, normalizadas por el número de carriles entrantes $m_j$. El peso de cooperación se fija en $\omega_{\mathrm{coop}}=0{,}1$. Como todas las intersecciones controladas de los escenarios estudiados tienen al menos un vecino ($|\mathcal{N}(i)|\geq1$), el término vecinal por carril $R^{\mathrm{vec}}_{i,t+1}$ y la recompensa compuesta $R_{i,t+1}$ quedan definidos por:
 \begin{align}
-N_{i,\mathrm{carril}}^{(t)} &= \frac{1}{|\mathcal{N}(i)|} \sum_{j \in \mathcal{N}(i)} \frac{L_j^{(t)}}{m_j}, \label{eq:recompensa_vecinal} \\
-R_i^{(t)} &= (1 - \rho_{\mathrm{coop}}) L_i^{(t)} + \rho_{\mathrm{coop}} N_{i,\mathrm{carril}}^{(t)}, \label{eq:recompensa_compuesta}
+R^{\mathrm{vec}}_{i,t+1} &= \frac{1}{|\mathcal{N}(i)|} \sum_{j \in \mathcal{N}(i)} \frac{R^{\mathrm{loc}}_{j,t+1}}{m_j}, \label{eq:recompensa_vecinal} \\
+R_{i,t+1} &= (1 - \omega_{\mathrm{coop}}) R^{\mathrm{loc}}_{i,t+1} + \omega_{\mathrm{coop}} R^{\mathrm{vec}}_{i,t+1}, \label{eq:recompensa_compuesta}
 \end{align}
-Para un nodo aislado hipotético ($|\mathcal{N}(i)|=0$), el código anula $N_{i,\mathrm{carril}}^{(t)}$ y conserva $R_i^{(t)}=L_i^{(t)}$. Cada agente recibe su propia recompensa escalar durante el entrenamiento. El coeficiente $\rho_{\mathrm{coop}}$ pondera la combinación de señales de escalas distintas y no representa un porcentaje fijo de la recompensa resultante.
+Para un nodo aislado hipotético ($|\mathcal{N}(i)|=0$), el código anula $R^{\mathrm{vec}}_{i,t+1}$ y conserva $R_{i,t+1}=R^{\mathrm{loc}}_{i,t+1}$. Cada agente recibe su propia recompensa escalar durante el entrenamiento. El coeficiente $\omega_{\mathrm{coop}}$ pondera la combinación de señales de escalas distintas y no representa un porcentaje fijo de la recompensa resultante.
 
-La Figura \ref{fig:contraste_ac} compara ambas formulaciones para un agente $i$ con dos vecinos ilustrativos, $j$ y $k$. En el panel (a), la variante A observa la fase propia $p_i$ y los $m_i$ carriles locales codificados, y recibe la recompensa local $L_i$. En el panel (b), la variante C añade la espera media por carril codificada de cada vecino directo, ampliando la entrada del actor y del crítico centralizado; su recompensa combina $L_i$ y $N_{i,\mathrm{carril}}$ con $\rho_{\mathrm{coop}}=0{,}1$.
+La Figura \ref{fig:contraste_ac} compara ambas formulaciones para un agente $i$ con dos vecinos ilustrativos, $j$ y $k$. En el panel (a), la variante A observa la fase propia $p_i$ y los $m_i$ carriles locales codificados, y recibe la recompensa local $R^{\mathrm{loc}}_i$. En el panel (b), la variante C añade la espera media por carril codificada de cada vecino directo, ampliando la entrada del actor y del crítico centralizado; su recompensa combina $R^{\mathrm{loc}}_i$ y $R^{\mathrm{vec}}_i$ con $\omega_{\mathrm{coop}}=0{,}1$.
 
 \begin{figure}[H]
 \centering
@@ -497,7 +498,7 @@ La planificación usó una desviación de referencia cercana a dos segundos por 
 \begin{tabular}{>{\raggedright\arraybackslash}p{7cm}r}\hline
 \rowcolor{catAzulCielo!25}
 Parámetro & Valor \\\hline
-Arquitectura & dos capas de 128 unidades \\
+Arquitectura & Dos capas de 128 unidades \\
 Tasa de aprendizaje (\texttt{lr}) & $4,95235885\times10^{-5}$ \\
 Recorte del actor (\texttt{clip\_param}) & 0,20148266 \\
 \acrshort{acr-gae} (\texttt{lambda\_gae}) & 0,90059980 \\
@@ -577,11 +578,11 @@ La Tabla \ref{tab:dominios_ippo_mappo} identifica tres opciones para el ajuste d
 \subsection{Pérdida del valor en la comparación A/C}
 \label{subsec:perdida_valor_ac}
 
-En la comparación A/C, el crítico centralizado de \acrshort{acr-mappo} se actualizó con la regla documentada en la Sección \ref{subsec:receta_ac_apendice}. Para el agente $i$ en la muestra $b$, $V_{b,i}$ es la predicción del crítico e $y_{b,i}$ es su valor objetivo. El error cuadrático medio de la muestra, $\ell_b$, se calcula sobre los $N$ agentes. Se limita ese error a la cota $c_v$ (\texttt{vf\_\allowbreak clip\_\allowbreak param}) y se promedian las pérdidas de las $B$ muestras válidas para obtener la pérdida del crítico, $\mathcal{L}_V$:
+En la comparación A/C, el crítico centralizado de \acrshort{acr-mappo} se actualizó con la regla documentada en la Sección \ref{subsec:receta_ac_apendice}. Para el agente $i$ en la muestra $b$, $V_{b,i}$ es la predicción del crítico e $y_{b,i}$ es su valor objetivo. El error cuadrático medio de la muestra, $\ell_b$, se calcula sobre los $n$ agentes. Se limita ese error a la cota $c_v$ (\texttt{vf\_\allowbreak clip\_\allowbreak param}) y se promedian las pérdidas de las $B$ muestras válidas para obtener la pérdida del crítico, $\mathcal{L}^{\mathrm{VF}}(\phi)$, que en la implementación toma esta forma y no la del error cuadrático simple de la Ecuación \eqref{eq:perdida_valor_mappo}:
 \begin{equation}
- \ell_b=\frac{1}{N}\sum_{i=1}^{N}(V_{b,i}-y_{b,i})^2,
+ \ell_b=\frac{1}{n}\sum_{i=1}^{n}(V_{b,i}-y_{b,i})^2,
  \qquad
- \mathcal{L}_V=\frac{1}{B}\sum_{b=1}^{B}\min\{c_v,\max(0,\ell_b)\}.
+ \mathcal{L}^{\mathrm{VF}}(\phi)=\frac{1}{B}\sum_{b=1}^{B}\min\{c_v,\max(0,\ell_b)\}.
  \label{eq:perdida_valor_marl_tlc}
 \end{equation}
 Las muestras válidas son las que la máscara del lote no excluye del cálculo. Este recorte del error cuadrático no es el \textit{value clipping} convencional de \acrshort{acr-ppo}, que compara predicciones de valor recortadas y no recortadas. Como el error se promedia entre agentes antes de aplicar la cota, una muestra saturada deja de contribuir al ajuste de todas las salidas del crítico, lo que puede afectar las estimaciones de valor y las ventajas que guían a los actores; la frecuencia de saturación no se cuantifica en los registros descritos en este trabajo.
