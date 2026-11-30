@@ -137,16 +137,7 @@ La Figura \ref{fig:mendoza_construccion_red} resume la preparación de la red, d
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\definecolor{netgenHdr}{RGB}{254,214,208}
-\definecolor{netgenPill}{RGB}{253,219,213}
-\definecolor{netgenTxt}{RGB}{146,7,9}
 \node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{imagenes/mendoza_net_gen.png}};
-\begin{scope}[x={(img.south east)},y={(img.north west)}]
-  \fill[netgenHdr] (0.720,0.798) rectangle (0.972,0.884);
-  \node[font=\sffamily\bfseries\fontsize{10.5}{11.5}\selectfont,text=netgenTxt] at (0.846,0.843) {Red depurada};
-  \fill[netgenPill] (0.735,0.708) rectangle (0.958,0.768);
-  \node[font=\sffamily\fontsize{7.2}{8.2}\selectfont,text=netgenTxt] at (0.846,0.738) {Ejemplo ilustrativo (.net.xml)};
-\end{scope}
 \end{tikzpicture}
 {\captionsetup{justification=raggedright,singlelinecheck=false}
 \caption[Preparación de la red vial de Mendoza.]{Esquema ilustrativo de la preparación de la red vial: cartografía, conversión mediante \texttt{netconvert} y depuración. No representa la topología final del escenario de Mendoza. Cartografía: \copyright{} colaboradores de OpenStreetMap (\mbox{\url{https://www.openstreetmap.org/copyright}}).}
@@ -187,7 +178,7 @@ La generación de solicitudes es estocástica \cite{SUMO2026_Randomness}, de mod
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{imagenes/mendoza220k_demanda.pdf}
-\caption{Solicitudes esperadas por hora y horizontes de evaluación en el escenario de Mendoza: corto (06:30--08:30, 2\,h) y largo (06:00--18:00, 12\,h).}
+\caption{Demanda horaria esperada y ventanas de simulación en el escenario de Mendoza.}
 \label{fig:construccion_urbana}
 \end{figure}
 
@@ -232,7 +223,6 @@ En ambas ventanas, el paso de simulación es de un segundo. El umbral de teletra
 \coordinate (cfg2Y) at ($(net.south)!0.5!(rou.north)$);
 \node[cfg/cfg] (cfg2) at (6.95,0 |- cfg2Y) {\texttt{.sumocfg} (2\,h)\\06:30--08:30};
 \node[cfg/cfg] (cfg12) at (6.95,0 |- taz.center) {\texttt{.sumocfg} (12\,h)\\06:00--18:00};
-\node[cfg/note, below=0.25cm of cfg12] {referencian los \acrshort{acr-xml}\\sin fusionarlos};
 
 % Columna derecha: ejecucion en SUMO
 \node[cfg/head] (hdrRight) at (11.20,0) {Simulador};
@@ -259,7 +249,6 @@ En ambas ventanas, el paso de simulación es de un segundo. El umbral de teletra
 \draw[draw=black!75,line width=.75pt] (cfg2.east -| busSim) -- (cfg12.east -| busSim);
 \draw[met/arrow] (sumo.west -| busSim) -- (sumo.west);
 \fill[black!75] (sumo.west -| busSim) circle (1.8pt);
-\node[cfg/note, anchor=south] at ($(cfg2.east)!0.5!(cfg2.east -| busSim) + (0.28cm,0.08cm)$) {ejecución};
 
 \end{tikzpicture}
 \endgroup
@@ -361,7 +350,7 @@ La Figura \ref{fig:cambio_mascara} muestra cómo estas restricciones afectan las
 \label{fig:cambio_mascara}
 \end{figure}
 
-En \acrshort{acr-ippo}, \acrshort{acr-mappo} y \acrshort{acr-happo}, la máscara anula las acciones inválidas desplazando sus \textit{logits} antes de la normalización \textit{softmax}. En \acrshort{acr-idqn}, las excluye del cálculo del máximo valor de acción. La formulación se detalla en la Sección \ref{subsec:mascara_acciones_apendice} del Apéndice \ref{apendice:arquitectura_software}.
+En \acrshort{acr-ippo}, \acrshort{acr-mappo} y \acrshort{acr-happo}, la máscara anula las acciones inválidas desplazando sus \textit{logits} antes de la normalización \gls{softmax}. En \acrshort{acr-idqn}, las excluye del cálculo del máximo valor de acción. La formulación se detalla en la Sección \ref{subsec:mascara_acciones_apendice} del Apéndice \ref{apendice:arquitectura_software}.
 
 \Needspace{8\baselineskip}
 \subsubsection{Señal de recompensa}
@@ -512,7 +501,7 @@ Sobre este conjunto de vehículos insertados $\mathcal{V}_{\mathrm{ins}}$ (con $
         \qquad w_v=\texttt{waitingTime}_v .
         \label{eq:espera_media_insertados}
     \end{equation}
-    \item \textbf{\glsdisp{acr-ci}{Tasa de completitud sobre vehículos insertados (\glsentryshort{acr-ci})}:} proporción de vehículos de $\mathcal{V}_{\mathrm{ins}}$ que alcanzan su destino antes de $t_{\mathrm{fin}}$:
+    \item \textbf{\glsdisp{acr-ci}{Tasa de Completitud sobre Vehículos Insertados (\glsentryuseri{acr-ci}, \glsentryshort{acr-ci})}:} proporción de vehículos de $\mathcal{V}_{\mathrm{ins}}$ que alcanzan su destino antes de $t_{\mathrm{fin}}$:
     \begin{equation}
         \text{\acrshort{acr-ci}} = \frac{|\{v \in \mathcal{V}_{\mathrm{ins}} : \text{completó su viaje antes de } t_{\mathrm{fin}}\}|}{|\mathcal{V}_{\mathrm{ins}}|}.
         \label{eq:tasa_completitud}

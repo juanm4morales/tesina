@@ -227,7 +227,7 @@ El plan canónico parte de los 74 programas históricos de 5\,s. Conserva la sec
 \end{equation}
 Primero se toma la parte entera de cada cuota. Los segundos restantes se asignan a los intervalos con mayor parte fraccionaria, resolviendo los empates según el orden del programa. Se verifica que cada verde dure al menos cinco segundos y que el ciclo sume 90 segundos. Por ejemplo, con este reparto los verdes de Benegas--Civit, que duraban 18 y 60\,s, pasan a durar 18 y 62\,s.
 
-Las Tablas \ref{tab:mendoza_programas_balance_1}--\ref{tab:mendoza_programas_balance_3} conservan la versión histórica de 5\,s, no el plan canónico. En sus secuencias cronológicas, $V$ identifica una fase con señales verdes, $A$ una fase que contiene amarillo y $R$ el estado de todo rojo; el número siguiente es la duración en segundos. Los estados de cada señal del plan histórico se conservan en \path{datos/mendoza220k_balance/fuentes/programas.json}; el plan canónico se conserva en el \texttt{add.xml} y el manifiesto citados.
+Las tablas \ref{tab:mendoza_programas_balance_1}--\ref{tab:mendoza_programas_balance_3} conservan la versión histórica de 5\,s, no el plan canónico. En sus secuencias cronológicas, $V$ identifica una fase con señales verdes, $A$ una fase que contiene amarillo y $R$ el estado de todo rojo; el número siguiente es la duración en segundos. Los estados de cada señal del plan histórico se conservan en \path{datos/mendoza220k_balance/fuentes/programas.json}; el plan canónico se conserva en el \texttt{add.xml} y el manifiesto citados.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Programas semafóricos históricos de 5 s, controladores 1--25.}\label{tab:mendoza_programas_balance_1}
@@ -307,7 +307,7 @@ El directorio \path{experiments/mendoza_scenario/results/mendoza_balance_fixed_2
 \subsubsection[Evidencia histórica de 5 s]{Evidencia histórica de 5\,s}
 \label{subsec:mendoza_historico_5s}
 
-Los resultados históricos se conservan por separado y no se combinan con la comprobación del plan canónico. La Tabla \ref{tab:mendoza_sintesis_historica} resume la campaña histórica; las Tablas \ref{tab:mendoza_casos_balance_2h} y \ref{tab:mendoza_casos_balance_12h} detallan cada semilla.
+Los resultados históricos se conservan por separado y no se combinan con la comprobación del plan canónico. La Tabla \ref{tab:mendoza_sintesis_historica} resume la campaña histórica; las tablas \ref{tab:mendoza_casos_balance_2h} y \ref{tab:mendoza_casos_balance_12h} detallan cada semilla.
 
 \begin{table}[H]\centering\small
 \caption[Síntesis histórica de 5 s con tres semillas confirmatorias.]{Síntesis histórica de 5\,s con tres semillas confirmatorias.}\label{tab:mendoza_sintesis_historica}
@@ -346,7 +346,7 @@ Los registros de las ejecuciones documentadas se guardaron en almacenamiento per
 \subsection{Comprobaciones preliminares}
 \label{subsec:comprobaciones_preliminares}
 
-En una comprobación de $3\times3$, cerca del 70\% de los vehículos cargados —incluidos en la demanda de \acrshort{acr-sumo}— completó el viaje; este dato no se extrapola a las otras redes. Esa comprobación incluyó 600 segundos de calentamiento y 3600 segundos de control.
+En una comprobación de $3\times3$, cerca del 70\% de los vehículos cargados —incluidos en la demanda de \acrshort{acr-sumo}— completó el viaje; este dato no se extrapola a las otras redes. Esa comprobación incluyó 600 segundos de calentamiento y 3.600 segundos de control.
 
 \subsection{Detalles de las redes sintéticas}
 \label{subsec:detalles_redes_sinteticas}
@@ -520,7 +520,7 @@ Los manifiestos de la comparación registran \acrshort{acr-sumo} 1.26.0, Ray 2.5
 \subsection{Calibraciones y semillas}
 \label{subsec:calibraciones_cooperacion}
 
-El límite de escala local se calculó con las semillas 42--44; para $3\times1$, $3\times3$ y $4\times4\_H$ se obtuvieron 1184, 1136 y 712, respectivamente. La calibración de la señal de espera vecinal incorporada en la observación C utilizó las semillas 51001--51003 y produjo límites de escala de 9660, 5329 y 4652 en esas redes. Los límites locales se expresan en veh·s y los vecinales en veh·s por carril. En ambos casos se empleó el percentil 99 y 300 segundos de calentamiento. Para la señal vecinal, el percentil se calculó sobre la medida media agrupada por intersección y paso. Estos valores corresponden a escalas de señales codificadas, no a tiempos máximos de viaje ni a valores de recompensa.
+El límite de escala local se calculó con las semillas 42--44; para $3\times1$, $3\times3$ y $4\times4\_H$ se obtuvieron 1.184, 1.136 y 712, respectivamente. La calibración de la señal de espera vecinal incorporada en la observación C utilizó las semillas 51001--51003 y produjo límites de escala de 9.660, 5.329 y 4.652 en esas redes. Los límites locales se expresan en veh·s y los vecinales en veh·s por carril. En ambos casos se empleó el percentil 99 y 300 segundos de calentamiento. Para la señal vecinal, el percentil se calculó sobre la medida media agrupada por intersección y paso. Estos valores corresponden a escalas de señales codificadas, no a tiempos máximos de viaje ni a valores de recompensa.
 
 La comparación en las tres redes utiliza las semillas 61001--61024 para el entrenamiento y 71001--71005 para la evaluación. Las semillas de evaluación son comunes a las dos variantes y se mantienen separadas de las de entrenamiento.
 

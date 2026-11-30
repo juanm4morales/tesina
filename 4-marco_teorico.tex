@@ -689,29 +689,34 @@ La Figura \ref{fig:metodo_basado_valor} muestra cómo se elige una fase a partir
 
         % Etapa 3: Explotación y exploración
         \draw[draw=black!55, dashed, line width=0.7pt, rounded corners=3pt]
-            (9.7, -2.25) rectangle (15.2, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (12.45, 1.92) {Selección $\epsilon_{\mathrm{exp}}$-greedy};
+            (9.45, -2.25) rectangle (15.2, 2.25);
+        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (13.225, 1.92) {Selección $\epsilon_{\mathrm{exp}}$-greedy};
 
         \filldraw[fill=colAgente!16, draw=colAgente!70!black, line width=0.7pt, rounded corners=3pt]
-            (9.95, 0.04) rectangle (14.95, 1.48);
-        \node[font=\sffamily\bfseries] at (12.45, 1.18) {Explotación};
-        \node[font=\sffamily\fontsize{8}{9.5}\selectfont, text=black!75] at (12.45, 0.82) {Probabilidad de explotar: $1-\epsilon_{\mathrm{exp}}$};
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (12.45, 0.44) {Mayor valor $\longrightarrow$ \textbf{Fase 2}};
+            (11.5, 0.04) rectangle (14.95, 1.48);
+        \node[font=\sffamily\bfseries] at (13.225, 1.16) {Explotación};
+        \node[font=\sffamily\fontsize{12}{14}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (13.225, 0.60) {Fase 2};
 
         \filldraw[fill=catLilaSuave!24, draw=catLilaSuave!75!black, line width=0.7pt, rounded corners=3pt]
-            (9.95, -1.96) rectangle (14.95, -0.34);
-        \node[font=\sffamily\bfseries] at (12.45, -0.62) {Exploración};
-        \node[font=\sffamily\fontsize{8}{9.5}\selectfont, text=black!75] at (12.45, -1.02) {Probabilidad de explorar: $\epsilon_{\mathrm{exp}}$};
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (12.45, -1.48) {azar uniforme: fases 1, 2 y 3};
+            (11.5, -1.96) rectangle (14.95, -0.34);
+        \node[font=\sffamily\bfseries] at (13.225, -0.58) {Exploración};
+        \foreach \x/\fase in {12.1/1,13.225/2,14.35/3} {
+            \filldraw[fill=white, draw=black!45, rounded corners=2pt]
+                (\x-0.49, -1.56) rectangle (\x+0.49, -1.14);
+            \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (\x, -1.35) {Fase \fase};
+            \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (\x, -1.77) {$1/3$};
+        }
 
         % Bifurcación Etapa 2 -> Etapa 3
-        \draw[draw=black!75, line width=0.8pt] (8.8, 0) -- (9.25, 0);
-        \fill[black!75] (9.25, 0) circle (1.8pt);
-        \draw[mv/arrow] (9.25, 0) |- (9.95, 0.76);
-        \draw[mv/arrow] (9.25, 0) |- (9.95, -1.15);
+        \draw[draw=black!75, line width=0.8pt] (8.8, 0) -- (9.85, 0);
+        \fill[black!75] (9.85, 0) circle (1.8pt);
+        \draw[draw=black!75, line width=0.8pt] (9.85, 0) -- (9.85, 0.76);
+        \draw[mv/arrow] (9.85, 0.76) -- node[font=\scriptsize\sffamily, inner sep=1pt, above=2pt, fill=white] {$1-\epsilon_{\mathrm{exp}}$} (11.5, 0.76);
+        \draw[draw=black!75, line width=0.8pt] (9.85, 0) -- (9.85, -1.15);
+        \draw[mv/arrow] (9.85, -1.15) -- node[font=\scriptsize\sffamily, inner sep=1pt, above=2pt, fill=white] {$\epsilon_{\mathrm{exp}}$} (11.5, -1.15);
     \end{tikzpicture}
     \endgroup
-    \caption[Esquema de un método basado en valor]{Esquema ilustrativo de selección $\epsilon_{\mathrm{exp}}$-greedy.}
+    \caption[Esquema de un método basado en valor]{Esquema ilustrativo de selección $\epsilon_{\mathrm{exp}}$-greedy. Si se explora, cada fase se elige con probabilidad $1/3$.}
     \label{fig:metodo_basado_valor}
 \end{figure}
 
@@ -722,7 +727,7 @@ Cuando el propósito es identificar la política óptima en lugar de evaluar una
     q_*(s,a) = \mathbb{E}\left[R_{t+1} + \gamma \max_{a'} q_*(S_{t+1},a') \mid S_t=s,A_t=a\right].
     \label{eq:bellman_optimalidad}
 \end{equation}
-En la Ecuación \eqref{eq:bellman_optimalidad}, la esperanza $\mathbb{E}$ promedia la suma de la recompensa inmediata y el valor futuro descontado sobre las recompensas y los estados sucesores posibles, según la dinámica del entorno y dados $s$ y $a$. La maximización sobre las fases admisibles $a'$ selecciona, para cada estado sucesor, la acción con mayor valor futuro. En el ámbito semafórico, esta relación expresa el compromiso entre la recompensa inmediata obtenida por la fase activa y la calidad del estado vehicular resultante para las decisiones subsiguientes \cite{suttonRL}.
+En la Ecuación \eqref{eq:bellman_optimalidad}, la esperanza $\mathbb{E}$ promedia la suma de la recompensa inmediata y el valor futuro descontado sobre las recompensas y los estados sucesores posibles, según la dinámica del entorno y dados $s$ y $a$. La maximización sobre las fases admisibles $a'$ selecciona, para cada estado sucesor, la acción con mayor valor futuro. En el ámbito semafórico, esta relación expresa el compromiso entre la recompensa inmediata obtenida por la fase activa y la calidad del estado vehicular resultante para las decisiones subsiguientes \cite{WeiH2019ASTSCM}.
 
 Las ecuaciones de Bellman caracterizan los valores mediante la esperanza de la recompensa inmediata y del valor futuro, pero calcular esa esperanza directamente requiere conocer las probabilidades de transición y de recompensa del entorno. Si el agente no dispone de ese modelo, puede estimar los valores a partir de las transiciones observadas. Los métodos de \glsdisp{acr-td}{Diferencias Temporales (\glsentryuseri{acr-td}, \glsentryshort{acr-td})} actualizan una estimación de valor con la recompensa observada y una estimación del valor del estado sucesor, sin esperar a reunir el retorno completo. Este uso de una estimación del valor futuro para actualizar la actual se denomina \textit{bootstrapping}.
 
@@ -735,7 +740,9 @@ donde $\alpha \in (0, 1]$ es la tasa de aprendizaje (\textit{learning rate}) que
 
 Q-learning es un algoritmo \textit{off-policy}, lo que significa que la política que genera los datos de interacción puede diferir de la política objetivo cuya función de valor se estima. En cambio, en el aprendizaje \textit{on-policy} se evalúa o mejora la misma política que se utiliza para tomar decisiones \cite{suttonRL}.
 
-Por su parte, en los métodos basados en política, la regla de decisión se parametriza directamente como $\pi_\theta(a \mid s) = \Pr\{A_t = a \mid S_t = s, \theta\}$, donde $\theta \in \mathbb{R}^d$ representa el vector de parámetros ajustables de la política. La política puede ser determinista, si asigna siempre la misma acción a un estado, o estocástica, si produce una distribución de probabilidad sobre las acciones posibles. La Figura \ref{fig:metodo_basado_politica} ilustra el caso estocástico con tres fases admisibles. Aunque la fase 2 es la más probable, el muestreo puede seleccionar la fase 1, como en el ejemplo. Elegir siempre la fase más probable, en lugar de muestrear, sería otro modo de ejecución \cite{suttonRL}.
+Los métodos basados en política parametrizan directamente la regla de decisión $\pi_\theta(a \mid s) = \Pr\{A_t = a \mid S_t = s, \theta\}$, donde $\theta \in \mathbb{R}^d$ contiene los parámetros ajustables. Al muestrear de una política estocástica, cada acción se elige con la probabilidad asignada \cite{suttonRL}. En cambio, elegir siempre la más probable, con un desempate fijo, da una regla determinista.
+
+La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \cite[cap.~III, Sección~2]{devroye1986}. Se divide $[0,1)$ en tramos con longitudes iguales a las probabilidades de las fases. Se genera un valor con distribución uniforme en ese intervalo y se elige la fase del tramo que lo contiene.
 
 \begin{figure}[!htbp]
     \centering
@@ -778,41 +785,57 @@ Por su parte, en los métodos basados en política, la regla de decisión se par
             (4.3, -2.25) rectangle (8.8, 2.25);
         \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (6.55, 1.92) {Política $\pi_\theta(a\mid s)$};
 
-        \filldraw[fill=colAgente!14, draw=colAgente!70!black, line width=0.8pt, rounded corners=2pt] (4.60, 0.40) rectangle (8.50, 0.98);
-        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (4.74, 0.69) {Fase 1};
-        \filldraw[fill=white, draw=black!25] (6.00, 0.56) rectangle (7.45, 0.82);
-        \fill[colAgente!80!black] (6.00, 0.56) rectangle (6.22, 0.82);
-        \node[anchor=east] at (8.36, 0.69) {\textbf{15\%}};
+        \filldraw[fill=white, draw=black!35, line width=0.8pt, rounded corners=2pt] (4.60, 1.01) rectangle (8.50, 1.59);
+        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (4.74, 1.30) {Fase 1};
+        \filldraw[fill=white, draw=black!25] (6.00, 1.17) rectangle (7.45, 1.43);
+        \fill[colInterfaz!70!black] (6.00, 1.17) rectangle (6.2175, 1.43);
+        \node[anchor=east, font=\sffamily\fontsize{8.5}{10}\selectfont] at (8.36, 1.30) {15\%};
 
-        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.60, -0.35) rectangle (8.50, 0.23);
-        \node[anchor=west] at (4.74, -0.06) {Fase 2};
-        \filldraw[fill=white, draw=black!25] (6.00, -0.19) rectangle (7.45, 0.07);
-        \fill[colInterfaz!70!black] (6.00, -0.19) rectangle (7.02, 0.07);
-        \node[anchor=east] at (8.36, -0.06) {70\%};
+        \filldraw[fill=white, draw=black!35, line width=0.8pt, rounded corners=2pt] (4.60, 0.11) rectangle (8.50, 0.69);
+        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (4.74, 0.40) {Fase 2};
+        \filldraw[fill=white, draw=black!25] (6.00, 0.27) rectangle (7.45, 0.53);
+        \fill[colInterfaz!70!black] (6.00, 0.27) rectangle (7.015, 0.53);
+        \node[anchor=east, font=\sffamily\fontsize{8.5}{10}\selectfont] at (8.36, 0.40) {70\%};
 
-        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.60, -1.10) rectangle (8.50, -0.52);
-        \node[anchor=west] at (4.74, -0.81) {Fase 3};
-        \filldraw[fill=white, draw=black!25] (6.00, -0.94) rectangle (7.45, -0.68);
-        \fill[colInterfaz!70!black] (6.00, -0.94) rectangle (6.22, -0.68);
-        \node[anchor=east] at (8.36, -0.81) {15\%};
+        \filldraw[fill=white, draw=black!35, line width=0.8pt, rounded corners=2pt] (4.60, -0.79) rectangle (8.50, -0.21);
+        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (4.74, -0.50) {Fase 3};
+        \filldraw[fill=white, draw=black!25] (6.00, -0.63) rectangle (7.45, -0.37);
+        \fill[colInterfaz!70!black] (6.00, -0.63) rectangle (6.2175, -0.37);
+        \node[anchor=east, font=\sffamily\fontsize{8.5}{10}\selectfont] at (8.36, -0.50) {15\%};
 
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!75] at (6.55, -1.78) {Probabilidad por fase};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!75] at (6.55, -1.38) {Probabilidad por fase};
 
         % Flecha Etapa 2 -> Etapa 3
-        \draw[mp/arrow] (8.8, 0.52) -- (9.95, 0.52);
+        \draw[mp/arrow] (8.8, 0) -- node[font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt, above=2pt, fill=white] {Muestreo} (10.25, 0);
 
-        % Etapa 3: Muestreo de una fase posible
-        \draw[draw=black!55, dashed, line width=0.7pt, rounded corners=3pt]
-            (9.7, -0.62) rectangle (15.2, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (12.45, 1.92) {Muestreo};
-
+        % Etapa 3: acción elegida mediante muestreo
         \filldraw[fill=colAgente!16, draw=colAgente!70!black, line width=0.7pt, rounded corners=3pt]
-            (9.95, -0.15) rectangle (14.95, 1.42);
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!75] at (12.45, 1.03) {Resultado posible};
-        \node[font=\sffamily\fontsize{12}{14}\selectfont\bfseries] at (12.45, 0.43) {Fase 1};
+            (10.25, -1.65) rectangle (15.2, 1.65);
+        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (12.725, 1.30) {Fase elegida};
+
+        % Intervalos acumulados de la distribución y muestra ilustrativa u=0,10
+        \filldraw[fill=white, draw=black!45, line width=0.7pt]
+            (10.55, -0.20) rectangle (14.90, 0.20);
+        \draw[draw=black!45, line width=0.7pt] (11.2025, -0.20) -- (11.2025, 0.20);
+        \draw[draw=black!45, line width=0.7pt] (14.2475, -0.20) -- (14.2475, 0.20);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (10.87625, 0) {F1};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (12.725, 0) {F2};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (14.57375, 0) {F3};
+
+        \draw[draw=black!75, line width=0.8pt] (10.985, 0.20) -- (10.985, 0.43);
+        \fill[black!75] (10.985, 0.20) circle (1.6pt);
+        \node[align=center, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!75]
+            at (11.65, 0.72) {Valor generado\\$0{,}10$};
+
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (10.55, -0.42) {$0$};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (11.2025, -0.42) {$0{,}15$};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (14.2475, -0.42) {$0{,}85$};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (14.90, -0.42) {$1$};
+
+        \node[font=\sffamily\fontsize{12}{14}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (12.725, -1.15) {Fase 1};
     \end{tikzpicture}
     \endgroup
-    \caption[Esquema de un método basado en política]{Esquema ilustrativo de muestreo estocástico.}
+    \caption[Esquema de un método basado en política]{Muestreo por inversión: el valor $0{,}10$ corresponde a la fase 1.}
     \label{fig:metodo_basado_politica}
 \end{figure}
 
@@ -862,23 +885,25 @@ En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de 
         \node[dato] (obs) at (-6.15,1.55) {\textbf{Estado}\\tránsito $S_t$};
         \node[actor] (actor) at (-2.2,1.55) {\textbf{Actor}\\política $\pi_\theta(a\mid S_t)$};
         \node[entorno] (env) at (2.65,1.55) {\textbf{Entorno}\\red vial en \acrshort{acr-sumo}};
-        \node[dato] (transition) at (7.1,1.55) {\textbf{Transición}\\$R_{t+1},S_{t+1},d_{t+1}$};
         \node[senal] (td) at (-2.2,-1.35) {\textbf{Evaluación}\\$\delta_t$ o $\hat A_t$};
         \node[critico] (critic) at (2.65,-1.35) {\textbf{Crítico}\\$V_\phi(S_t)$ y $V_\phi(S_{t+1})$};
 
         \draw[flujo] (obs.east) -- (actor.west);
         \draw[flujo] (actor.east) -- node[etiqueta, above=3pt] {acción $A_t$} (env.west);
-        \draw[flujo] (env.east) -- (transition.west);
         \draw[flujo] (obs.south) -- ++(0,-3.55) coordinate (statepath) -| (critic.south);
         \node[etiqueta, above] at ($(statepath)!0.72!(statepath -| critic.south)$) {$S_t$};
-        \draw[flujo] (transition.south) |- (critic.east);
+        \draw[flujo] (env.south) -- node[etiqueta, right] {$S_{t+1}$} (critic.north);
+        \draw[flujo] ([xshift=-0.85cm]env.south) -- ++(0,-0.42)
+            -- node[etiqueta, above=3pt] {$R_{t+1},\,d_{t+1}$} (-1.3,0.60)
+            -- ([xshift=0.9cm]td.north);
         \draw[flujo] ([yshift=4pt]critic.west) -- ([yshift=4pt]td.east);
         \draw[aprendizaje] ([yshift=-4pt]td.east) -- node[etiqueta, below=2pt] {$\phi$} ([yshift=-4pt]critic.west);
         \draw[aprendizaje] (td.north) -- node[etiqueta, right] {$\theta$} (actor.south);
-        \draw[flujo] (transition.north) -- ++(0,0.78) -| node[etiqueta, pos=0.48, above] {$S_{t+1}$} (obs.north);
+        \draw[flujo] (env.north) -- ++(0,0.78) -| node[etiqueta, pos=0.48, above] {$S_{t+1}$} (obs.north);
+        \path (8.5847,0); % Conserva la escala original sin dibujar la caja de Transición.
     \end{tikzpicture}%
     }
-    \caption[Arquitectura actor-crítico aplicada al control semafórico]{Arquitectura actor-crítico aplicada al control semafórico en la formulación de un \acrshort{acr-mdp}. El actor selecciona una acción y el crítico evalúa la transición para construir la señal que actualiza ambos componentes \cite{konda2003actorcritic,suttonRL}.}
+    \caption[Arquitectura actor-crítico aplicada al control semafórico]{Arquitectura actor-crítico aplicada al control semafórico en la formulación de un \acrshort{acr-mdp} \cite{konda2003actorcritic}.}
     \label{fig:actor_critic}
 \end{figure}
 
@@ -1028,7 +1053,7 @@ donde $\theta$ reúne los parámetros entrenables de la red, $\nabla_{\theta}\ma
 
 Los pesos y sesgos son parámetros que se ajustan durante el aprendizaje. Los \glspl{hiperparametro}, como la tasa de aprendizaje y el tamaño de las capas ocultas, se fijan antes de entrenar y pueden seleccionarse mediante una búsqueda. Una \gls{epoca_entrenamiento} es un recorrido completo por los datos que se utilizan para actualizar los parámetros. Si el entrenamiento los procesa en subconjuntos llamados \glspl{mini_lote} (\textit{minibatches}), aumentar el tamaño del minilote reduce el número de actualizaciones por época para un conjunto de datos fijo \cite{bishop2024deep}. Adam adapta el tamaño del paso para cada parámetro a partir de promedios móviles del gradiente y de su cuadrado.
 
-En una aplicación al control semafórico, una red neuronal puede recibir observaciones como las demoras de los vehículos en una intersección y producir estimaciones de valor o salidas de política para las fases admisibles. En aprendizaje por refuerzo, las recompensas de la interacción con el entorno orientan el aprendizaje según el algoritmo empleado \cite{suttonRL}.
+En una aplicación al control semafórico, una red neuronal puede recibir observaciones como las demoras de los vehículos en una intersección y producir estimaciones de valor o salidas de política para las fases admisibles. En aprendizaje por refuerzo, las recompensas de la interacción con el entorno orientan el aprendizaje según el algoritmo empleado \cite{Li2016}.
 \subsection[Aprendizaje por refuerzo profundo (DRL)]{Aprendizaje por refuerzo profundo (\acrshort{acr-drl})}
 
 El \presentaraprendizaje{acr-drl}{Aprendizaje por Refuerzo Profundo} combina algoritmos de \acrshort{acr-rl} con aproximadores neuronales. La red transforma las observaciones en estimaciones de valor o parámetros de política, y el algoritmo utiliza la experiencia de interacción y las recompensas para actualizar esos aproximadores. Esta integración puede abordar espacios de estados continuos o de alta dimensionalidad, aunque requiere atender la estabilidad del aprendizaje y la eficiencia muestral \cite{marlbook}.
@@ -1213,7 +1238,7 @@ En esta formulación, el agente desacopla la recolección de experiencias en el 
 \begingroup
 \widowpenalty=10000
 \displaywidowpenalty=10000
-Como alternativa a derivar la política de forma indirecta a partir de una función de valor, como en \acrshort{acr-dqn}, los métodos basados en política permiten parametrizar directamente la política del agente mediante una red neuronal $\pi(a|s; \theta)$ \cite{marlbook}. Así, mientras \acrshort{acr-dqn} estima valores $Q$, la red de política produce probabilidades de acción. Bajo la formulación \acrshort{acr-mdp}, para acciones discretas la red recibe el estado $s$, calcula puntajes continuos $z \in \mathbb{R}^m$ y los proyecta a una distribución de probabilidad mediante la función \gls{softmax} \cite{suttonRL,bishop2024deep}:
+En los métodos basados en política, una red neuronal parametriza directamente la regla de decisión $\pi_\theta(a \mid s)$ \cite{marlbook}. A diferencia de \acrshort{acr-dqn}, que estima valores $Q$, la red de política produce probabilidades de acción. En un \acrshort{acr-mdp} con $m$ acciones discretas, la red recibe el estado $s$ y devuelve el vector $z \in \mathbb{R}^m$, con un puntaje sin normalizar por acción. La función \gls{softmax} convierte estos puntajes (\glspl{logit}) en probabilidades \cite{bishop2024deep}:
 \begin{equation}
     \pi_\theta(a_i \mid s) = \frac{e^{z_i}}{\sum_{j=1}^m e^{z_j}}
     \label{eq:softmax_policy}
@@ -1221,56 +1246,73 @@ Como alternativa a derivar la política de forma indirecta a partir de una funci
 \endgroup
 La función softmax garantiza valores estrictamente positivos que suman la unidad. En este ejemplo, las acciones corresponden a las fases semafóricas admisibles: las variables del estado de tránsito ingresan a la red y sus salidas representan probabilidades sobre dicho conjunto de acciones. Las políticas basadas en observaciones locales se formalizan posteriormente mediante \glsdisp{acr-decpomdp}{Proceso de Decisión de Markov Parcialmente Observable Descentralizado (\glsentryuseri{acr-decpomdp}, \glsentryshort{acr-decpomdp})}. La acción puede muestrearse de esa distribución durante el entrenamiento, preservando la exploración estocástica.
 
-La Figura \ref{fig:red_politica} resume este recorrido de inferencia y su uso en el aprendizaje. La ventaja estimada expresa la diferencia entre el valor de una acción y el del estado bajo la misma política. No interviene en la selección: durante el entrenamiento pondera el gradiente del logaritmo de probabilidad de la acción registrada.
+La Figura \ref{fig:red_politica} distingue la selección de la acción de la actualización de la política. La ventaja se estima a partir de las transiciones recolectadas y los valores que predice el crítico (Figura \ref{fig:actor_critic}). Durante el entrenamiento, la ventaja pondera el gradiente del logaritmo de la probabilidad de la acción registrada; no interviene en la selección.
 
 \begin{figure}[!htbp]
     \centering
     \resizebox{0.96\textwidth}{!}{%
     \begin{tikzpicture}[
         font=\sffamily\small,
-        bloque/.style={draw, rounded corners=4pt, thick, align=center, minimum height=0.9cm, inner sep=4pt, font=\sffamily\small},
+        bloque/.style={draw, rounded corners=4pt, thick, align=center, minimum height=0.95cm, inner sep=3pt, font=\sffamily\small},
         entrada/.style={bloque, fill=colDatoPrimario!15, draw=colDatoPrimario!80!black, text width=1.65cm},
-        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, text width=1.95cm},
+        red/.style={bloque, fill=colAgente!20, draw=colAgente!80!black, minimum width=2.8cm, minimum height=1.55cm},
         salida/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=1.8cm},
         accion/.style={bloque, fill=colEntorno!20, draw=colEntorno!80!black, text width=1.7cm},
-        ventaja/.style={bloque, fill=catMelocoton!42, draw=catMelocoton!80!black, text width=1.8cm},
+        ventaja/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=1.8cm},
         actualiza/.style={bloque, fill=colInterfaz!22, draw=colInterfaz!80!black, text width=3.0cm},
         flecha/.style={-{Stealth[length=5pt]}, thick, draw=black!80},
         aprendizaje/.style={-{Stealth[length=5pt]}, thick, dashed, draw=colConflicto!85!black},
-        etiqueta/.style={font=\sffamily\scriptsize, inner sep=1.5pt, align=center}
+        etiqueta/.style={font=\sffamily\scriptsize, inner sep=1.5pt, align=center},
+        neticon/.pic={
+            \foreach \yi in {-0.17,0.17} {
+                \foreach \yh in {-0.22,0,0.22} {
+                    \draw[black!65, line width=.35pt] (0.08,\yi) -- (0.42,\yh);
+                    \draw[black!65, line width=.35pt] (0.42,\yh) -- (0.76,\yi);
+                }
+            }
+            \foreach \yi in {-0.17,0.17} {
+                \filldraw[fill=white, draw=colAgente!80!black, line width=.45pt] (0.08,\yi) circle (1.5pt);
+                \filldraw[fill=white, draw=colAgente!80!black, line width=.45pt] (0.76,\yi) circle (1.5pt);
+            }
+            \foreach \yh in {-0.22,0,0.22} {
+                \filldraw[fill=white, draw=colAgente!80!black, line width=.45pt] (0.42,\yh) circle (1.5pt);
+            }
+        }
     ]
         % Inferencia: estado a distribución y muestra de fase admisible.
         \node[entrada] (state) at (-6.7,1.2) {Estado\\$S_t$};
-        \node[red] (policy) at (-3.6,1.2) {Red de política\\$\theta$};
+        \node[red] (policy) at (-3.6,1.2) {};
+        \pic at ($(policy.west)+(0.17,0)$) {neticon};
+        \node[align=center, text width=1.2cm, font=\sffamily\small] at ($(policy.center)+(0.58,0)$) {Red de\\política\\$\theta$};
         \node[salida] (scores) at (-0.5,1.2) {Puntajes\\$z$};
-        \node[salida] (dist) at (2.6,1.2) {Softmax\\$\pi_\theta(\cdot\mid S_t)$};
-        \node[accion] (sample) at (5.7,1.2) {Muestreo\\$A_t$};
+        \node[salida] (dist) at (2.4,1.2) {Softmax\\$\pi_\theta(\cdot\mid S_t)$};
+        \node[accion] (sample) at (5.9,1.2) {Acción\\$A_t$};
 
         \draw[flecha] (state) -- (policy);
         \draw[flecha] (policy) -- (scores);
         \draw[flecha] (scores) -- (dist);
-        \draw[flecha] (dist) -- (sample);
+        \draw[flecha] (dist) -- node[etiqueta, above=2pt, fill=white] {Muestreo} (sample);
 
         % Aprendizaje: log-probabilidad de la acción y ventaja separada.
-        \node[salida, text width=2.6cm, font=\sffamily\scriptsize] (logprob) at (5.7,-0.45) {Log-prob.\\$\log\pi_\theta(A_t\mid S_t)$};
-        \node[ventaja] (adv) at (-2.0,-0.45) {Ventaja $\hat A_t$\\pondera el gradiente};
-        \node[actualiza] (update) at (1.8,-2.65) {Gradiente de política};
+        \node[salida, text width=2.6cm, font=\sffamily\small] (logprob) at (5.9,-0.45) {Logaritmo\\$\log \pi_\theta(A_t\mid S_t)$};
+        \node[ventaja] (adv) at (-2.0,-0.45) {Ventaja\\$\hat A_t$};
+        \node[actualiza] (update) at (1.8,-2.84) {Actualización\\de política};
 
         % Entradas independientes por el borde superior de la actualización.
-        \draw[aprendizaje] (sample.south) -- (logprob.north);
-        \draw[aprendizaje] (dist.south) -- (dist.south |- logprob.west) -- (logprob.west);
-        \coordinate (updateRouteY) at ([yshift=0.28cm]update.north);
+        \draw[flecha] (sample.south) -- (logprob.north);
+        \draw[flecha] (dist.south) -- (dist.south |- logprob.west) -- (logprob.west);
+        \coordinate (updateRouteY) at ([yshift=0.40cm]update.north);
         \coordinate (updateRight) at ([xshift=0.4cm]update.north);
         \coordinate (updateLeft) at ([xshift=-0.4cm]update.north);
-        \draw[aprendizaje] (logprob.south) -- (logprob.south |- updateRouteY) -- (updateRight |- updateRouteY) -- (updateRight);
-        \draw[aprendizaje] (adv.south) -- (adv.south |- updateRouteY) -- (updateLeft |- updateRouteY) -- (updateLeft);
+        \draw[flecha] (logprob.south) -- (logprob.south |- updateRouteY) -- (updateRight |- updateRouteY) -- (updateRight);
+        \draw[flecha] (adv.south) -- (adv.south |- updateRouteY) -- (updateLeft |- updateRouteY) -- (updateLeft);
         \coordinate (policyPort) at ([xshift=-0.7cm]policy.south);
         \coordinate (returnLane) at (policyPort |- update.west);
         \draw[aprendizaje] (update.west) -- (returnLane) -- (policyPort);
 
     \end{tikzpicture}%
     }
-    \caption[Red de política para un espacio discreto de acciones]{Red de política para un espacio discreto de acciones \cite{suttonRL,konda2003actorcritic}.}
+    \caption[Red de política para un espacio discreto de acciones]{Red de política para un espacio discreto de acciones \cite{konda2003actorcritic}.}
     \label{fig:red_politica}
 \end{figure}
 
@@ -1292,7 +1334,7 @@ El estimador \acrshort{acr-gae} combina errores de diferencia temporal de varios
 \end{equation}
 donde $\delta_t^V=R_{t+1}+\gamma(1-d_{t+1})V_\phi(S_{t+1})-V_\phi(S_t)$ es el residuo de diferencia temporal del crítico. El indicador $d_{t+1}$ vale uno cuando termina el episodio y cero en otro caso. Si la recolección se interrumpe antes de un estado terminal, el último residuo conserva el término $\gamma V_\phi(S_{T+1})$. El parámetro $\lambda\in[0,1]$ regula el peso de los residuos posteriores. Con $\lambda=0$ solo se usa el residuo de un paso, que depende de la estimación del crítico; con $\lambda=1$ y un episodio completo se obtiene el retorno descontado observado menos el valor estimado del estado, con mayor varianza en general.
 
-El Teorema del Gradiente de Política (\textit{Policy Gradient Theorem}) \cite{suttonRL} fundamenta la optimización directa del retorno esperado $J(\theta)$. Para reducir la varianza, se usa el valor del estado como línea de base: al restarlo del valor de la acción se obtiene la ventaja. El gradiente se aproxima mediante un promedio sobre un lote de transiciones:
+El Teorema del Gradiente de Política (\textit{Policy Gradient Theorem}) \cite{sutton1999policygradient} fundamenta la optimización directa del retorno esperado $J(\theta)$. Para reducir la varianza, se usa el valor del estado como línea de base: al restarlo del valor de la acción se obtiene la ventaja. El gradiente se aproxima mediante un promedio sobre un lote de transiciones:
 \begin{equation}
     \nabla_\theta J(\theta) \approx \hat{\mathbb{E}}_t \left[ \nabla_\theta \log \pi_\theta(A_t \mid S_t) \hat{A}_t \right]
     \label{eq:gradiente_politica}
@@ -1314,7 +1356,7 @@ En esta expresión, $J(\pi)$ es el retorno esperado de la política $\pi$. La po
 
 La implementación de TRPO optimiza el objetivo sustituto sujeto a un límite sobre el cambio entre políticas, en lugar de maximizar directamente esa cota penalizada. Este límite se aplica a la divergencia \acrshort{acr-kl} promedio sobre los estados visitados por la política anterior, y no a la divergencia máxima utilizada en el análisis teórico. Las ventajas se estiman a partir de las trayectorias recolectadas. Con esos mismos datos se calculan los promedios utilizados en la optimización, que se resuelve de forma aproximada. Por estas diferencias, la garantía de retorno no decreciente de la Ecuación \eqref{eq:garantia_trpo} no se aplica automáticamente a las actualizaciones de la implementación \cite{schulman2015trust}.
 
-Como alternativa de primer orden, \acrshort{acr-ppo} \cite{schulman2017ppo} reemplaza la restricción formal por un objetivo sustituto recortado (\acrshort{acr-clip}) que busca limitar actualizaciones excesivas, sin transferir automáticamente la garantía teórica de \acrshort{acr-trpo}. Para construir este objetivo, \acrshort{acr-ppo} compara la probabilidad de una misma acción en un mismo estado bajo la política actual y bajo la política que recolectó el lote de transiciones. La razón entre ambas probabilidades se define en la Ecuación \eqref{eq:razon_ppo}.
+Como alternativa de primer orden, \acrshort{acr-ppo} \cite{schulman2017ppo} reemplaza la restricción formal por el \glsdisp{acr-clip}{\textit{Clipped Surrogate Objective} (\glsentryshort{acr-clip})}, que busca limitar actualizaciones excesivas, sin transferir automáticamente la garantía teórica de \acrshort{acr-trpo}. Para construir este objetivo, \acrshort{acr-ppo} compara la probabilidad de una misma acción en un mismo estado bajo la política actual y bajo la política que recolectó el lote de transiciones. La razón entre ambas probabilidades se define en la Ecuación \eqref{eq:razon_ppo}.
 \begin{equation}
     r_t(\theta) \doteq \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
     \label{eq:razon_ppo}
@@ -1481,7 +1523,7 @@ Liang et al. \cite{liang2025marlreview} categorizan los problemas multiagente se
 
 La extensión matemática del \gls{acr-mdp} ante múltiples actores decisores se formaliza mediante los Juegos Estocásticos o Juegos Markovianos (\textit{Stochastic Games}), introducidos originalmente por Shapley \cite{shapley1953stochastic} y adaptados al aprendizaje por refuerzo contemporáneo por Albrecht et al. \cite{marlbook}.
 
-Un Juego Estocástico de $n$ agentes se define mediante la tupla:
+Un Juego Estocástico de $n$ agentes se define mediante la tupla que se muestra en la Ecuación \eqref{eq:juego_estocastico}.
 \begin{equation}
     \langle \mathcal{N}, \mathcal{S}, \{ \mathcal{A}_i \}_{i=1}^n, P, \{ R_i \}_{i=1}^n, \gamma \rangle
     \label{eq:juego_estocastico}
@@ -1595,13 +1637,13 @@ Los algoritmos multiagente pueden clasificarse según la información disponible
         \draw[arr] (actor2_ex) -- node[right, lbl] {$a_n$} (8.6, 3.2);
     \end{tikzpicture}%
     }
-    \caption[Paradigma de entrenamiento centralizado con ejecución descentralizada (CTDE)]{Paradigma de entrenamiento centralizado con ejecución descentralizada (\acrshort{acr-ctde}). Durante el entrenamiento, el crítico utiliza información global privilegiada para estimar valores o ventajas que orientan la actualización de los actores locales; durante la ejecución, los actores solo requieren observaciones locales.}
+    \caption[Paradigma de entrenamiento centralizado con ejecución descentralizada (CTDE)]{Paradigma de entrenamiento centralizado con ejecución descentralizada (\mbox{\acrshort{acr-ctde}}).}
     \label{fig:ctde_architecture}
 \end{figure}
 
-\subsection[MADRL y líneas de base]{\glsdisp{acr-madrl}{Aprendizaje por Refuerzo Profundo Multiagente (\glsentryuseri{acr-madrl}, \glsentryshort{acr-madrl})} y líneas de base}
+\subsection[MADRL y líneas de base]{Aprendizaje por refuerzo profundo \\ multiagente (\acrshort{acr-madrl}) y líneas de base}
 
-El uso de redes neuronales para aproximar políticas y funciones de valor de varios agentes forma parte del \acrshort{acr-madrl} \cite{maddpg}. Para evaluar empíricamente el valor agregado del entrenamiento centralizado, esta investigación establece dos líneas de base de aprendizaje independiente (\acrshort{acr-il}):
+El uso de redes neuronales para aproximar políticas y funciones de valor de varios agentes forma parte del \glsdisp{acr-madrl}{Aprendizaje por Refuerzo Profundo Multiagente (\glsentryuseri{acr-madrl}, \glsentryshort{acr-madrl})} \cite{maddpg}. Para evaluar empíricamente el valor agregado del entrenamiento centralizado, esta investigación establece dos líneas de base de aprendizaje independiente (\acrshort{acr-il}):
 
 \begin{itemize}
     \item \textbf{\glsdisp{acr-idqn}{\textit{Independent Deep Q-Network} (IDQN)}, línea de base basada en valor:} extensión de \acrshort{acr-dqn} donde cada intersección mantiene su propia red $Q_i(o_i, a_i)$. Al operar \textit{off-policy} con un \textit{replay buffer}, almacena transiciones generadas bajo políticas anteriores, por lo que las experiencias pueden reflejar comportamientos distintos de los actuales \cite{foerster2017}.
@@ -1713,7 +1755,7 @@ Cuando corresponde el turno del agente $i_m$, los agentes previos en la secuenci
 \end{equation}
 donde $\pi_{\theta_{k+1}^{i_j}}^{i_j}$ es la política recién optimizada del agente $i_j$ y $\pi_{\theta_k^{i_j}}^{i_j}$ es su versión previa. Para el primer agente ($m=1$), la productoria es vacía y $M_{i_1}(s_t, \mathbf{a}_t) \equiv A^{\boldsymbol{\pi}_k}(s_t, \mathbf{a}_t)$. En la formulación algorítmica práctica, el término acumulado $M_{i_{1:m}}$ se mantiene en una variable de memoria $M_{i_m}$ por cada agente, la cual se actualiza recursivamente conforme avanzan las optimizaciones precedentes. El factor $M_{i_{1:m}}$ actúa como un estimador de importancia que ajusta la ventaja conjunta al nuevo perfil de comportamiento sin requerir simulaciones adicionales en el entorno \cite{kuba2021trust}.
 
-Así, la política del agente $i_m$ se optimiza maximizando el objetivo sustituto recortado ponderado por $M_{i_{1:m}}$:
+Así, la política del agente $i_m$ se optimiza maximizando el objetivo \acrshort{acr-clip} ponderado por $M_{i_{1:m}}$:
 \begin{equation}
     \begin{aligned}
     L^{\text{HAPPO}}(\theta^{i_m}) = \hat{\mathbb{E}}_t \Big[\min\Big(&
@@ -1744,7 +1786,7 @@ El principio de mejora monótona en aprendizaje por refuerzo formaliza que la se
     J(\boldsymbol{\pi}_{k+1}) \ge J(\boldsymbol{\pi}_k).
     \label{eq:garantia_happo}
 \end{equation}
-Para políticas heterogéneas, Kuba et al. \cite{kuba2021trust} demostraron analíticamente esta propiedad para el algoritmo \gls{acr-hatrpo} bajo los supuestos del juego markoviano cooperativo con recompensa compartida y una actualización restringida por la divergencia \acrshort{acr-kl}. Resolver las restricciones de \acrshort{acr-hatrpo} en redes neuronales profundas requiere un costo de cómputo elevado. Por ello, \acrshort{acr-happo} sustituye la cota formal de divergencia \acrshort{acr-kl} por el objetivo sustituto recortado \acrshort{acr-clip} de primer orden de la Ecuación \eqref{eq:happo_objetivo_clip}.
+Para políticas heterogéneas, Kuba et al. \cite{kuba2021trust} demostraron analíticamente esta propiedad para el algoritmo \gls{acr-hatrpo} bajo los supuestos del juego markoviano cooperativo con recompensa compartida y una actualización restringida por la divergencia \acrshort{acr-kl}. Resolver las restricciones de \acrshort{acr-hatrpo} en redes neuronales profundas requiere un costo de cómputo elevado. Por ello, \acrshort{acr-happo} sustituye la cota formal de divergencia \acrshort{acr-kl} por el objetivo \acrshort{acr-clip} de primer orden de la Ecuación \eqref{eq:happo_objetivo_clip}.
 
 La garantía de \acrshort{acr-hatrpo} no se transfiere automáticamente al sustituir su restricción por un recorte. El análisis de \acrshort{acr-happo} dentro de \acrshort{acr-haml} establece garantías bajo las condiciones de ese marco \cite{kuba2021trust,zhong2024heterogeneous}. Su aplicación a un controlador semafórico requiere comprobar esas condiciones: las recompensas específicas de cada agente no definen por sí solas el retorno compartido del planteo cooperativo. La metodología describe por ello la adaptación utilizada, delimita el alcance de sus garantías y establece el protocolo previsto para evaluar su desempeño. La Figura \ref{fig:happo_sequential} resume el esquema teórico de propagación secuencial con ventaja conjunta estimada $\hat{A}$: al llegar el turno del agente $i_m$, el factor $M_{i_{1:m}}$ incorpora las razones de probabilidad de sus predecesores ($i_1,\dots,i_{m-1}$), y no la del propio $i_m$.
 
