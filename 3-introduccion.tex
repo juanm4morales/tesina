@@ -4,7 +4,7 @@ En las últimas décadas, el crecimiento del parque automotor y la urbanización
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[font=\sffamily\small]
+    \begin{tikzpicture}[font=\sffamily\fontsize{9.5}{11.5}\selectfont]
     \begin{axis}[
         width=0.9\linewidth,
         height=7cm,
@@ -12,7 +12,8 @@ En las últimas décadas, el crecimiento del parque automotor y la urbanización
         ylabel={Flota Circulante (Millones)},
         ymin=0,
         xtick={1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025},
-        xticklabel style={/pgf/number format/1000 sep=},
+        xticklabel style={/pgf/number format/1000 sep=, font=\sffamily\fontsize{8.5}{10}\selectfont},
+        yticklabel style={font=\sffamily\fontsize{8.5}{10}\selectfont},
         ymajorgrids=true,
         xmajorgrids=true,
         grid style=dashed,
