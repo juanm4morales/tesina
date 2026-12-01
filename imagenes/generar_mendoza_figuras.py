@@ -64,7 +64,7 @@ def write_map(net, edges, junctions, controllers, zones, taz_map=False):
              r'\begin{tikzpicture}[x=1cm,y=1cm,',
              r'  road/.style={draw=black!48,line width=.32pt,line cap=round,line join=round},',
              r'  avenue/.style={draw=colDatoPrimario,line width=1.05pt,line cap=round,line join=round},',
-             r'  tls/.style={circle,fill=red!75!black,draw=white,line width=.35pt,minimum size=2.1pt,inner sep=0pt},',
+             r'  tls/.style={circle,fill=colConflicto!85!black,draw=white,line width=.35pt,minimum size=2.1pt,inner sep=0pt},',
              r'  access/.style={circle,fill=white,draw=colDatoPrimario,line width=.7pt,minimum size=3.4pt,inner sep=0pt},',
              r'  maplabel/.style={font=\sffamily\fontsize{6.5}{7.2}\selectfont,text=black!90},',
               r'  smalllabel/.style={font=\sffamily\fontsize{6}{6.5}\selectfont,text=black!85}]']
@@ -146,7 +146,7 @@ def write_map(net, edges, junctions, controllers, zones, taz_map=False):
                        r'\draw[line width=.7pt] (.15,-.18)--(%.2f,-.18);' % (SCALE*100+.15),
                        r'\draw[line width=.5pt] (.15,-.13)--(.15,-.23) (%.2f,-.13)--(%.2f,-.23);' % (SCALE*100+.15,SCALE*100+.15),
                        r'\node[maplabel,anchor=north] at (%.2f,-.25) {100 m};' % (SCALE*50+.15),
-                       r'\node[maplabel,anchor=west] at (%.2f,%.2f) {\tikz[baseline=-.5ex]\fill[red!75!black] (0,0) circle (1pt);  Nodos con programa fijo (74)};' % (SCALE*(b[2]-b[0])+.12,SCALE*(b[3]-b[1])*.75),
+                       r'\node[maplabel,anchor=west] at (%.2f,%.2f) {\tikz[baseline=-.5ex]\fill[colConflicto!85!black] (0,0) circle (1pt);  Nodos con programa fijo (74)};' % (SCALE*(b[2]-b[0])+.12,SCALE*(b[3]-b[1])*.75),
                         r'\node[maplabel,anchor=west] at (%.2f,%.2f) {\tikz[baseline=-.5ex]\draw[draw=colDatoPrimario,line width=1pt] (0,0)--(.25,0);  Avenidas de referencia};' % (SCALE*(b[2]-b[0])+.12,SCALE*(b[3]-b[1])*.69),
                         r'\node[maplabel,anchor=west] at (%.2f,%.2f) {\tikz[baseline=-.5ex]\draw[draw=colDatoPrimario,line width=.8pt] (0,0) rectangle (2pt,2pt);  Acceso TAZ 28; cámara 169 externa};' % (SCALE*(b[2]-b[0])+.12,SCALE*(b[3]-b[1])*.63),
                        ]

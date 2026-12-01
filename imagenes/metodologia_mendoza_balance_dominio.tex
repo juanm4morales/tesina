@@ -3,7 +3,7 @@
 \begin{tikzpicture}[x=1cm,y=1cm,
   road/.style={draw=black!48,line width=.32pt,line cap=round,line join=round},
   avenue/.style={draw=colDatoPrimario,line width=1.05pt,line cap=round,line join=round},
-  tls/.style={circle,fill=red!75!black,draw=white,line width=.35pt,minimum size=2.1pt,inner sep=0pt},
+  tls/.style={circle,fill=colConflicto!85!black,draw=white,line width=.35pt,minimum size=2.1pt,inner sep=0pt},
   access/.style={circle,fill=white,draw=colDatoPrimario,line width=.7pt,minimum size=3.4pt,inner sep=0pt},
   maplabel/.style={font=\sffamily\fontsize{6.5}{7.2}\selectfont,text=black!90},
   smalllabel/.style={font=\sffamily\fontsize{6}{6.5}\selectfont,text=black!85}]
@@ -347,7 +347,7 @@
 \draw[line width=.7pt] (.15,-.18)--(0.85,-.18);
 \draw[line width=.5pt] (.15,-.13)--(.15,-.23) (0.85,-.13)--(0.85,-.23);
 \node[maplabel,anchor=north] at (0.50,-.25) {100 m};
-\node[maplabel,anchor=west] at (10.88,7.50) {\tikz[baseline=-.5ex]\fill[red!75!black] (0,0) circle (1pt);  Nodos con programa fijo (74)};
+\node[maplabel,anchor=west] at (10.88,7.50) {\tikz[baseline=-.5ex]\fill[colConflicto!85!black] (0,0) circle (1pt);  Nodos con programa fijo (74)};
 \node[maplabel,anchor=west] at (10.88,6.90) {\tikz[baseline=-.5ex]\draw[draw=colDatoPrimario,line width=1pt] (0,0)--(.25,0);  Avenidas de referencia};
 \node[maplabel,anchor=west] at (10.88,6.30) {\tikz[baseline=-.5ex]\draw[draw=colDatoPrimario,line width=.8pt] (0,0) rectangle (2pt,2pt);  Acceso TAZ 28; cámara 169 externa};
 \end{tikzpicture}

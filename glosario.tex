@@ -99,6 +99,7 @@
 
 \newglossaryentry{mascara_acciones}{
     name={Máscara de acciones},
+    sort={Mascara de acciones},
     text={máscara de acciones},
     plural={máscaras de acciones},
     description={Representación de las acciones habilitadas en una decisión. Excluye del proceso de selección las acciones no admisibles. En el control semafórico, la admisibilidad depende de las fases, las transiciones y los tiempos definidos por el control. La máscara no constituye por sí sola una garantía de seguridad vial en campo}
@@ -141,15 +142,17 @@
 
 \newglossaryentry{buffer_datos}{
     name={\textit{Buffer}},
+    sort={Buffer},
     text={\textit{buffer}},
     description={Estructura que almacena temporalmente datos para su posterior procesamiento o remuestreo en algoritmos de aprendizaje}
 }
 
 \newglossaryentry{epoca_entrenamiento}{
     name={Época (\textit{Epoch})},
+    sort={Epoca},
     text={época},
     plural={épocas},
-    description={Recorrido completo de optimización sobre el conjunto de datos recolectado para una iteración; puede reutilizarse durante varias épocas}
+    description={Recorrido completo de optimización sobre el lote recolectado en una iteración; un mismo lote puede reutilizarse durante varias épocas}
 }
 
 \newglossaryentry{mini_lote}{
@@ -161,6 +164,7 @@
 
 \newglossaryentry{rollout}{
     name={\textit{Rollout}},
+    sort={Rollout},
     text={\textit{rollout}},
     plural={\textit{rollouts}},
     description={Secuencia ordenada de transiciones generada mientras una política interactúa con el entorno}
@@ -168,12 +172,14 @@
 
 \newglossaryentry{replay_buffer}{
     name={\textit{Replay buffer}},
+    sort={Replay buffer},
     text={\textit{replay buffer}},
     description={Estructura que almacena experiencias previas para remuestrearlas durante el entrenamiento de un método basado en valor}
 }
 
 \newglossaryentry{checkpoint}{
     name={\textit{Checkpoint}},
+    sort={Checkpoint},
     text={\textit{checkpoint}},
     plural={\textit{checkpoints}},
     description={Archivo que guarda los parámetros del modelo y, si está implementado, el estado del entrenamiento en una iteración intermedia o final. Puede utilizarse para reanudar o evaluar desde ese punto. Su existencia no demuestra que el ensayo esté completo ni que sus resultados sean admisibles}
@@ -224,11 +230,6 @@
     description={Estimación del valor de la función de ventaja en el paso temporal $t$ (habitualmente calculada mediante GAE), que cuantifica cuánto supera o desmejora el rendimiento de la acción ejecutada respecto del valor basal esperado del estado}
 }
 
-\newglossaryentry{demora_wnet}{
-    name={$W_{\text{net}}$ (demora acumulada global)},
-    description={Métrica agregada que suma los segundos de espera de los vehículos detenidos en la red durante la ventana de evaluación}
-}
-
 \newglossaryentry{rho_coop}{
     name={$\omega_{\mathrm{coop}}$ (ponderación cooperativa)},
     description={Coeficiente en $[0,1)$ que pondera la combinación entre la recompensa local de una intersección y la señal promedio de sus vecinos topológicos; los dominios de búsqueda pueden restringirlo a un intervalo menor}
@@ -253,6 +254,7 @@
 
 \newglossaryentry{politica}{
     name={Política (Aprendizaje por Refuerzo)},
+    sort={Politica},
     text={política},
     plural={políticas},
     description={Estrategia que define el comportamiento del agente en un momento dado, mapeando los estados observados a probabilidades de selección de las acciones disponibles}
@@ -267,6 +269,7 @@
 
 \newglossaryentry{critico}{
     name={Crítico (Aprendizaje por Refuerzo)},
+    sort={Critico},
     text={crítico},
     plural={críticos},
     description={Componente encargado de estimar la función de valor, prediciendo la recompensa futura esperada para evaluar la calidad de las acciones tomadas por el Actor y así guiar su actualización}
@@ -274,6 +277,7 @@
 
 \newglossaryentry{funcion_valor}{
     name={Función de Valor},
+    sort={Funcion de valor},
     text={función de valor},
     plural={funciones de valor},
     description={Estimación matemática de la cantidad total de recompensa que un agente puede esperar acumular en el futuro, comenzando desde un estado particular y siguiendo una política específica}
@@ -330,6 +334,7 @@
 
 \newglossaryentry{binding}{
     name={\textit{Binding}},
+    sort={Binding},
     text={\textit{binding}},
     description={Mecanismo que conecta una biblioteca escrita en un lenguaje de programación con otro lenguaje para poder utilizar sus funciones}
 }
@@ -349,6 +354,7 @@
 
 \newglossaryentry{logit}{
     name={\textit{Logit}},
+    sort={Logit},
     text={\textit{logit}},
     plural={\textit{logits}},
     description={Puntuación real sin normalizar que una red de política produce para una acción antes de convertirla en probabilidad}
@@ -356,12 +362,14 @@
 
 \newglossaryentry{softmax}{
     name={\textit{Softmax}},
+    sort={Softmax},
     text={\textit{softmax}},
     description={Función que transforma un conjunto de puntuaciones reales en probabilidades no negativas cuya suma es uno}
 }
 
 \newglossaryentry{bootstrap}{
     name={\textit{Bootstrap}},
+    sort={Bootstrap},
     text={\textit{bootstrap}},
     description={Procedimiento de remuestreo con reemplazo utilizado para aproximar la incertidumbre de un estimador a partir de las observaciones disponibles}
 }

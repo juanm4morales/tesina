@@ -1,7 +1,7 @@
 \chapter{Arquitectura de software y especificaciones experimentales}
 \label{apendice:arquitectura_software}
 
-Este apéndice complementa el Capítulo \ref{capitulo:metodologia} documentando el diseño orientado a objetos del paquete \texttt{marlTLC}, las especificaciones detalladas del escenario urbano de Mendoza, las arquitecturas y los parámetros de ejecución de la búsqueda de configuraciones y la evaluación, y las formulaciones algebraicas del codificador de observaciones y de la pérdida del crítico. El escenario \texttt{mendoza\_220k\_balance} difiere en red y demanda de la variante anterior O2/P2. Para esta configuración se documentan por separado el plan fijo histórico de 5\,s y el plan canónico de 4\,s, que comparten red y demanda.
+Este apéndice complementa el Capítulo \ref{capitulo:metodologia} documentando el diseño orientado a objetos del paquete \texttt{marlTLC}, las especificaciones detalladas del escenario urbano de Mendoza, las arquitecturas y los parámetros de ejecución de la búsqueda de configuraciones y la evaluación, y las formulaciones algebraicas del codificador de observaciones y de la pérdida del crítico. El escenario \texttt{mendoza\_220k\_balance} difiere en red y demanda de la variante histórica previa. Para esta configuración se documentan por separado el plan fijo histórico de 5\,s y el plan canónico de 4\,s, que comparten red y demanda.
 
 \section{Diseño orientado a objetos del entorno de simulación}
 \label{sec:apendice_uml_entorno}
@@ -240,7 +240,7 @@ La Tabla \ref{tab:mendoza_programas_balance} conserva la versión histórica de 
 \subsubsection{Construcción de la demanda}
 \label{sec:mendoza_demanda_apendice}
 
-La construcción recibe la red y el plan fijo ya definidos, las zonas de origen y destino y las tasas horarias de la variante previa Civit. Mantiene el total solicitado de cada hora y el nominal diario, que se adopta como condición de diseño. Para cada par activo se construyen hasta tres itinerarios conectados de menor costo auxiliar, formando una biblioteca de 1.341 rutas. El costo combina tiempo de recorrido libre, penalizaciones semafóricas y penalizaciones para diversificar los itinerarios y reducir su exposición a accesos críticos. Estos costos ordenan rutas; no son tiempos de viaje medidos ni representan un equilibrio de elección de los usuarios.
+La construcción recibe la red y el plan fijo ya definidos, las zonas de origen y destino y las tasas horarias de la variante histórica previa. Mantiene el total solicitado de cada hora y el nominal diario, que se adopta como condición de diseño. Para cada par activo se construyen hasta tres itinerarios conectados de menor costo auxiliar, formando una biblioteca de 1.341 rutas. El costo combina tiempo de recorrido libre, penalizaciones semafóricas y penalizaciones para diversificar los itinerarios y reducir su exposición a accesos críticos. Estos costos ordenan rutas; no son tiempos de viaje medidos ni representan un equilibrio de elección de los usuarios.
 
 \Needspace{12\baselineskip}
 Para cada hora $h$ y par origen--destino $(o,d)$, $b_{od,h}$ denota el flujo de referencia y $\mathcal{P}_{od}$ el conjunto de rutas candidatas de ese par. La variable $x_{p,h}$ asigna una tasa a la ruta $p$ y su suma $q_{od,h}=\sum_{p\in\mathcal{P}_{od}}x_{p,h}$ da el nuevo flujo del par, todos en vehículos por hora. La variable auxiliar $u_{od,h}$ representa la desviación absoluta respecto de $b_{od,h}$. Si $\ell_p$ es la longitud de la ruta en metros, el objetivo penaliza cambios de flujo y recorridos largos con el peso de diseño $\kappa=0{,}00005\,\text{m}^{-1}$:
@@ -326,13 +326,13 @@ Los resultados históricos se conservan por separado y no se combinan con la com
 \input{datos/mendoza220k_balance/tabla_casos_12h.tex}
 \end{table}
 
-La primera fila de las tablas de casos corresponde a la semilla de desarrollo 104729; las tres restantes, a las confirmatorias. La unidad confirmatoria histórica es la semilla, no cada combinación de semilla y ventana. Las tres confirmatorias completaron ambos horizontes con cero teletransportes, colisiones registradas y descartes, y con una tasa de completitud de al menos $0{,}75$. Con la semilla 104729, la evidencia histórica registra 80,78\% (2\,h) y 84,94\% (12\,h); la diferencia descriptiva respecto de la comprobación canónica es $+0{,}08$ y $+0{,}14$ puntos porcentuales. El cambio de amarillos también ajustó los verdes.
+La primera fila de las tablas de casos corresponde a la semilla de desarrollo 104729; las tres restantes, a las confirmatorias. La unidad confirmatoria histórica es la semilla, no cada combinación de semilla y ventana. Las tres confirmatorias completaron ambos horizontes con cero teletransportes, colisiones registradas y descartes, y con una tasa de completitud de al menos $0{,}75$. Con la semilla 104729, la evidencia histórica registra 80,78\,\% (2\,h) y 84,94\,\% (12\,h); la comprobación canónica supera esos valores en $+0{,}08$ y $+0{,}14$ puntos porcentuales, respectivamente. El cambio de amarillos también ajustó los verdes.
 
 \FloatBarrier
 \section{Especificaciones para reproducir los experimentos}
 \label{sec:apendice_reproduccion}
 
-Este apéndice distingue los valores observados en configuraciones y archivos de ejecución de los parámetros y arquitecturas que aparecen en el diseño de la búsqueda.
+Esta sección distingue los valores observados en configuraciones y archivos de ejecución de los parámetros y arquitecturas que aparecen en el diseño de la búsqueda.
 
 \subsection{Infraestructura y almacenamiento de las ejecuciones}
 \label{sec:infraestructura_apendice}
