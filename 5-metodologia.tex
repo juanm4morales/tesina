@@ -65,7 +65,7 @@ La Figura \ref{fig:topologias_sinteticas} muestra las tres redes a partir de sus
 Los paneles permiten comparar las siguientes características:
 
 \begin{itemize}
-    \item \textbf{Panel (a) — Corredor $3\times1$:} tiene tres cruces alineados (B1, C1 y D1). El 75\% del flujo solicitado se concentra en ambos sentidos de la arteria horizontal y el 25\% restante se reparte entre los pares transversales válidos. Esta distribución permite estudiar la propagación de las \glspl{cola} a lo largo del corredor y la coordinación de los semáforos sobre la vía de mayor demanda.
+    \item \textbf{Panel (a) — Corredor $3\times1$:} tiene tres cruces alineados (B1, C1 y D1). El 75\,\% del flujo solicitado se concentra en ambos sentidos de la arteria horizontal y el 25\,\% restante se reparte entre los pares transversales válidos. Esta distribución permite estudiar la propagación de las \glspl{cola} a lo largo del corredor y la coordinación de los semáforos sobre la vía de mayor demanda.
     \item \textbf{Panel (b) — Cuadrícula $3\times3$:} tiene nueve cruces dispuestos en una grilla regular. Todas las intersecciones cuentan con ocho carriles entrantes controlados y dos fases verdes seleccionables ($m_i=8$, $|\mathcal{A}_i|=2$). Esta red se utiliza para estudiar la coordinación entre los cruces interiores y los de la periferia.
     \item \textbf{Panel (c) — Cuadrícula heterogénea $4\times4\_H$:} tiene dieciséis cruces distribuidos en las columnas B a E (oeste a este) y las filas 1 a 4 (sur a norte). Se omitieron los tramos horizontales B4--C4 y D1--E1. La fila 2 tiene tres carriles por sentido; el acceso oeste hacia B1 y el tramo B1--C1 tienen uno por sentido. La columna C cuenta con cuatro carriles hacia el sur y dos hacia el norte, mientras que la columna D es de mano única hacia el norte. En C1, marcada con un rombo, se puede seleccionar una fase de giro protegido, por lo que hay tres acciones disponibles ($|\mathcal{A}_{\text{C1}}|=3$). Los otros quince cruces tienen dos acciones.
 \end{itemize}
@@ -138,7 +138,7 @@ La tabla documenta la referencia fija para futuras comparaciones. Para realizar 
 \subsection{Red vial del centro de Mendoza}
 \label{subsec:escenario_mendoza}
 
-El escenario \texttt{mendoza\_220k\_balance} representa una red urbana irregular con 74 controladores semafóricos fijos. La demanda sintética nominal de 220.000 viajes diarios se distribuye entre 37 zonas \acrshort{acr-taz}. La red y la demanda difieren de la variante histórica que se documenta en el Apéndice \ref{apendice:arquitectura_software}.
+El escenario \texttt{mendoza\_220k\_balance} representa una red urbana irregular con 74 controladores semafóricos fijos. La demanda sintética nominal de 220.000 viajes diarios se distribuye entre 37 zonas \acrshort{acr-taz}.
 
 \subsubsection{Área de estudio y datos disponibles}
 \label{subsubsec:mendoza_dominio_datos}
@@ -160,7 +160,7 @@ La Figura \ref{fig:mendoza_construccion_red} resume la preparación de la red, d
 
 La red tiene 255 tramos, 554 carriles y 744 conexiones. El archivo de zonas contiene 37 \acrshort{acr-taz}, asociadas con 517 pares \acrshort{acr-od} activos y 6.204 flujos horarios.
 
-El perfil horario de la demanda se tomó de la configuración anterior. Se calculó a partir de 32 días hábiles de registros de la cámara 169, asociada al acceso oriental de la zona \acrshort{acr-taz} 28, con un promedio informado de 25.175,84 vehículos diarios. La cámara está fuera del área modelada. Sus conteos se utilizaron para describir la variación horaria de las solicitudes, pero no bastan para determinar los viajes entre todos los orígenes y destinos. Esa asignación requiere supuestos adicionales \cite{VanZuylenWillumsen1980}.
+El perfil horario de la demanda se basa en 32 días hábiles de registros de la cámara 169, asociada al acceso oriental de la zona \acrshort{acr-taz} 28, con un promedio informado de 25.175,84 vehículos diarios. La cámara está fuera del área modelada. Sus conteos sirvieron para definir la variación horaria de las solicitudes, pero no bastan para determinar los viajes entre todos los orígenes y destinos: esa asignación requiere supuestos adicionales \cite{VanZuylenWillumsen1980}. El nominal de 220.000 viajes diarios y las tasas por par \acrshort{acr-od} son referencias sintéticas.
 
 La Figura \ref{fig:dominio_mendoza} ilustra la traza vial del área modelada en \acrshort{acr-sumo}, las avenidas de referencia y el acceso oriental asociado a la zona \acrshort{acr-taz} 28. La Figura \ref{fig:mendoza_taz} del Apéndice \ref{apendice:arquitectura_software} representa las zonas del escenario de Mendoza mediante sus tramos de acceso, no como polígonos o límites territoriales.
 
@@ -174,16 +174,16 @@ La Figura \ref{fig:dominio_mendoza} ilustra la traza vial del área modelada en 
 \subsubsection{Construcción del plan fijo}
 \label{subsubsec:mendoza_plan_fijo}
 
-El plan canónico hereda del plan de referencia el ciclo común de 90 segundos, los intervalos de todo rojo y los desfases de los controladores existentes, que sitúan el comienzo de cada programa respecto de un origen temporal común \cite[cap.~6]{fhwa_signal_timing_manual}. Para adaptar las duraciones, se fijaron los amarillos en cuatro segundos y se repartió el verde restante en proporción a las duraciones previas. El redondeo a segundos enteros conserva exactamente el ciclo y exige verdes de al menos cinco segundos.
+El plan canónico toma de la especificación semafórica base del escenario el ciclo común de 90 segundos, los intervalos de todo rojo y los desfases de los controladores existentes, que sitúan el comienzo de cada programa respecto de un origen temporal común \cite[cap.~6]{fhwa_signal_timing_manual}. Para adaptar las duraciones, se fijaron los amarillos en cuatro segundos y se repartió el verde restante en proporción a los tiempos verdes de esa especificación. El redondeo a segundos enteros conserva exactamente el ciclo y exige verdes de al menos cinco segundos.
 
-En Benegas--Civit se incorporó un controlador sin desfase, con dos verdes de 18 y 62 segundos. Cada verde va seguido de un amarillo de la duración indicada y de un segundo de todo rojo. Con esta incorporación, el escenario reúne 74 controladores fijos. El apartado «Programas semafóricos» de la Sección \ref{sec:mendoza_plan_fijo_apendice} del Apéndice \ref{apendice:arquitectura_software} detalla la regla de reparto. El ciclo, la redistribución de verdes y los mínimos son decisiones de diseño, no valores óptimos ni garantía de operación en campo.
+En Benegas--Civit se incorporó un controlador sin desfase, con dos verdes de 18 y 62 s en el plan canónico. Cada verde va seguido de un amarillo de la duración indicada y de un segundo de todo rojo. Con esta incorporación, el escenario reúne 74 controladores fijos. El apartado «Programas semafóricos» de la Sección \ref{sec:mendoza_plan_fijo_apendice} del Apéndice \ref{apendice:arquitectura_software} detalla la regla de reparto. El ciclo, la redistribución de verdes y los mínimos son decisiones de diseño, no valores óptimos ni garantía de operación en campo.
 
 \subsubsection{Construcción de la demanda}
 \label{subsubsec:mendoza_demanda_dinamica}
 
-Se mantuvieron la demanda nominal de 220.000 viajes diarios y las tasas totales de cada hora de la configuración de referencia. El volumen diario se adoptó como condición de diseño, sin volver a estimarlo a partir de conteos urbanos. Los vehículos efectivamente cargados, insertados y llegados a destino se contabilizan por separado.
+Se mantuvieron la demanda nominal de 220.000 viajes diarios y las tasas totales de cada hora de la referencia sintética. El volumen diario se adoptó como condición de diseño, sin volver a estimarlo a partir de conteos urbanos. Los vehículos efectivamente cargados, insertados y llegados a destino se contabilizan por separado.
 
-Para distribuir las solicitudes se definieron hasta tres rutas por par \acrshort{acr-od}. Luego se resolvió un programa lineal por hora para asignar una tasa a cada ruta. El programa minimiza una suma ponderada de las desviaciones respecto de los flujos de referencia y de la distancia total prevista. El ajuste conserva el total horario y los pares activos, y limita las cargas previstas sobre accesos y movimientos mediante valores fijados para construir el escenario. Los totales por origen y destino, llamados marginales de la matriz, pueden cambiar. Ninguna de las rutas obtenidas utiliza el giro Benegas→Civit. El apartado «Construcción de la demanda» de la Sección \ref{sec:mendoza_demanda_apendice} del Apéndice \ref{apendice:arquitectura_software} presenta las variables, las restricciones, los pesos y la conversión a flujos de \acrshort{acr-sumo}.
+Para distribuir las solicitudes se definieron hasta tres rutas por par \acrshort{acr-od}. Luego se resolvió un programa lineal por hora para asignar una tasa a cada ruta. El programa minimiza una suma ponderada de las desviaciones respecto de los flujos de referencia y de la distancia total prevista. El ajuste conserva el total horario y los pares activos, y limita las cargas previstas sobre accesos y movimientos mediante valores fijados para construir el escenario. Los totales por origen y destino, llamados marginales de la matriz, pueden cambiar. Ninguna de las rutas obtenidas utiliza el giro Benegas$\to$Civit. El apartado «Construcción de la demanda» de la Sección \ref{sec:mendoza_demanda_apendice} del Apéndice \ref{apendice:arquitectura_software} presenta las variables, las restricciones, los pesos y la conversión a flujos de \acrshort{acr-sumo}.
 
 La Figura \ref{fig:construccion_urbana} muestra la demanda horaria esperada y señala las dos ventanas de simulación: de 06:30 a 08:30 y de 06:00 a 18:00. Cada ventana se simula por separado desde una red vacía \cite{Law2015Output}.
 
@@ -273,9 +273,9 @@ En ambas ventanas, el paso de simulación es de un segundo. El umbral de teletra
 \subsubsection{Verificación del escenario, aceptación y alcance}
 \label{subsubsec:mendoza_validacion_operacional}
 
-Para comprobar el plan fijo canónico se simuló una vez cada ventana con la semilla 104729. Las dos ventanas no son réplicas independientes. No se utilizaron otras semillas ni se repitieron las comprobaciones locales por corredor. El apartado «Evidencia histórica de 5\,s» de la Sección \ref{subsec:mendoza_historico_5s} del Apéndice \ref{apendice:arquitectura_software} documenta por separado la evidencia histórica.
+Para comprobar el plan fijo canónico se simuló una vez cada ventana con la semilla 104729. Las dos ventanas no son réplicas independientes. La comprobación se hizo para el escenario completo, sin evaluaciones por corredor.
 
-El criterio de aceptación exige completar la ventana sin teletransportes, colisiones registradas ni descartes. Además, al menos el $75\%$ de los vehículos cargados debe llegar a destino. Esa proporción se mide mediante la \glsdisp{acr-cr}{Tasa de Completitud (\glsentryuseri{acr-cr}, \glsentryshort{acr-cr})}, definida en la Ecuación \eqref{eq:tasas_operacionales}. El umbral se conserva de la comprobación anterior y se aplica solo a la simulación. La ausencia de colisiones registradas depende de las opciones de \acrshort{acr-sumo} y no certifica seguridad física.
+El criterio de aceptación exige completar la ventana sin teletransportes, colisiones registradas ni descartes. Además, al menos el 75\,\% de los vehículos cargados debe llegar a destino. Esa proporción se mide mediante la \glsdisp{acr-cr}{Tasa de Completitud (\glsentryuseri{acr-cr}, \glsentryshort{acr-cr})}, definida en la Ecuación \eqref{eq:tasas_operacionales}. El umbral es una decisión de diseño y se aplica solo a la simulación. La ausencia de colisiones registradas depende de las opciones de \acrshort{acr-sumo} y no certifica seguridad física.
 
 \Needspace{4\baselineskip}
 Para contrastar la simulación con el tránsito real se necesitarían conteos independientes por movimiento y mediciones de tiempos de viaje en los corredores interiores \cite{Sargent2013,Wunderlich2019Microsimulation}.
@@ -337,7 +337,7 @@ La salida de vehículos, sus cambios de carril y el vencimiento de la ventana de
 
 El codificador $e(x)$ asigna un nivel entero a la espera acumulada por carril. Cuando $x\geq M_{\mathrm{lane}}$, asigna el nivel máximo. Para valores menores, combina una transformación logarítmica, que distingue con mayor detalle las esperas bajas y moderadas, con una componente lineal. Luego redondea el resultado hacia arriba ($\operatorname{ceil}$). Las ecuaciones del codificador se presentan en la Sección \ref{subsec:codificacion_espera_apendice} del Apéndice \ref{apendice:arquitectura_software}.
 
-El número de niveles $I$ forma parte de los hiperparámetros explorados en las búsquedas. La cota de escala $M_{\mathrm{lane}}$ (\texttt{max\_lane\_value}) se fijó en una calibración previa con 300\,s de calentamiento, a partir del \gls{percentil} 99 del máximo por paso de $w_{i,l,t}$. Se obtuvieron $1.184$, $1.136$ y $712$\,veh$\cdot$s para las redes $3\times1$, $3\times3$ y $4\times4\_H$, respectivamente. Esa calibración es independiente del calentamiento de 600\,s y no constituye evidencia de estabilidad del escenario.
+El número de niveles $I$ forma parte de los hiperparámetros explorados en las búsquedas. La cota de escala $M_{\mathrm{lane}}$ (\texttt{max\_lane\_value}) se fijó en una calibración preliminar al entrenamiento, con 300\,s de calentamiento, a partir del \gls{percentil} 99 del máximo por paso de $w_{i,l,t}$. Se obtuvieron $1.184$, $1.136$ y $712$\,veh$\cdot$s para las redes $3\times1$, $3\times3$ y $4\times4\_H$, respectivamente. Esa calibración es independiente del calentamiento de 600\,s y no constituye evidencia de estabilidad del escenario.
 
 La Figura \ref{fig:codificacion_carriles} muestra la curva escalonada de $e(x)$ para $I=22$ niveles y $M_{\mathrm{lane}}=1.136$\,veh$\cdot$s (red $3\times3$). Los intervalos de espera que corresponden a cada nivel son más estrechos cerca del origen y se amplían hacia el extremo superior de la escala. Por ejemplo, $e(0)=0$, $e(120)=10$ y $e(600)=18$. Por efecto del redondeo hacia arriba ($\operatorname{ceil}$), para entradas enteras de este ejemplo el nivel máximo $21$ se alcanza antes de la cota $M_{\mathrm{lane}}=1.136$\,veh$\cdot$s: $e(943)=20$ y $e(944)=21$.
 
@@ -415,7 +415,7 @@ Un paso de entorno abarca una decisión conjunta y los 5\,s de simulación que s
 
 Optuna registra las configuraciones evaluadas y los valores de la función objetivo. Integrado con Ray Tune, propone nuevas configuraciones a partir de los resultados disponibles, mientras Ray Tune organiza la ejecución de los ensayos \cite{akiba2019optuna,liaw2018tune}.
 
-El \glsdisp{acr-tpe}{Estimador de Parzen Estructurado en Árbol (\glsentryuseri{acr-tpe}, \glsentryshort{acr-tpe})} separa los ensayos previos en dos grupos: los que obtuvieron mejores valores de la función objetivo y los restantes. Luego compara las distribuciones de sus hiperparámetros. Las propuestas favorecen valores frecuentes entre los ensayos de mejor desempeño y poco frecuentes entre los demás \cite{Bergstra2011TPE}.
+El \glsdisp{acr-tpe}{Estimador de Parzen Estructurado en Árbol (\glsentryuseri{acr-tpe}, \glsentryshort{acr-tpe})} separa en dos grupos los ensayos ya evaluados en el mismo estudio: los que obtuvieron mejores valores de la función objetivo y los restantes. Luego compara las distribuciones de sus hiperparámetros. Las propuestas favorecen valores frecuentes entre los ensayos de mejor desempeño y poco frecuentes entre los demás \cite{Bergstra2011TPE}.
 
 \Needspace{5\baselineskip}
 El protocolo no aplica poda temprana, es decir, no detiene ensayos por su desempeño intermedio. No se ha comprobado que ese desempeño permita ordenar las configuraciones como al final del presupuesto. Los registros de cada ensayo permiten comprobar cuántos pasos de entorno se completan. La Tabla \ref{tab:diseno_busqueda} resume las condiciones de la búsqueda.
@@ -474,7 +474,7 @@ La búsqueda minimiza la espera media por vehículo insertado. Para puntuar un e
 \subsection{Búsqueda de configuraciones}
 \label{subsec:hpo_busqueda}
 
-El diseño de la búsqueda comprende las doce combinaciones de algoritmo y red sintética y asigna a cada una una arquitectura de perceptrón multicapa: dos capas ocultas de 256 unidades para \acrshort{acr-ippo} y \acrshort{acr-mappo} en $3\times1$, y dos de 128 en las restantes, según la Tabla \ref{tab:arquitecturas_busqueda} del Apéndice \ref{apendice:arquitectura_software}. El ancho se fija por estudio; no se explora como hiperparámetro ni se interpreta como evidencia de superioridad.
+El diseño de la búsqueda comprende las doce combinaciones de algoritmo y red sintética y asigna una arquitectura de perceptrón multicapa a cada una de ellas: dos capas ocultas de 256 unidades para \acrshort{acr-ippo} y \acrshort{acr-mappo} en $3\times1$, y dos de 128 en las restantes, según la Tabla \ref{tab:arquitecturas_busqueda} del Apéndice \ref{apendice:arquitectura_software}. El ancho se fija por estudio; no se explora como hiperparámetro ni se interpreta como evidencia de superioridad.
 
 Para los estudios de \acrshort{acr-ippo} y \acrshort{acr-mappo}, se exploran las tasas de aprendizaje del actor y del crítico, el margen de recorte de la política, el parámetro $\lambda$ de \acrshort{acr-gae}, el coeficiente de entropía, el recorte del gradiente y la cantidad de niveles $I$ del codificador. El factor de descuento se fija en $\gamma = 0{,}99$ y la recompensa es local ($\omega_{\mathrm{coop}}=0$). Los dominios declarados se conservan en la Tabla \ref{tab:dominios_ippo_mappo} del Apéndice \ref{apendice:arquitectura_software}. Estos estudios también activan una penalización de divergencia \acrshort{acr-kl} en el objetivo de la política, cuyo coeficiente y valor objetivo figuran en la Sección \ref{subsec:espacio_busqueda} del Apéndice \ref{apendice:arquitectura_software}.
 
@@ -523,7 +523,7 @@ Sobre este conjunto de vehículos insertados $\mathcal{V}_{\mathrm{ins}}$ (con $
         \qquad w_v=\texttt{waitingTime}_v .
         \label{eq:espera_media_insertados}
     \end{equation}
-    \item \textbf{\glsdisp{acr-ci}{Tasa de Completitud sobre Vehículos Insertados (\glsentryuseri{acr-ci}, \glsentryshort{acr-ci})}:} proporción de vehículos de $\mathcal{V}_{\mathrm{ins}}$ que alcanzan su destino antes de $t_{\mathrm{fin}}$:
+    \item \textbf{\glsdisp{acr-ci}{Tasa de Completitud de Vehículos Insertados (\glsentryuseri{acr-ci}, \glsentryshort{acr-ci})}:} proporción de vehículos de $\mathcal{V}_{\mathrm{ins}}$ que alcanzan su destino antes de $t_{\mathrm{fin}}$:
     \begin{equation}
         \text{\acrshort{acr-ci}} = \frac{|\{v \in \mathcal{V}_{\mathrm{ins}} : \text{completó su viaje antes de } t_{\mathrm{fin}}\}|}{|\mathcal{V}_{\mathrm{ins}}|}.
         \label{eq:tasa_completitud}
@@ -579,7 +579,7 @@ Para identificar las condiciones de cada experimento, el inventario se limita a 
 \subsection{Entorno de cómputo y envío de trabajos}
 \label{subsec:infraestructura_hpc}
 
-Los registros disponibles documentan el envío de trabajos por lotes al clúster de cómputo de alto rendimiento Toko (UNCuyo) mediante Slurm. Los archivos de ejecución que se conservan están organizados por combinación experimental. La Sección \ref{sec:infraestructura_apendice} del Apéndice \ref{apendice:arquitectura_software} distingue los recursos solicitados de los que pueden acreditarse con registros de asignación y describe dónde se almacenaron los archivos.
+Los registros disponibles documentan el envío de trabajos por lotes al clúster de cómputo de alto rendimiento Toko (UNCuyo) mediante \gls{slurm}. Los archivos de ejecución que se conservan están organizados por combinación experimental. La Sección \ref{sec:infraestructura_apendice} del Apéndice \ref{apendice:arquitectura_software} distingue los recursos solicitados de los que pueden acreditarse con registros de asignación y describe dónde se almacenaron los archivos.
 
 \subsection{Alcance y limitaciones}
 \label{subsec:alcance_limitaciones}
@@ -594,7 +594,7 @@ En las versiones cotejadas de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el ent
 
 \begingroup
 \clubpenalty=10000
-En el escenario de Mendoza, la construcción de la demanda redistribuyó solicitudes de cada hora y fijó rutas explícitas; los totales por origen y destino y las distancias resultantes no coinciden con la referencia. Los conteos parciales de los accesos no bastan para calibrar una matriz de viajes de toda la ciudad. La comprobación canónica se limita a una semilla y a los horizontes ensayados; la evidencia histórica se conserva por separado.
+En el escenario de Mendoza, la construcción de la demanda redistribuyó solicitudes de cada hora y fijó rutas explícitas; los totales por origen y destino y las distancias resultantes no coinciden con la referencia. Los conteos parciales de los accesos no bastan para calibrar una matriz de viajes de toda la ciudad. La comprobación canónica se limita a una semilla y a los horizontes ensayados.
 \par
 \endgroup
 

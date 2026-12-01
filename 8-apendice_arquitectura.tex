@@ -1,7 +1,7 @@
 \chapter{Arquitectura de software y especificaciones experimentales}
 \label{apendice:arquitectura_software}
 
-Este apéndice complementa el Capítulo \ref{capitulo:metodologia} documentando el diseño orientado a objetos del paquete \texttt{marlTLC}, las especificaciones detalladas del escenario urbano de Mendoza, las arquitecturas y los parámetros de ejecución de la búsqueda de configuraciones y la evaluación, y las formulaciones algebraicas del codificador de observaciones y de la pérdida del crítico. El escenario \texttt{mendoza\_220k\_balance} difiere en red y demanda de la variante histórica previa. Para esta configuración se documentan por separado el plan fijo histórico de 5\,s y el plan canónico de 4\,s, que comparten red y demanda.
+Este apéndice complementa el Capítulo \ref{capitulo:metodologia} documentando el diseño orientado a objetos del paquete \texttt{marlTLC}, las especificaciones detalladas del escenario urbano de Mendoza, las arquitecturas y los parámetros de ejecución de la búsqueda de configuraciones y la evaluación, y las formulaciones algebraicas del codificador de observaciones y de la pérdida del crítico.
 
 \section{Diseño orientado a objetos del entorno de simulación}
 \label{sec:apendice_uml_entorno}
@@ -196,6 +196,7 @@ La especificación de \texttt{marlTLC} utiliza los siguientes mecanismos de dise
 \begin{enumerate}
     \item \textbf{Estrategia (\textit{Strategy}):} encapsula las formulaciones de recompensa tras la interfaz común \texttt{RewardFn}, permitiendo alternar entre señales locales, vecinales y basadas en presión sin modificar \texttt{TrafficLight}.
     \item \textbf{Método de fábrica y registro (\textit{Factory Method} / \textit{Registry}):} instancia funciones de recompensa y módulos neuronales a partir de diccionarios de configuración (\texttt{RewardFactory} y el decorador \texttt{@register\_reward}), respetando el principio abierto/cerrado.
+    \Needspace{4\baselineskip}
     \item \textbf{Objeto compuesto (\textit{Composite}):} combina señales locales y promedios de intersecciones adyacentes (\texttt{NeighborhoodRelevanceReward}) bajo la misma interfaz \texttt{RewardFn}.
     \item \textbf{Subtipado estructural (\textit{Protocol}):} desacopla la consulta de métricas vecinales (\texttt{NeighborInfoProvider}) de la implementación concreta de \texttt{TrafficLight}, facilitando las pruebas unitarias mediante objetos simulados (\textit{mocks}).
     \item \textbf{Adaptador (\textit{Adapter}):} traduce la \acrshort{acr-api} procedural de \acrshort{acr-traci} y \texttt{libsumo} al contrato orientado a objetos \texttt{MultiAgentEnv} de Ray RLlib a través de \texttt{SumoRllibEnv}.
@@ -213,34 +214,25 @@ En todos los experimentos de aprendizaje sintéticos, el parámetro \path{waitin
 
 El escenario \texttt{mendoza\_220k\_balance} utiliza SUMO 1.27.1, una red con 255 tramos de circulación, 554 carriles externos, ningún tramo interno, 744 conexiones y 74 controladores semafóricos fijos. El archivo de zonas contiene 37 \acrshort{acr-taz}, con identificadores de 0 a 38 salvo 6 y 9.
 
-La matriz sintética contiene 6.204 flujos horarios entre 517 pares \acrshort{acr-od} activos. Se conservaron el nominal diario de 220.000 viajes y los totales horarios de la referencia, y se modificaron conjuntamente las tasas por par y la asignación de rutas. Las secciones siguientes especifican la transformación del plan fijo y el programa lineal de demanda.
+La matriz sintética contiene 6.204 flujos horarios entre 517 pares \acrshort{acr-od} activos. Se conservaron el nominal diario de 220.000 viajes y los totales horarios de la referencia sintética, y se modificaron conjuntamente las tasas por par y la asignación de rutas. Las secciones siguientes especifican la construcción del plan fijo y el programa lineal de demanda.
 
-El manifiesto canónico \path{nets/Mendoza/mendoza_220k_balance/mendoza_220k_balance.manifest.json} reúne los SHA-256 de red, demanda, \texttt{add.xml} y configuraciones; las configuraciones de 2 h y 12 h están en ese directorio. La Tabla \ref{tab:mendoza_archivos_balance} conserva, como referencia histórica, las entradas de la evidencia de 5 s y sus SHA-256. Los registros compactos se conservan bajo \path{datos/mendoza220k_balance/}, sin duplicar las salidas nativas.
-
-\begin{table}[!htbp]\centering\small
-\caption{Entradas de la evidencia histórica de 5 s y SHA-256.}\label{tab:mendoza_archivos_balance}
-\input{datos/mendoza220k_balance/tabla_entradas.tex}
-\end{table}
+El manifiesto \path{nets/Mendoza/mendoza_220k_balance/mendoza_220k_balance.manifest.json} reúne los SHA-256 de la red, la demanda, los archivos \texttt{add.xml} y las configuraciones de ambas ventanas. Las opciones de ejecución y la ubicación de los registros se detallan más adelante, en «\hyperref[sec:mendoza_evidencia_final]{Configuración y evidencia canónica}».
 
 \subsubsection{Programas semafóricos}
 \label{sec:mendoza_plan_fijo_apendice}
 
-El plan canónico parte de los 74 programas históricos de 5\,s. Conserva la secuencia de estados, los desfases y el ciclo de 90\,s. Fija en cuatro segundos los intervalos con amarillo y mantiene las duraciones de todo rojo. Para repartir el verde restante, se denota por $\mathcal{I}_{\mathrm{ver}}$ el conjunto de intervalos con verde y sin amarillo, y por $\mathcal{I}_{\mathrm{otr}}$ el de los demás intervalos. La duración verde anterior del intervalo $p$ es $\tau_p^0$ y la duración reservada para cada intervalo $j\in\mathcal{I}_{\mathrm{otr}}$ es $\tau_j$, ambas en segundos. La cuota proporcional de verde $\widetilde\tau_p$, previa al redondeo, se calcula como:
+El plan canónico parte de los 74 programas de la especificación base del escenario. Conserva la secuencia de estados, los desfases y el ciclo de 90\,s. Fija en cuatro segundos los intervalos con amarillo y mantiene las duraciones de todo rojo. Para repartir el verde restante, se denota por $\mathcal{I}_{\mathrm{ver}}$ el conjunto de intervalos con verde y sin amarillo, y por $\mathcal{I}_{\mathrm{otr}}$ el de los demás intervalos. La duración verde base del intervalo $p$ es $\tau_p^0$ y la duración reservada para cada intervalo $j\in\mathcal{I}_{\mathrm{otr}}$ es $\tau_j$, ambas en segundos. La cuota proporcional de verde $\widetilde\tau_p$, previa al redondeo, se calcula como:
 \begin{equation}
  \widetilde\tau_p=\left(90-\sum_{j\in\mathcal{I}_{\mathrm{otr}}}\tau_j\right)
  \frac{\tau_p^0}{\sum_{k\in\mathcal{I}_{\mathrm{ver}}}\tau_k^0},\qquad p\in\mathcal{I}_{\mathrm{ver}}.
  \label{eq:mendoza_conversion_fija}
 \end{equation}
-Primero se toma la parte entera de cada cuota. Los segundos restantes se asignan a los intervalos con mayor parte fraccionaria, resolviendo los empates según el orden del programa. Se verifica que cada verde dure al menos cinco segundos y que el ciclo sume 90 segundos. Por ejemplo, con este reparto los verdes de Benegas--Civit, que duraban 18 y 60\,s, pasan a durar 18 y 62\,s.
-
-La Tabla \ref{tab:mendoza_programas_balance} conserva la versión histórica de 5\,s, no el plan canónico. En sus secuencias cronológicas, $V$ identifica una fase con señales verdes, $A$ una fase que contiene amarillo y $R$ el estado de todo rojo; el número siguiente es la duración en segundos. Los estados de cada señal del plan histórico se conservan en \path{datos/mendoza220k_balance/fuentes/programas.json}; el plan canónico se conserva en el \texttt{add.xml} y el manifiesto citados.
-
-\input{datos/mendoza220k_balance/tabla_programas.tex}
+Primero se toma la parte entera de cada cuota. Los segundos restantes se asignan a los intervalos con mayor parte fraccionaria, resolviendo los empates según el orden del programa. Se verifica que cada verde dure al menos cinco segundos y que el ciclo sume 90 segundos. Los programas resultantes se conservan en el archivo \texttt{add.xml} identificado en el manifiesto.
 
 \subsubsection{Construcción de la demanda}
 \label{sec:mendoza_demanda_apendice}
 
-La construcción recibe la red y el plan fijo ya definidos, las zonas de origen y destino y las tasas horarias de la variante histórica previa. Mantiene el total solicitado de cada hora y el nominal diario, que se adopta como condición de diseño. Para cada par activo se construyen hasta tres itinerarios conectados de menor costo auxiliar, formando una biblioteca de 1.341 rutas. El costo combina tiempo de recorrido libre, penalizaciones semafóricas y penalizaciones para diversificar los itinerarios y reducir su exposición a accesos críticos. Estos costos ordenan rutas; no son tiempos de viaje medidos ni representan un equilibrio de elección de los usuarios.
+La construcción parte de la red con los programas de la especificación base, las zonas de origen y destino y las tasas sintéticas de referencia por par y hora. Mantiene el total solicitado de cada hora y el nominal diario, que se adopta como condición de diseño. Para cada par activo se construyen hasta tres itinerarios conectados de menor costo auxiliar, formando una biblioteca de 1.341 rutas. El costo combina tiempo de recorrido libre, penalizaciones semafóricas y penalizaciones para diversificar los itinerarios y reducir su exposición a accesos críticos. Estos costos ordenan rutas; no son tiempos de viaje medidos ni representan un equilibrio de elección de los usuarios.
 
 \Needspace{12\baselineskip}
 Para cada hora $h$ y par origen--destino $(o,d)$, $b_{od,h}$ denota el flujo de referencia y $\mathcal{P}_{od}$ el conjunto de rutas candidatas de ese par. La variable $x_{p,h}$ asigna una tasa a la ruta $p$ y su suma $q_{od,h}=\sum_{p\in\mathcal{P}_{od}}x_{p,h}$ da el nuevo flujo del par, todos en vehículos por hora. La variable auxiliar $u_{od,h}$ representa la desviación absoluta respecto de $b_{od,h}$. Si $\ell_p$ es la longitud de la ruta en metros, el objetivo penaliza cambios de flujo y recorridos largos con el peso de diseño $\kappa=0{,}00005\,\text{m}^{-1}$:
@@ -265,7 +257,7 @@ Las restricciones conservan el total horario, acotan el flujo de cada par y limi
 \end{equation}
 La cota inferior es $0{,}2b_{od,h}$ y la superior habitual, $3b_{od,h}$. Para los orígenes 7, 10 y 34, la cota superior se reduce a $0{,}5b_{od,h}$, $0{,}75b_{od,h}$ y $0{,}25b_{od,h}$, respectivamente. Estas restricciones mantienen positivos los pares de la referencia, pero permiten cambiar las marginales por origen y destino, incluida la zona 28.
 
-Los topes $c_a$ se construyen a partir de una referencia supuesta de $1.050$ vehículos por hora y carril, multiplicada por una fracción de servicio. En conexiones semaforizadas, esa fracción es $(t_G+0{,}3t_g)/90$, donde $t_G$ y $t_g$ son los segundos de verde protegido y permisivo. En conexiones no semaforizadas, vale $0{,}1$ para los estados minoritarios \texttt{m}/\texttt{o} de SUMO y uno para los demás. Para cada movimiento se suman los aportes de sus carriles; para cada acceso, los máximos por carril. Sobre los accesos críticos se aplica además el menor entre ese valor y los topes de la Tabla \ref{tab:mendoza_topes_diseno}. Son supuestos de construcción del escenario, no capacidades medidas ni una estimación de almacenamiento vehicular.
+Los topes $c_a$ se construyen a partir de una referencia supuesta de $1.050$ vehículos por hora y carril, multiplicada por una fracción de servicio. En conexiones semaforizadas, esa fracción es $(t_G+0{,}3t_g)/90$, donde $t_G$ y $t_g$ son los segundos de verde protegido y permisivo de los programas de la especificación base. En conexiones no semaforizadas, vale $0{,}1$ para los estados minoritarios \texttt{m}/\texttt{o} de SUMO y uno para los demás. Para cada movimiento se suman los aportes de sus carriles; para cada acceso, los máximos por carril. Sobre los accesos críticos se aplica además el menor entre ese valor y los topes de la Tabla \ref{tab:mendoza_topes_diseno}. Son supuestos de construcción del escenario, no capacidades medidas ni una estimación de almacenamiento vehicular.
 
 \begin{table}[!htbp]\centering\small
 \caption{Topes adicionales de diseño para la asignación de demanda del escenario de Mendoza.}
@@ -283,50 +275,20 @@ Las Heras & \texttt{227837259} & 250 \\
 \end{tabular}
 \end{table}
 
-La biblioteca se construye sobre las conexiones existentes. El costo por tramo utiliza su longitud y una velocidad de referencia limitada a $13{,}89$\,m/s. Para una conexión semaforizada se agrega $90(1-f)^2/2$ segundos, con $f$ igual a la fracción de servicio anterior. Para una conexión minoritaria sin semáforo se agregan 20 segundos. Al ingresar en los tramos de la Tabla \ref{tab:mendoza_topes_diseno} o en el tramo \texttt{249657488\#2} de Perú, se añade una penalización de 120 segundos multiplicada por un factor de exploración. Se prueban sucesivamente los factores $0$, $1$, $3$, $6$ y $10$, acumulando además diez segundos por tramo de cada ruta encontrada para favorecer alternativas. La enumeración concluye al reunir tres rutas distintas o agotar esos factores. La biblioteca resultante no contiene itinerarios con el giro izquierdo Benegas→Civit. Esa ausencia restringe la demanda servida por dicho movimiento.
+La biblioteca se construye sobre las conexiones existentes. El costo por tramo utiliza su longitud y una velocidad de referencia limitada a $13{,}89$\,m/s. Para una conexión semaforizada se agrega $90(1-f)^2/2$ segundos, con $f$ igual a la fracción de servicio calculada a partir de los programas de la especificación base. Para una conexión minoritaria sin semáforo se agregan 20 segundos. Al ingresar en los tramos de la Tabla \ref{tab:mendoza_topes_diseno} o en el tramo \texttt{249657488\#2} de Perú, se añade una penalización de 120 segundos multiplicada por un factor de exploración. Se prueban sucesivamente los factores $0$, $1$, $3$, $6$ y $10$, acumulando además diez segundos por tramo de cada ruta encontrada para favorecer alternativas. La enumeración concluye al reunir tres rutas distintas o agotar esos factores. La biblioteca resultante no contiene itinerarios con el giro izquierdo Benegas$\to$Civit. Esa ausencia restringe la demanda servida por dicho movimiento.
 
 Cada problema horario se resolvió con HiGHS mediante \texttt{scipy.optimize.linprog} \cite{scipy_linprog_2026}. La tasa escrita en SUMO es \texttt{period=exp($\mu$)}, con $\mu=q_{od,h}/3600$ en vehículos por segundo; el intervalo entre solicitudes sigue la Ecuación \ref{eq:intervalo_exponencial} del Capítulo \ref{cap:marco_teorico}. La probabilidad de cada itinerario es $x_{p,h}/q_{od,h}$. El redondeo de tasas a 18 posiciones decimales se compensa en el par de mayor flujo para preservar el total horario escrito. Una vez elegido el itinerario, no se aplica reasignación dinámica de rutas.
 
 El cociente entre la suma de incrementos positivos de flujo y el total horario de referencia cuantifica la fracción redistribuida: $\sum_{(o,d)}\max(q_{od,h}-b_{od,h},0)/\sum_{(o,d)}b_{od,h}$. En el diseño conservado varía entre el $11{,}6\%$ y el $23{,}6\%$. Esta modificación conjunta de tasas y rutas cambia también las distancias previstas; la conservación del total de solicitudes no equivale a conservar el trabajo de transporte.
 
-Las copias de los constructores de la red y la demanda, el diseño y sus hashes se conservan en \path{datos/mendoza220k_balance/fuentes/construccion/}. Los programas originales se ejecutan dentro de la estructura de \texttt{marl-tlc}. Su archivo permite identificar las reglas aplicadas, mientras que el manifiesto canónico identifica las entradas finales. La Tabla \ref{tab:mendoza_archivos_balance} conserva los hashes históricos de 5 s.
+Las copias de los constructores de la red y la demanda, el diseño y sus hashes se conservan en \path{datos/mendoza220k_balance/fuentes/construccion/}. Los programas originales se ejecutan dentro de la estructura de \texttt{marl-tlc}; el constructor de la demanda es \path{build_mendoza_compact_flows.py}. Su archivo permite identificar las reglas aplicadas, mientras que el manifiesto canónico identifica las entradas finales.
 
 \subsubsection{Configuración y evidencia canónica}
 \label{sec:mendoza_evidencia_final}
 
-Las configuraciones canónicas de 2\,h y 12\,h están en \path{nets/Mendoza/mendoza_220k_balance/}. Parten de una red vacía por separado y usan paso de 1\,s, \path{time-to-teleport}=300\,s, \path{max-num-teleports}=0, \path{max-depart-delay}=$-1$ y \path{collision.action=warn}. La Tabla \ref{tab:mendoza_opciones_balance} resume las opciones explícitas de ejecución compartidas con las configuraciones base archivadas en \path{datos/mendoza220k_balance/fuentes/}. La tabla conserva el rótulo «semilla de desarrollo» de la configuración de origen, aunque 104729 es la única semilla usada en esta comprobación. No se completan opciones ausentes con valores predeterminados supuestos.
+Las configuraciones canónicas de 2\,h y 12\,h están en \path{nets/Mendoza/mendoza_220k_balance/}. Con las 06:00 como origen temporal, la primera simula de 1.800 a 9.000\,s y la segunda, de 0 a 43.200\,s. Cada ejecución parte de una red vacía y usa la semilla 104729. Ambas habilitan \path{junction-taz} y usan paso de 1\,s, \path{time-to-teleport}=300\,s, \path{max-num-teleports}=0, \path{max-depart-delay}=$-1$ y \path{collision.action=warn}.
 
-\begin{table}[!htbp]\centering\small
-\caption[Opciones explícitas en la configuración canónica.]{Opciones explícitas de ejecución en las configuraciones canónicas de Mendoza, compartidas con las configuraciones base históricas de 5\,s.}\label{tab:mendoza_opciones_balance}
-\setlength{\tabcolsep}{10pt}
-\input{datos/mendoza220k_balance/tabla_opciones.tex}
-\end{table}
-
-El directorio \path{experiments/mendoza_scenario/results/mendoza_balance_fixed_20261123/} de \texttt{marl-tlc} conserva los comandos y hashes de las entradas en \texttt{prepared.json}, y los conteos y hashes de las salidas en \texttt{report.json}. Se utilizó el mismo binario de SUMO 1.27.1 que en la comprobación histórica. Los conteos se presentan en la Tabla \ref{tab:metricas_validacion_mendoza}.
-
-\subsubsection[Evidencia histórica de 5 s]{Evidencia histórica de 5\,s}
-\label{subsec:mendoza_historico_5s}
-
-Los resultados históricos se conservan por separado y no se combinan con la comprobación del plan canónico. La Tabla \ref{tab:mendoza_sintesis_historica} resume la campaña histórica; las tablas \ref{tab:mendoza_casos_balance_2h} y \ref{tab:mendoza_casos_balance_12h} detallan cada semilla.
-
-\begin{table}[!htbp]\centering\small
-\caption[Síntesis histórica de 5 s con tres semillas confirmatorias.]{Síntesis histórica de 5\,s con tres semillas confirmatorias.}\label{tab:mendoza_sintesis_historica}
-\setlength{\tabcolsep}{8pt}
-\input{datos/mendoza220k_balance/tabla_sintesis.tex}
-\end{table}
-
-\begin{table}[!htbp]\centering\small
-\caption[Evidencia histórica de 5 s: resultados por semilla en la ventana de 2 h.]{Evidencia histórica de 5\,s: resultados por semilla en la ventana de 2\,h.}\label{tab:mendoza_casos_balance_2h}
-\setlength{\tabcolsep}{6.5pt}
-\input{datos/mendoza220k_balance/tabla_casos_2h.tex}
-\end{table}
-\begin{table}[!htbp]\centering\small
-\caption[Evidencia histórica de 5 s: resultados por semilla en la ventana de 12 h.]{Evidencia histórica de 5\,s: resultados por semilla en la ventana de 12\,h.}\label{tab:mendoza_casos_balance_12h}
-\setlength{\tabcolsep}{6.5pt}
-\input{datos/mendoza220k_balance/tabla_casos_12h.tex}
-\end{table}
-
-La primera fila de las tablas de casos corresponde a la semilla de desarrollo 104729; las tres restantes, a las confirmatorias. La unidad confirmatoria histórica es la semilla, no cada combinación de semilla y ventana. Las tres confirmatorias completaron ambos horizontes con cero teletransportes, colisiones registradas y descartes, y con una tasa de completitud de al menos $0{,}75$. Con la semilla 104729, la evidencia histórica registra 80,78\,\% (2\,h) y 84,94\,\% (12\,h); la comprobación canónica supera esos valores en $+0{,}08$ y $+0{,}14$ puntos porcentuales, respectivamente. El cambio de amarillos también ajustó los verdes.
+El directorio \path{experiments/mendoza_scenario/results/mendoza_balance_fixed_20261123/} de \texttt{marl-tlc} conserva los comandos y hashes de las entradas en \texttt{prepared.json}, y los conteos y hashes de las salidas en \texttt{report.json}. Cada ventana se ejecutó con el binario de SUMO 1.27.1. Los conteos se presentan en la Tabla \ref{tab:metricas_validacion_mendoza} del Capítulo \ref{capitulo:resultados}.
 
 \FloatBarrier
 \section{Especificaciones para reproducir los experimentos}
