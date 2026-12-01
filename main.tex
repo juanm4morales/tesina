@@ -24,6 +24,16 @@
 \usepackage{amssymb}
 \usepackage{xurl}
 \usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\captionsetup[table]{position=top, skip=6pt}
+\AtBeginEnvironment{table}{\singlespacing\renewcommand{\arraystretch}{1.15}}
 \usepackage{float}
 \usepackage{flafter}
 \usepackage{placeins}

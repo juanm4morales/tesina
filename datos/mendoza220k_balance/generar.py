@@ -156,11 +156,19 @@ def main():
     parser.add_argument("--proyecto", type=Path, help="marl-tlc root to verify input hashes and XML")
     args = parser.parse_args()
     manifest, validation, cases, programs = verify(args.proyecto)
-    rows = [r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}\hline", "Entrada & SHA-256 \\\\ \\hline"]
+    rows = [
+        r"\begin{tabular}{@{}ll@{}}",
+        r"\toprule",
+        r"\textbf{Archivo (\texttt{nets/Mendoza/})} & \textbf{SHA-256} \\",
+        r"\midrule",
+    ]
     for path, digest in manifest["inputs_sha256"].items():
-        hash_breakable = "\\allowbreak{}".join(digest[i:i+8] for i in range(0, len(digest), 8))
-        rows.append(f"\\path{{{path}}} & \\texttt{{{hash_breakable}}}" + " " + chr(92)*2)
-    rows.extend([r"\hline\end{tabular}"])
+        assert path.startswith("nets/Mendoza/"), f"Prefijo inesperado: {path}"
+        rel_name = path.removeprefix("nets/Mendoza/").replace("_", r"\_")
+        rows.append(
+            f"{{\\scriptsize\\texttt{{{rel_name}}}}} & {{\\scriptsize\\texttt{{{digest}}}}} \\\\"
+        )
+    rows.extend([r"\bottomrule", r"\end{tabular}"])
     write("tabla_entradas.tex", "\n".join(rows))
 
     options = []
@@ -169,56 +177,96 @@ def main():
         cfg = ET.parse(cfg_path).getroot()
         vals = {element.tag: element.attrib["value"] for element in cfg.iter() if "value" in element.attrib}
         options.append((case, vals))
-    opts = [r"\begin{tabular}{@{}lcc@{}}\hline", "Opción & 2 h & 12 h \\\\ \\hline"]
-    opts += [
-        f"Inicio $t$ (s) & {options[0][1]['begin']} & {options[1][1]['begin']}" + " " + chr(92)*2,
-        f"Fin $t$ (s) & {options[0][1]['end']} & {options[1][1]['end']}" + " " + chr(92)*2,
-        f"Paso (s) & {options[0][1]['step-length']} & {options[1][1]['step-length']}" + " " + chr(92)*2,
-        f"Umbral de teletransporte (s) & {options[0][1]['time-to-teleport']} & {options[1][1]['time-to-teleport']}" + " " + chr(92)*2,
-        f"Máximo de teletransportes & {options[0][1]['max-num-teleports']} & {options[1][1]['max-num-teleports']}" + " " + chr(92)*2,
-        f"Acción ante colisión & \\texttt{{{options[0][1]['collision.action']}}} & \\texttt{{{options[1][1]['collision.action']}}}" + " " + chr(92)*2,
-        f"Semilla de desarrollo & {options[0][1]['seed']} & {options[1][1]['seed']}" + " " + chr(92)*2,
-        f"Asignación de zonas & \\texttt{{{options[0][1]['junction-taz']}}} & \\texttt{{{options[1][1]['junction-taz']}}}" + " " + chr(92)*2,
-        r"\hline\end{tabular}",
+    opts = [
+        r"\begin{tabular}{@{}lcc@{}}",
+        r"\toprule",
+        r"\textbf{Opción} & \textbf{2\,h} & \textbf{12\,h} \\",
+        r"\midrule",
+        f"Inicio $t$ (s) & {options[0][1]['begin']} & {options[1][1]['begin']} \\\\",
+        f"Fin $t$ (s) & {options[0][1]['end']} & {options[1][1]['end']} \\\\",
+        f"Paso (s) & {options[0][1]['step-length']} & {options[1][1]['step-length']} \\\\",
+        f"Umbral de teletransporte (s) & {options[0][1]['time-to-teleport']} & {options[1][1]['time-to-teleport']} \\\\",
+        f"Máximo de teletransportes & {options[0][1]['max-num-teleports']} & {options[1][1]['max-num-teleports']} \\\\",
+        f"Acción ante colisión & \\texttt{{{options[0][1]['collision.action']}}} & \\texttt{{{options[1][1]['collision.action']}}} \\\\",
+        f"Semilla de desarrollo & {options[0][1]['seed']} & {options[1][1]['seed']} \\\\",
+        f"Asignación de zonas & \\texttt{{{options[0][1]['junction-taz']}}} & \\texttt{{{options[1][1]['junction-taz']}}} \\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
     ]
     assert options[0][1] == options[1][1] | {"begin": "1800", "end": "9000"}
     write("tabla_opciones.tex", "\n".join(opts))
 
-    cases_tex = r"\begin{tabular}{@{}rrrrrrrr@{}}\hline" + "\n"
-    cases_tex += "Semilla & $N_L$ & $N_I$ & $N_A$ & $N_R$ & $N_W$ & CR & TP/Col./Desc. \\\\ \\hline\n"
-    for seed in (104729, *validation["new_confirmatory_seeds"]):
-        d = cases[(seed, "2h")]
-        x = d["last"]
-        cases_tex += f"{seed} & {fmt(x['loaded'])} & {fmt(x['inserted'])} & {fmt(x['arrived'])} & {fmt(x['running'])} & {fmt(x['waiting'])} & {decimal(float(d['CR'])*100)}\\% & 0/0/0 \\\\ \n"
-    cases_tex += r"\hline\end{tabular}"
-    write("tabla_casos_2h.tex", cases_tex)
-    cases_tex = r"\begin{tabular}{@{}rrrrrrrr@{}}\hline" + "\n"
-    cases_tex += "Semilla & $N_L$ & $N_I$ & $N_A$ & $N_R$ & $N_W$ & CR & TP/Col./Desc. \\\\ \\hline\n"
-    for seed in (104729, *validation["new_confirmatory_seeds"]):
-        d = cases[(seed, "12h")]
-        x = d["last"]
-        cases_tex += f"{seed} & {fmt(x['loaded'])} & {fmt(x['inserted'])} & {fmt(x['arrived'])} & {fmt(x['running'])} & {fmt(x['waiting'])} & {decimal(float(d['CR'])*100)}\\% & 0/0/0 \\\\ \n"
-    cases_tex += r"\hline\end{tabular}"
-    write("tabla_casos_12h.tex", cases_tex)
+    cases_header = (
+        r"\begin{tabular}{@{}lrrrrrrc@{}}" + "\n"
+        r"\toprule" + "\n"
+        r"\textbf{Semilla} & \textbf{\boldmath$N_L$} & \textbf{\boldmath$N_I$} & "
+        r"\textbf{\boldmath$N_A$} & \textbf{\boldmath$N_R$} & \textbf{\boldmath$N_W$} & "
+        r"\textbf{CR} & \textbf{TP/Col./Desc.} \\" + "\n"
+        r"\midrule" + "\n"
+    )
+    for horizon in ("2h", "12h"):
+        cases_tex = cases_header
+        for seed in (104729, *validation["new_confirmatory_seeds"]):
+            d = cases[(seed, horizon)]
+            x = d["last"]
+            cases_tex += (
+                f"{seed} & {fmt(x['loaded'])} & {fmt(x['inserted'])} & "
+                f"{fmt(x['arrived'])} & {fmt(x['running'])} & {fmt(x['waiting'])} & "
+                f"{decimal(float(d['CR'])*100)}\\,\\% & 0/0/0 \\\\\n"
+            )
+        cases_tex += r"\bottomrule" + "\n" + r"\end{tabular}"
+        write(f"tabla_casos_{horizon}.tex", cases_tex)
 
-    summary = [r"\begin{tabular}{@{}lrrrr@{}}\hline", "Ventana & $n$ & Media $N_A$ & CR medio & Rango $N_W$ \\\\ \\hline"]
+    summary = [
+        r"\begin{tabular}{@{}lrrrr@{}}",
+        r"\toprule",
+        r"\textbf{Ventana} & \textbf{\boldmath$n$} & \textbf{Media \boldmath$N_A$} & \textbf{CR medio} & \textbf{Rango \boldmath$N_W$} \\",
+        r"\midrule",
+    ]
     for horizon in ("2h", "12h"):
         subset = [cases[(s, horizon)] for s in validation["new_confirmatory_seeds"]]
         arrivals = [int(d["last"]["arrived"]) for d in subset]
         cr = [float(d["CR"]) for d in subset]
         waiting = [int(d["last"]["waiting"]) for d in subset]
-        summary.append(f"{horizon} & 3 & {fmt(round(sum(arrivals)/3))} & {decimal(sum(cr)/3*100)}\\% & {fmt(min(waiting))}--{fmt(max(waiting))}" + " " + chr(92)*2)
-    summary.append(r"\hline\end{tabular}")
+        horizon_lbl = horizon.replace("h", r"\,h")
+        summary.append(
+            f"{horizon_lbl} & 3 & {fmt(round(sum(arrivals)/3))} & "
+            f"{decimal(sum(cr)/3*100)}\\,\\% & {fmt(min(waiting))}--{fmt(max(waiting))} \\\\"
+        )
+    summary.extend([r"\bottomrule", r"\end{tabular}"])
     write("tabla_sintesis.tex", "\n".join(summary))
 
-    for index, group in enumerate((programs[:25], programs[25:50], programs[50:]), 1):
-        body = [r"\begin{tabular}{@{}r>{\ttfamily\raggedright\arraybackslash}p{5.7cm}rp{6.5cm}@{}}\hline",
-                "N.º & ID & Desfase (s) & Secuencia de estados y duraciones (s) \\\\ \\hline"]
-        for num, p in enumerate(group, start=1 if index == 1 else (26 if index == 2 else 51)):
-            seq = phase_sequence(p["phases"])
-            body.append(f"{num} & \\path{{{p['id']}}} & {p['offset']} & {seq}" + " " + chr(92)*2)
-        body.append(r"\hline\end{tabular}")
-        write(f"tabla_programas_{index}.tex", "\n".join(body))
+    header_row = (
+        r"\textbf{N.º} & \multicolumn{1}{l}{\textbf{ID}} & "
+        r"\textbf{Desfase (s)} & \textbf{Secuencia de estados y duraciones (s)} \\"
+    )
+    prog_lines = [
+        r"{\singlespacing\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}",
+        r"\begin{longtable}{@{}r >{\scriptsize\ttfamily}l r l@{}}",
+        r"\caption{Programas semafóricos históricos de 5\,s de los 74 controladores de Mendoza.}\label{tab:mendoza_programas_balance} \\",
+        r"\toprule",
+        header_row,
+        r"\midrule",
+        r"\endfirsthead",
+        r"\multicolumn{4}{@{}l}{\small\textit{Tabla \thetable{} (continuación)}} \\[2pt]",
+        r"\toprule",
+        header_row,
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        r"\multicolumn{4}{r@{}}{\footnotesize\textit{Continúa en la página siguiente}} \\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    for num, p in enumerate(programs, start=1):
+        seq = phase_sequence(p["phases"])
+        pid = p["id"].replace("_", r"\_")
+        prog_lines.append(f"{num} & {pid} & {p['offset']} & {seq} \\\\")
+        if num % 5 == 0 and num != len(programs):
+            prog_lines.append(r"\addlinespace[3pt]")
+    prog_lines.extend([r"\end{longtable}", r"}"])
+    write("tabla_programas.tex", "\n".join(prog_lines))
     print("Mendoza balance tables generated; 8 cases, 74 controllers, input hashes and balances verified.")
 
 

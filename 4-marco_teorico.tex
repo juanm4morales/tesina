@@ -184,22 +184,26 @@ En el nivel microscópico, las variables asociadas son las siguientes:
     \item \textbf{Espaciamiento simple ($s$):} es la distancia física entre puntos homólogos de dos vehículos consecutivos en un instante de tiempo. El espaciamiento promedio en metros ($s_{\text{prom}}$) se relaciona de forma inversa con la densidad de la corriente de tránsito como $s_{\text{prom}} = 1000/k$.
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption[Variables de tránsito macroscópicas y microscópicas]{Comparación y correspondencia de variables de tránsito en escalas macroscópica y microscópica.}
 \label{tab:variables_transito}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{4.9cm}|}
-\hline
-\textbf{Escala} & \textbf{Variable Principal} & \textbf{Relación / Conversión} \\ \hline
-Macroscópica & Flujo ($q$, vehículos por hora) & $q = 3600 / h_{\text{prom}}$ \\ \cline{2-3}
- & Densidad ($k$, vehículos por kilómetro) & $k = 1000 / s_{\text{prom}}$ \\ \cline{2-3}
- & Velocidad media espacial ($v_s$, kilómetros por hora) & $q = k \cdot v_s$ \\ \cline{2-3}
- & Velocidad media temporal ($v_t$, kilómetros por hora) & $v_t = v_s + \frac{\sigma_s^2}{v_s}$ (Relación de Wardrop) \\ \hline
-Microscópica & Velocidad puntual ($v_i$, kilómetros por hora) & Variable individual de cada vehículo \\ \cline{2-3}
- & Intervalo temporal ($h$, segundos) & Tiempo entre pasos de vehículos sucesivos \\ \cline{2-3}
- & Espaciamiento simple ($s$, metros) & Distancia espacial entre paragolpes homólogos \\ \hline
-\end{tabular}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\RaggedRight\arraybackslash\hsize=1.03\hsize}X >{\RaggedRight\arraybackslash\hsize=0.97\hsize}X @{}}
+\toprule
+\textbf{Escala} & \textbf{Variable principal} & \textbf{Relación o conversión} \\
+\midrule
+Macroscópica & Flujo ($q$, vehículos por hora) & $q = 3600 / h_{\text{prom}}$ \\
+ & Densidad ($k$, vehículos por kilómetro) & $k = 1000 / s_{\text{prom}}$ \\
+ & Velocidad media espacial ($v_s$, kilómetros por hora) & $q = k \cdot v_s$ \\
+\addlinespace[2pt]
+ & Velocidad media temporal ($v_t$, kilómetros por hora) & $v_t = v_s + \frac{\sigma_s^2}{v_s}$ (Relación de Wardrop) \\
+\midrule
+Microscópica & Velocidad puntual ($v_i$, kilómetros por hora) & Variable individual de cada vehículo \\
+ & Intervalo temporal ($h$, segundos) & Tiempo entre pasos de vehículos sucesivos \\
+ & Espaciamiento simple ($s$, metros) & Distancia espacial entre paragolpes homólogos \\
+\bottomrule
+\end{tabularx}
 \end{table}
 
 La Figura \ref{fig:variables_microscopicas} complementa estas definiciones con las magnitudes que se miden en el espacio y en el tiempo. El largo del vehículo $l$ y la separación libre $e$ son distancias, expresadas en metros. El espaciamiento $s$ también es una distancia expresada en metros y mide la separación entre puntos homólogos de vehículos consecutivos. El avance temporal $\beta$ es el tiempo asociado al recorrido del largo del vehículo a la velocidad $v$. La brecha temporal $g$ mide el tiempo entre el paso del vehículo precedente y el siguiente respecto de puntos de referencia distintos, mientras que el intervalo temporal $h$ mide el tiempo entre pasos de puntos homólogos. Las tres magnitudes temporales se expresan en segundos. Las cotas inferiores representan relaciones espaciales y las superiores relaciones temporales; no son dos vehículos distintos ni dos mediciones independientes. En esta tesina, estas magnitudes sirven para vincular la descripción individual de los vehículos con las variables agregadas del flujo.
@@ -599,17 +603,18 @@ Desde la perspectiva del modelado computacional, una simulación en \acrshort{ac
 \centering
 \caption{Archivos de entrada y configuración empleados en una simulación en \acrshort{acr-sumo}.}
 \label{tab:sumo_input_files}
-\setlength{\tabcolsep}{4pt}
 \small
-\begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|}
-\hline
-\textbf{Archivo} & \textbf{Extensión} & \textbf{Función en el Modelo Computacional} \\ \hline
-Red Vial & \texttt{.net.xml} & Topología física, carriles, conexiones y lógicas semafóricas. \\ \hline
-Rutas y Demanda & \texttt{.rou.xml} & Tipos de vehículos, viajes, flujos e itinerarios. \\ \hline
-Zonas \acrshort{acr-taz} & \texttt{.taz.xml} & Zonas para estructurar espacialmente la demanda. \\ \hline
-Elementos Adicionales & \texttt{.add.xml} & Detectores, tipos de vehículo y programas auxiliares. \\ \hline
-Configuración & \texttt{.sumocfg} & Archivos de entrada, opciones de ejecución y salidas. \\ \hline
-\end{tabular}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\textbf{Archivo} & \textbf{Extensión} & \textbf{Función en el modelo computacional} \\
+\midrule
+Red vial & \texttt{.net.xml} & Topología física, carriles, conexiones y lógicas semafóricas. \\
+Rutas y demanda & \texttt{.rou.xml} & Tipos de vehículos, viajes, flujos e itinerarios. \\
+Zonas \acrshort{acr-taz} & \texttt{.taz.xml} & Zonas para estructurar espacialmente la demanda. \\
+Elementos adicionales & \texttt{.add.xml} & Detectores, tipos de vehículo y programas auxiliares. \\
+Configuración & \texttt{.sumocfg} & Archivos de entrada, opciones de ejecución y salidas. \\
+\bottomrule
+\end{tabularx}
 \end{table}
 
 \subsubsection{Métricas de evaluación operacional}
@@ -2076,7 +2081,7 @@ La garantía de \acrshort{acr-hatrpo} no se transfiere automáticamente al susti
 
 El Algoritmo \ref{alg:happo} presenta la secuencia completa de optimización de \acrshort{acr-happo}.
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htb]
 \caption{Algoritmo Heterogeneous-Agent Proximal Policy Optimization (\acrshort{acr-happo})}
 \label{alg:happo}
 \begin{algorithmic}[1]
@@ -2114,23 +2119,31 @@ Esta adaptación utiliza ventajas individuales, mientras que la demostración te
 
 Para finalizar el estudio comparativo de los algoritmos derivados de \acrshort{acr-ppo} en escenarios \acrshort{acr-marl}, la Tabla \ref{tab:marl_ppo_comparison} sintetiza sus principales propiedades operativas, arquitectónicas y teóricas.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Comparación sintética de familias algorítmicas \acrshort{acr-ppo} en entornos multiagente cooperativos.}
 \label{tab:marl_ppo_comparison}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{4.5pt}
 \small
-\begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
-\hline
-\textbf{Eje de análisis} & \textbf{\acrshort{acr-ppo} de agente único} & \textbf{\acrshort{acr-ippo} independiente} & \textbf{\acrshort{acr-mappo} / \acrshort{acr-ctde}} & \textbf{\acrshort{acr-happo} / \acrshort{acr-harl}} \\ \hline
- \textbf{Paradigma} & Agente único & \acrshort{acr-il} (descentralizado) & \acrshort{acr-ctde} (centralizado/desc.) & \acrshort{acr-ctde}; familia \acrshort{acr-harl} \\ \hline
- \textbf{Actores} & Único $\pi_\theta(a \mid s)$ & $n$ políticas locales & Actores locales; puede compartir parámetros & $n$ políticas heterogéneas \\ \hline
- \textbf{Arquitectura del crítico} & Único $V_\phi(s)$ & $n$ críticos locales $V_{\phi_i}(o_i)$ & Un crítico centralizado $V_\phi(s)$ & Un crítico centralizado $V_\phi(s)$ \\ \hline
- \textbf{Optimización} & \acrshort{acr-ppo} estándar & \acrshort{acr-ppo} local simultáneo & \acrshort{acr-ppo} local con crítico global & Actualización secuencial $i_{1:n}$ \\ \hline
- \textbf{Señal de ventaja} & Ventaja local $\hat{A}(s, a)$ & Ventaja local $\hat{A}_i(o_i, a_i)$ & Ventaja conjunta $\hat{A}(s, \mathbf{a})$ & Factor compuesto $M_{i_{1:m}}(s, \mathbf{a})$ \\ \hline
-\textbf{Mejora monótona} & No estricta para \acrshort{acr-ppo} & Sin garantía general & Sin garantía estricta & Bajo las condiciones de \acrshort{acr-haml} \\ \hline
-\textbf{Tipo de agente} & No aplica & Depende de la implementación & Pensado para agentes homogéneos; la compartición de parámetros es opcional & Pensado para agentes heterogéneos \\ \hline
-\end{tabular}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.65cm} >{\RaggedRight\arraybackslash\hsize=0.80\hsize}X >{\RaggedRight\arraybackslash\hsize=0.88\hsize}X >{\RaggedRight\arraybackslash\hsize=1.20\hsize}X >{\RaggedRight\arraybackslash\hsize=1.12\hsize}X @{}}
+\toprule
+\textbf{Eje de análisis} & \textbf{\acrshort{acr-ppo} (agente único)} & \textbf{\acrshort{acr-ippo} independiente} & \textbf{\acrshort{acr-mappo} / \acrshort{acr-ctde}} & \textbf{\acrshort{acr-happo} / \acrshort{acr-harl}} \\
+\midrule
+Paradigma & Agente único & \acrshort{acr-il} (descentralizado) & \acrshort{acr-ctde} (centralizado\slash desc.) & \acrshort{acr-ctde}; familia \acrshort{acr-harl} \\
+\addlinespace[4pt]
+Actores & Único $\pi_\theta(a \mid s)$ & $n$ políticas locales & Actores locales; puede compartir parámetros & $n$ políticas heterogéneas \\
+\addlinespace[4pt]
+Arquitectura del crítico & Único $V_\phi(s)$ & $n$ críticos locales $V_{\phi_i}(o_i)$ & Un crítico centralizado $V_\phi(s)$ & Un crítico centralizado $V_\phi(s)$ \\
+\addlinespace[4pt]
+Optimización & \acrshort{acr-ppo} estándar & \acrshort{acr-ppo} local simultáneo & \acrshort{acr-ppo} local con crítico global & Actualización secuencial $i_{1:n}$ \\
+\addlinespace[4pt]
+Señal de ventaja & Ventaja local $\hat{A}(s, a)$ & Ventaja local $\hat{A}_i(o_i, a_i)$ & Ventaja conjunta $\hat{A}(s, \mathbf{a})$ & Factor compuesto $M_{i_{1:m}}(s, \mathbf{a})$ \\
+\addlinespace[4pt]
+Mejora monótona & No estricta para \acrshort{acr-ppo} & Sin garantía general & Sin garantía estricta & Bajo las condiciones de \acrshort{acr-haml} \\
+\addlinespace[4pt]
+Tipo de agente & No aplica & Depende de la implementación & Pensado para agentes homogéneos; la compartición de parámetros es opcional & Pensado para agentes heterogéneos \\
+\bottomrule
+\end{tabularx}
 \end{table}
 
 \subsection{Antecedentes del control semafórico multiagente}\label{subsec:antecedentes_marl_tsc}

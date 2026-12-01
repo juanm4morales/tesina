@@ -25,13 +25,17 @@ Al 13 de noviembre de 2026, una consulta a la base de Optuna de las búsquedas r
 
 La Tabla \ref{tab:metricas_validacion_mendoza} resume la comprobación del plan fijo canónico. Cada ventana se simuló desde una red vacía con la misma semilla (104729), de modo que los dos horizontes no son réplicas independientes. Los contadores y la tasa de completitud (\acrshort{acr-cr}) se definen en la Sección \ref{subsec:balance_vehiculos_mendoza}.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Comprobación del plan fijo canónico de Mendoza.}
 \label{tab:metricas_validacion_mendoza}
-\begin{tabular}{@{}lrrrrrr@{}}\hline
-Ventana & $N_L$ & $N_I$ & $N_A$ & $N_R$ & $N_W$ & \acrshort{acr-cr} \\ \hline
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Ventana} & \textbf{\boldmath$N_L$} & \textbf{\boldmath$N_I$} & \textbf{\boldmath$N_A$} & \textbf{\boldmath$N_R$} & \textbf{\boldmath$N_W$} & \textbf{\acrshort{acr-cr}} \\
+\midrule
 2\,h & 25.924 & 21.756 & 20.962 & 794 & 4.168 & 80,86\,\% \\
-12\,h & 152.492 & 130.451 & 129.744 & 707 & 22.041 & 85,08\,\% \\ \hline
+12\,h & 152.492 & 130.451 & 129.744 & 707 & 22.041 & 85,08\,\% \\
+\bottomrule
 \end{tabular}
 \end{table}
 

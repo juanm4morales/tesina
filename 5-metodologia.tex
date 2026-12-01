@@ -2,7 +2,7 @@
 \chapter{Metodología}
 \label{capitulo:metodologia}
 
-Este capítulo describe cómo se entrenan y evalúan políticas de control semafórico en redes viales simuladas. El diseño utiliza cuatro escenarios: el corredor $3\times1$, la cuadrícula $3\times3$, la red heterogénea $4\times4\_H$ y el centro de Mendoza. El diseño prevé la búsqueda de hiperparámetros en las tres redes sintéticas para \acrshort{acr-mappo}, una adaptación de \acrshort{acr-happo} y los métodos independientes \acrshort{acr-ippo} e \acrshort{acr-idqn}. El protocolo principal utiliza una recompensa local basada en la variación de la espera atribuida a cada intersección. En una exploración separada con \acrshort{acr-mappo} se incorporaron señales vecinales en la observación y en la recompensa. La evaluación considera la espera vehicular, la atención a la demanda y la distribución de las demoras entre intersecciones. En Mendoza se comprueba el funcionamiento del escenario con programas semafóricos fijos, sin evaluar políticas aprendidas.
+Este capítulo describe cómo se entrenan y evalúan políticas de control semafórico en redes viales simuladas. El diseño utiliza cuatro escenarios: el corredor $3\times1$, la cuadrícula $3\times3$, la red heterogénea $4\times4\_H$ y el centro de Mendoza. El diseño prevé la búsqueda de hiperparámetros en las tres redes sintéticas para \acrshort{acr-mappo}, una adaptación de \acrshort{acr-happo} y los métodos independientes \acrshort{acr-ippo} e \acrshort{acr-idqn}. El protocolo principal utiliza una recompensa local basada en la variación de la espera atribuida a cada intersección. La evaluación considera la espera vehicular, la atención a la demanda y la distribución de las demoras entre intersecciones. En Mendoza se comprueba el funcionamiento del escenario con programas semafóricos fijos, sin evaluar políticas aprendidas.
 
 La Figura \ref{fig:flujo_metodologico_general} resume el recorrido en cuatro pasos: preparar los escenarios, buscar configuraciones, entrenar cada configuración y medir su desempeño. La búsqueda no entrega una configuración ya validada. Cada propuesta se entrena con el presupuesto asignado y después se mide con la función objetivo definida en este capítulo.
 
@@ -43,14 +43,19 @@ Para preparar las redes se definieron las calzadas, los carriles por aproximaci�
 
 Las redes sintéticas comparten las mismas reglas de circulación. La velocidad máxima se limita a $13{,}89$ metros por segundo ($50$ kilómetros por hora), aunque el tipo de vehículo admita una velocidad mayor. La Tabla \ref{tab:flota_sintetica} resume los tres perfiles del archivo \texttt{urban\_\allowbreak vehicle\_\allowbreak mix.add.xml}. Allí, $a_{\mathrm{veh}}$ y $d_{\mathrm{veh}}$ son la \gls{aceleracion_vehicular} y la \gls{desaceleracion_vehicular}, en metros por segundo cuadrado; $v_{\max}$ es la \gls{velocidad_maxima_vehicular}, en metros por segundo \cite{SUMO2026_SUMO}.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Perfiles de vehículos de las redes sintéticas.}\label{tab:flota_sintetica}
-\begin{tabular}{lrrrr}\hline
-\textbf{Perfil (tipo \acrshort{acr-sumo})} & \textbf{Proporción} & \textbf{\boldmath$a_{\mathrm{veh}}$ (m/s$^2$)} & \textbf{\boldmath$d_{\mathrm{veh}}$ (m/s$^2$)} & \textbf{\boldmath$v_{\max}$ (m/s)} \\\hline
-Lento (\texttt{SLOWVEHTYPE}) & 25\% & 1,9 & 4,0 & 8,33 \\
-Estándar (\texttt{MEDVEHTYPE}) & 60\% & 2,6 & 4,5 & 13,89 \\
-Rápido (\texttt{FASTVEHTYPE}) & 15\% & 3,1 & 5,0 & 19,44 \\\hline
-\end{tabular}\end{table}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Perfil (tipo \acrshort{acr-sumo})} & \textbf{Proporción} & \textbf{\boldmath$a_{\mathrm{veh}}$ (m/s$^2$)} & \textbf{\boldmath$d_{\mathrm{veh}}$ (m/s$^2$)} & \textbf{\boldmath$v_{\max}$ (m/s)} \\
+\midrule
+Lento (\texttt{SLOWVEHTYPE}) & 25\,\% & 1,9 & 4,0 & 8,33 \\
+Estándar (\texttt{MEDVEHTYPE}) & 60\,\% & 2,6 & 4,5 & 13,89 \\
+Rápido (\texttt{FASTVEHTYPE}) & 15\,\% & 3,1 & 5,0 & 19,44 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Los vehículos miden $4{,}5$ metros y mantienen una separación mínima de $2{,}5$ metros (\texttt{minGap}). Se utiliza el modelo de seguimiento de Krauss, que determina cómo un vehículo ajusta su velocidad respecto del que circula delante. Su parámetro adimensional $\sigma=0{,}5$ regula la variabilidad aleatoria de la conducción \cite{krauss1998microscopic,SUMO2026_SUMO}.
 
@@ -80,15 +85,16 @@ El \gls{grado_vecindad} es la cantidad de vecinos directos de cada agente; el cr
 \par
 \endgroup
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Topología, control y demanda de las redes sintéticas. Se excluyen los tramos y carriles internos de los cruces.}
 \label{tab:escenarios_sinteticos}
 \small
-\begin{tabular}{lrrr}
-\hline
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
 \textbf{Característica} & \textbf{\boldmath$3\times1$} & \textbf{\boldmath$3\times3$} & \textbf{\boldmath$4\times4\_H$} \\
-\hline
+\midrule
 Agentes & 3 & 9 & 16 \\
 Tramos de circulación & 20 & 48 & 71 \\
 Carriles & 40 & 96 & 166 \\
@@ -98,7 +104,7 @@ Acciones por agente ($|\mathcal{A}_i|$) & 2 & 2 & 2 o 3 \\
 Grado de vecindad & 1--2 & 2--4 & 1--4 \\
 Zonas de análisis de tránsito & 8 & 12 & 16 \\
 Flujo solicitado (vehículos por hora) & 3.260 & 7.087 & 7.202 \\
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
 
@@ -106,16 +112,23 @@ La Tabla \ref{tab:tiempos_semaforicos_base} resume los programas fijos vigentes,
 
 En la red $4\times4\_H$, la tabla identifica la fase de giro protegido de C1 y el intervalo de todo rojo de C4 y D1. Las restricciones temporales del control aprendido se describen en el apartado «Acciones permitidas y cambios de fase» de la Sección \ref{subsec:acciones_masking}.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Duraciones de los programas fijos vigentes en las redes sintéticas (en segundos).}\label{tab:tiempos_semaforicos_base}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{7.9cm}r@{}}\hline
-\textbf{Red vial e intersecciones} & \textbf{Secuencia cronológica de fases e intervalos} & \textbf{Ciclo} \\\hline
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}P{8.1cm}Lr@{}}
+\toprule
+\textbf{Red vial e intersecciones} & \textbf{Secuencia cronológica de fases e intervalos} & \textbf{Ciclo} \\
+\midrule
 $3\times1$: todas (3) & $V_1=41,\; A_1=4,\; V_2=41,\; A_2=4$ & 90\,s \\
 $3\times3$: todas (9) & $V_1=41,\; A_1=4,\; V_2=41,\; A_2=4$ & 90\,s \\
 $4\times4\_H$: 13 intersecciones con secuencia común & $V_1=41,\; A_1=4,\; V_2=41,\; A_2=4$ & 90\,s \\
+\addlinespace[3pt]
 $4\times4\_H$: C1 & $V_1=36,\; A_1=4,\; V_2=36,\; A_2=4,$\newline $V_3=6\text{ \footnotesize(giro protegido)},\; A_3=4$ & 90\,s \\
-$4\times4\_H$: C4 y D1 & $V_1=41,\; A_1=4,\; V_2=40,\; A_2=4,$\newline $R=1\text{ \footnotesize(todo rojo)}$ & 90\,s \\\hline
-\end{tabular}\end{table}
+\addlinespace[3pt]
+$4\times4\_H$: C4 y D1 & $V_1=41,\; A_1=4,\; V_2=40,\; A_2=4,$\newline $R=1\text{ \footnotesize(todo rojo)}$ & 90\,s \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 Durante el control aprendido, los cambios de fase siguen la regla temporal descrita en el apartado «Acciones permitidas y cambios de fase» de la Sección \ref{subsec:acciones_masking}. La tabla documenta la referencia fija para futuras comparaciones. Para realizar ese contraste, el programa fijo y la política aprendida deben partir del mismo estado vehicular al inicio del control.
 
@@ -406,18 +419,22 @@ El \glsdisp{acr-tpe}{Estimador de Parzen Estructurado en Árbol (\glsentryuseri{
 \Needspace{5\baselineskip}
 El protocolo no aplica poda temprana, es decir, no detiene ensayos por su desempeño intermedio. No se ha comprobado que ese desempeño permita ordenar las configuraciones como al final del presupuesto. Los registros de cada ensayo permiten comprobar cuántos pasos de entorno se completan. La Tabla \ref{tab:diseno_busqueda} resume las condiciones de la búsqueda.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Condiciones comunes de la búsqueda de configuraciones.}
 \label{tab:diseno_busqueda}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}p{7.5cm}@{}}\hline
-\textbf{Aspecto} & \textbf{Definición} \\\hline
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Aspecto} & \textbf{Definición} \\
+\midrule
 Cupo total previsto & 100 ensayos por estudio \\
 Presupuesto asignado por ensayo & 345.600 pasos de entorno \\
 Muestreador & \acrshort{acr-tpe} sobre Optuna, coordinado por Ray Tune \\
 Poda temprana & No se aplica \\
 Función objetivo & Espera media por vehículo insertado \\
-\hline
-\end{tabular}\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
 Para \acrshort{acr-happo} e \acrshort{acr-idqn}, los registros locales cotejados documentan la preparación y el envío de los trabajos, pero no acreditan ensayos completados.
 
@@ -426,15 +443,19 @@ Para \acrshort{acr-happo} e \acrshort{acr-idqn}, los registros locales cotejados
 
 La Tabla \ref{tab:horizontes_simulacion} distingue el calentamiento de la ventana evaluada en cada procedimiento.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Calentamiento y duración de la ventana evaluada por procedimiento.}\label{tab:horizontes_simulacion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{7cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.6cm}}\hline
-\textbf{Procedimiento} & \textbf{Calentamiento} & \textbf{Duración} \\\hline
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Procedimiento} & \textbf{Calentamiento} & \textbf{Duración} \\
+\midrule
 Búsqueda sintética de \acrshort{acr-ippo} y \acrshort{acr-mappo} & 600\,s & 3.600\,s \\
 Mendoza, aceptación con programas fijos (12\,h) & No se añade & 43.200\,s \\
 Mendoza, aceptación con programas fijos (2\,h) & No se añade & 7.200\,s \\
-\hline
-\end{tabular}\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
 En \acrshort{acr-ippo} y \acrshort{acr-mappo}, una ventana de control de 3.600\,s comprende 720 pasos de entorno ($3.600/5$). Por duración, el lote objetivo de 5.760 pasos equivale a ocho ventanas y el presupuesto asignado de 345.600 pasos equivale a 480. Son equivalencias del diseño, no recuentos de episodios completados ni de iteraciones ejecutadas.
 

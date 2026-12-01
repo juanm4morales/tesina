@@ -8,16 +8,21 @@ Este apéndice complementa el Capítulo \ref{capitulo:metodologia} documentando 
 
 El diseño del \gls{entorno} separa la gestión del simulador microscópico de la interfaz de aprendizaje multiagente. La clase abstracta \texttt{BaseSumoEnvironment} encapsula la inicialización de \acrshort{acr-sumo}, el avance temporal y las consultas de bajo nivel a través de la \glsdisp{acr-api}{Interfaz de Programación de Aplicaciones (\glsentryuseri{acr-api}, \glsentryshort{acr-api})} de \texttt{libsumo} y \acrshort{acr-traci}. A partir de ella, la subclase \texttt{SumoRllibEnv} adapta el ciclo de simulación al contrato \texttt{MultiAgentEnv} de Ray RLlib. La Tabla \ref{tab:stack_tecnologico} sintetiza el rol de cada biblioteca principal dentro de la arquitectura.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Herramientas y responsabilidades en el sistema experimental.}
 \label{tab:stack_tecnologico}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{9.9cm}}\hline
-Herramienta & Función \\\hline
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Herramienta} & \textbf{Función} \\
+\midrule
 \acrshort{acr-sumo} y \texttt{libsumo} & Simulación microscópica del tránsito e interfaz de control en memoria. \\
 \texttt{SumoRllibEnv} & Adaptación del simulador a la interfaz multiagente de entrenamiento. \\
 Ray RLlib & Orquestación distribuida de los procesos de muestreo y optimización. \\
-PyTorch & Cómputo de redes neuronales y actualización de parámetros por gradiente. \\\hline
-\end{tabular}\end{table}
+PyTorch & Cómputo de redes neuronales y actualización de parámetros por gradiente. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 La Figura \ref{fig:uml_entorno_agentes} organiza las responsabilidades del entorno mediante un diagrama de clases en \glsdisp{acr-uml}{Lenguaje Unificado de Modelado (\glsentryuseri{acr-uml}, \glsentryshort{acr-uml})}. En este diagrama, \texttt{BaseSumoEnvironment} administra la simulación y sus estados guardados; \texttt{SumoRllibEnv} adapta su interfaz a RLlib; \texttt{TrafficLight} gestiona fases, carriles, vecinos y recompensas; y \texttt{Lane}, las medidas de espera. Las flechas de herencia apuntan a la clase general y la multiplicidad $1..*$ indica uno o más objetos relacionados. Los diagramas representan la especificación de diseño, sin describir una correspondencia exhaustiva entre clases y archivos ejecutables.
 
@@ -212,7 +217,7 @@ La matriz sintética contiene 6.204 flujos horarios entre 517 pares \acrshort{ac
 
 El manifiesto canónico \path{nets/Mendoza/mendoza_220k_balance/mendoza_220k_balance.manifest.json} reúne los SHA-256 de red, demanda, \texttt{add.xml} y configuraciones; las configuraciones de 2 h y 12 h están en ese directorio. La Tabla \ref{tab:mendoza_archivos_balance} conserva, como referencia histórica, las entradas de la evidencia de 5 s y sus SHA-256. Los registros compactos se conservan bajo \path{datos/mendoza220k_balance/}, sin duplicar las salidas nativas.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Entradas de la evidencia histórica de 5 s y SHA-256.}\label{tab:mendoza_archivos_balance}
 \input{datos/mendoza220k_balance/tabla_entradas.tex}
 \end{table}
@@ -228,20 +233,9 @@ El plan canónico parte de los 74 programas históricos de 5\,s. Conserva la sec
 \end{equation}
 Primero se toma la parte entera de cada cuota. Los segundos restantes se asignan a los intervalos con mayor parte fraccionaria, resolviendo los empates según el orden del programa. Se verifica que cada verde dure al menos cinco segundos y que el ciclo sume 90 segundos. Por ejemplo, con este reparto los verdes de Benegas--Civit, que duraban 18 y 60\,s, pasan a durar 18 y 62\,s.
 
-Las tablas \ref{tab:mendoza_programas_balance_1}--\ref{tab:mendoza_programas_balance_3} conservan la versión histórica de 5\,s, no el plan canónico. En sus secuencias cronológicas, $V$ identifica una fase con señales verdes, $A$ una fase que contiene amarillo y $R$ el estado de todo rojo; el número siguiente es la duración en segundos. Los estados de cada señal del plan histórico se conservan en \path{datos/mendoza220k_balance/fuentes/programas.json}; el plan canónico se conserva en el \texttt{add.xml} y el manifiesto citados.
+La Tabla \ref{tab:mendoza_programas_balance} conserva la versión histórica de 5\,s, no el plan canónico. En sus secuencias cronológicas, $V$ identifica una fase con señales verdes, $A$ una fase que contiene amarillo y $R$ el estado de todo rojo; el número siguiente es la duración en segundos. Los estados de cada señal del plan histórico se conservan en \path{datos/mendoza220k_balance/fuentes/programas.json}; el plan canónico se conserva en el \texttt{add.xml} y el manifiesto citados.
 
-\begin{table}[H]\centering\footnotesize
-\caption{Programas semafóricos históricos de 5 s, controladores 1--25.}\label{tab:mendoza_programas_balance_1}
-\input{datos/mendoza220k_balance/tabla_programas_1.tex}
-\end{table}
-\begin{table}[H]\centering\footnotesize
-\caption{Programas semafóricos históricos de 5 s, controladores 26--50.}\label{tab:mendoza_programas_balance_2}
-\input{datos/mendoza220k_balance/tabla_programas_2.tex}
-\end{table}
-\begin{table}[H]\centering\footnotesize
-\caption{Programas semafóricos históricos de 5 s, controladores 51--74.}\label{tab:mendoza_programas_balance_3}
-\input{datos/mendoza220k_balance/tabla_programas_3.tex}
-\end{table}
+\input{datos/mendoza220k_balance/tabla_programas.tex}
 
 \subsubsection{Construcción de la demanda}
 \label{sec:mendoza_demanda_apendice}
@@ -273,15 +267,19 @@ La cota inferior es $0{,}2b_{od,h}$ y la superior habitual, $3b_{od,h}$. Para lo
 
 Los topes $c_a$ se construyen a partir de una referencia supuesta de $1.050$ vehículos por hora y carril, multiplicada por una fracción de servicio. En conexiones semaforizadas, esa fracción es $(t_G+0{,}3t_g)/90$, donde $t_G$ y $t_g$ son los segundos de verde protegido y permisivo. En conexiones no semaforizadas, vale $0{,}1$ para los estados minoritarios \texttt{m}/\texttt{o} de SUMO y uno para los demás. Para cada movimiento se suman los aportes de sus carriles; para cada acceso, los máximos por carril. Sobre los accesos críticos se aplica además el menor entre ese valor y los topes de la Tabla \ref{tab:mendoza_topes_diseno}. Son supuestos de construcción del escenario, no capacidades medidas ni una estimación de almacenamiento vehicular.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Topes adicionales de diseño para la asignación de demanda del escenario de Mendoza.}
 \label{tab:mendoza_topes_diseno}
-\begin{tabular}{@{}llr@{}}\hline
-Acceso o receptor & Tramo SUMO & Tope (vehículos/hora) \\\hline
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Acceso o receptor} & \textbf{Tramo \acrshort{acr-sumo}} & \textbf{Tope (vehículos/hora)} \\
+\midrule
 Benegas & \texttt{446118223\#7} & 300 \\
 Civit oeste & \texttt{-574183755\#0} & 900 \\
 Receptor Civit & \texttt{-161265844\#1} & 350 \\
-Las Heras & \texttt{227837259} & 250 \\\hline
+Las Heras & \texttt{227837259} & 250 \\
+\bottomrule
 \end{tabular}
 \end{table}
 
@@ -298,8 +296,9 @@ Las copias de los constructores de la red y la demanda, el diseño y sus hashes 
 
 Las configuraciones canónicas de 2\,h y 12\,h están en \path{nets/Mendoza/mendoza_220k_balance/}. Parten de una red vacía por separado y usan paso de 1\,s, \path{time-to-teleport}=300\,s, \path{max-num-teleports}=0, \path{max-depart-delay}=$-1$ y \path{collision.action=warn}. La Tabla \ref{tab:mendoza_opciones_balance} resume las opciones explícitas de ejecución compartidas con las configuraciones base archivadas en \path{datos/mendoza220k_balance/fuentes/}. La tabla conserva el rótulo «semilla de desarrollo» de la configuración de origen, aunque 104729 es la única semilla usada en esta comprobación. No se completan opciones ausentes con valores predeterminados supuestos.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption[Opciones explícitas en la configuración canónica.]{Opciones explícitas de ejecución en las configuraciones canónicas de Mendoza, compartidas con las configuraciones base históricas de 5\,s.}\label{tab:mendoza_opciones_balance}
+\setlength{\tabcolsep}{10pt}
 \input{datos/mendoza220k_balance/tabla_opciones.tex}
 \end{table}
 
@@ -310,22 +309,26 @@ El directorio \path{experiments/mendoza_scenario/results/mendoza_balance_fixed_2
 
 Los resultados históricos se conservan por separado y no se combinan con la comprobación del plan canónico. La Tabla \ref{tab:mendoza_sintesis_historica} resume la campaña histórica; las tablas \ref{tab:mendoza_casos_balance_2h} y \ref{tab:mendoza_casos_balance_12h} detallan cada semilla.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption[Síntesis histórica de 5 s con tres semillas confirmatorias.]{Síntesis histórica de 5\,s con tres semillas confirmatorias.}\label{tab:mendoza_sintesis_historica}
+\setlength{\tabcolsep}{8pt}
 \input{datos/mendoza220k_balance/tabla_sintesis.tex}
 \end{table}
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption[Evidencia histórica de 5 s: resultados por semilla en la ventana de 2 h.]{Evidencia histórica de 5\,s: resultados por semilla en la ventana de 2\,h.}\label{tab:mendoza_casos_balance_2h}
+\setlength{\tabcolsep}{6.5pt}
 \input{datos/mendoza220k_balance/tabla_casos_2h.tex}
 \end{table}
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption[Evidencia histórica de 5 s: resultados por semilla en la ventana de 12 h.]{Evidencia histórica de 5\,s: resultados por semilla en la ventana de 12\,h.}\label{tab:mendoza_casos_balance_12h}
+\setlength{\tabcolsep}{6.5pt}
 \input{datos/mendoza220k_balance/tabla_casos_12h.tex}
 \end{table}
 
 La primera fila de las tablas de casos corresponde a la semilla de desarrollo 104729; las tres restantes, a las confirmatorias. La unidad confirmatoria histórica es la semilla, no cada combinación de semilla y ventana. Las tres confirmatorias completaron ambos horizontes con cero teletransportes, colisiones registradas y descartes, y con una tasa de completitud de al menos $0{,}75$. Con la semilla 104729, la evidencia histórica registra 80,78\% (2\,h) y 84,94\% (12\,h); la diferencia descriptiva respecto de la comprobación canónica es $+0{,}08$ y $+0{,}14$ puntos porcentuales. El cambio de amarillos también ajustó los verdes.
 
+\FloatBarrier
 \section{Especificaciones para reproducir los experimentos}
 \label{sec:apendice_reproduccion}
 
@@ -369,12 +372,13 @@ En los estudios de \acrshort{acr-ippo} y \acrshort{acr-mappo}, la búsqueda ajus
 
 La especificación fija $\gamma=0{,}99$, diez épocas, lotes de 5.760 pasos y 345.600 pasos de entorno por ensayo. También activa la pérdida \acrshort{acr-kl} con coeficiente $0{,}2$ y objetivo $0{,}01$, y fija el coeficiente de pérdida del valor en $1{,}0$.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\footnotesize
 \caption{Dominios declarados para los estudios de IPPO y MAPPO.}\label{tab:dominios_ippo_mappo}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}\hline
-\rowcolor{catAzulCielo!25}
-Parámetro & Clave & Dominio & Muestreo \\\hline
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Clave} & \textbf{Dominio} & \textbf{Muestreo} \\
+\midrule
 Tasa de aprendizaje del actor & \texttt{actor\_lr} & $[10^{-5};\,10^{-3}]$ & Loguniforme \\
 Tasa de aprendizaje del crítico & \texttt{critic\_lr} & $[10^{-5};\,10^{-3}]$ & Loguniforme \\
 Recorte del actor & \texttt{clip\_param} & $[0{,}05;\,0{,}22]$ & Uniforme \\
@@ -384,8 +388,9 @@ Niveles del codificador & \texttt{encoder\_intervals} & 4--64 & Entero inclusivo
 Normalización del retorno & \texttt{value\_normalization} & \texttt{off}, \texttt{welford} & Categórico \\
 Pérdida del valor & \texttt{value\_loss} & \texttt{mse\_half}, \texttt{huber\_1}, \texttt{huber\_10} & Categórico \\
 Recorte del gradiente & \texttt{grad\_clip} & $\{1;\,10\}$ & Categórico \\
-\hline
-\end{tabular}\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
 Los intervalos se transcriben de la especificación; el tipo de muestreo determina el tratamiento del extremo superior. El límite de escala del codificador de espera acumulada por carril se calibra por escenario; su fijación no implica que el \gls{percentil} utilizado sea superior a otras alternativas.
 
@@ -394,16 +399,19 @@ Los intervalos se transcriben de la especificación; el tipo de muestreo determi
 
 La Tabla \ref{tab:arquitecturas_busqueda} resume la arquitectura prevista para las doce combinaciones de algoritmo y red sintética. En las redes neuronales de los métodos \acrshort{acr-ppo}, la arquitectura comprende dos capas ocultas; en \acrshort{acr-idqn}, la red de valores de acción utiliza la misma anchura. La asignación no implica una ventaja de una arquitectura sobre otra.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Arquitecturas previstas para las combinaciones de algoritmo y red sintética.}\label{tab:arquitecturas_busqueda}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.8cm}}\hline
-\rowcolor{catAzulCielo!25}
-Algoritmo & Red & Capas ocultas \\\hline
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Algoritmo} & \textbf{Red} & \textbf{Capas ocultas} \\
+\midrule
 \acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times1$ & Dos de 256 unidades \\
 \acrshort{acr-ippo}, \acrshort{acr-mappo} & $3\times3$, $4\times4\_H$ & Dos de 128 unidades \\
 \acrshort{acr-happo}, \acrshort{acr-idqn} & $3\times1$, $3\times3$, $4\times4\_H$ & Dos de 128 unidades \\
-\hline
-\end{tabular}\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
 La arquitectura se conserva dentro de cada \gls{estudio_hpo} para evitar que RLlib 2.53 altere su especificación al almacenarla en otros campos de configuración, según la decisión registrada en \path{experiments/marl_experiments/tuning/shared/}\allowbreak\path{architectures.py}.
 
@@ -414,19 +422,24 @@ La Tabla \ref{tab:semillas_estudios} reúne las semillas de los seis estudios de
 
 Para identificar los estudios se recalculó la huella digital a partir de la especificación completa, el algoritmo, la red, la clave de arquitectura y la semilla del muestreador. Los primeros 16 caracteres de cada huella coincidieron con los sufijos de los seis nombres del inventario del 12 de noviembre de 2026.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Semillas de entrenamiento, evaluación prevista y muestreador para los seis estudios de IPPO y MAPPO.}\label{tab:semillas_estudios}
-\begin{tabular}{@{}llrrr@{}}\hline
-\rowcolor{catAzulCielo!25}
-Algoritmo & Red & Entrenamiento & Evaluación prevista & \acrshort{acr-tpe} \\\hline
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Algoritmo} & \textbf{Red} & \textbf{Entrenamiento} & \textbf{Evaluación prevista} & \textbf{\acrshort{acr-tpe}} \\
+\midrule
 \acrshort{acr-ippo} & $3\times1$ & 102800001 & 102802001 & 102801001 \\
 \acrshort{acr-mappo} & $3\times1$ & 102800001 & 102802001 & 102801002 \\
+\addlinespace[3pt]
 \acrshort{acr-ippo} & $3\times3$ & 102800011 & 102802011 & 102801011 \\
 \acrshort{acr-mappo} & $3\times3$ & 102800011 & 102802011 & 102801012 \\
+\addlinespace[3pt]
 \acrshort{acr-ippo} & $4\times4\_H$ & 102800021 & 102802021 & 102801021 \\
 \acrshort{acr-mappo} & $4\times4\_H$ & 102800021 & 102802021 & 102801022 \\
-\hline
-\end{tabular}\end{table}
+\bottomrule
+\end{tabular}
+\end{table}
 
 La coincidencia de las huellas identifica los estudios, pero no acredita el uso de la semilla prevista en cada episodio. Para comprobarlo se requieren los registros de evaluación correspondientes.
 
@@ -450,14 +463,22 @@ En la etapa exploratoria se entrenaron cinco variantes (A--E) sobre la red $4\ti
 
 \begin{table}[!htbp]\centering\small
 \caption{Variantes examinadas en la prueba preliminar sobre la red $4\times4\_H$.}\label{tab:variantes_vecinales}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.7cm}}\hline
-\textbf{Variante} & \textbf{Observación} & \textbf{Recompensa} \\\hline
+\begin{tabularx}{\textwidth}{@{}cLL@{}}
+\toprule
+\textbf{Variante} & \textbf{Observación} & \textbf{Recompensa} \\
+\midrule
 A & Local: fase activa y señales de carriles propios. & Diferencia local de espera acumulada ($\omega_{\mathrm{coop}}=0$). \\
+\addlinespace[4pt]
 B & Local y suma de espera acumulada de cada vecino. & Diferencia local y vecinal sin normalización por carriles ($\omega_{\mathrm{coop}}=0{,}1$). \\
+\addlinespace[4pt]
 C & Local y vecinal: espera media por carril de cada vecino. & Diferencia local y vecinal normalizada por carriles ($\omega_{\mathrm{coop}}=0{,}1$). \\
+\addlinespace[4pt]
 D & Local, suma de espera vecinal y $\ln(1+m_j)$ de cada vecino. & Igual que C ($\omega_{\mathrm{coop}}=0{,}1$). \\
-E & Local: fase activa y señales de carriles propios. & Negativo de la diferencia absoluta de vehículos detenidos entre carriles de entrada y salida. \\\hline
-\end{tabular}\end{table}
+\addlinespace[4pt]
+E & Local: fase activa y señales de carriles propios. & Negativo de la diferencia absoluta de vehículos detenidos entre carriles de entrada y salida. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Comparación local y vecinal multiescenario}
 \label{subsec:cooperacion_multiescenario}
@@ -493,13 +514,15 @@ La Tabla \ref{tab:receta_ac} conserva los hiperparámetros de \acrshort{acr-mapp
 
 La planificación usó una desviación de referencia cercana a dos segundos por vehículo y un intervalo del $95\%$ basado en $t$ de Student, bajo supuestos de diferencias independientes y aproximadamente normales. Con 24 parejas, se esperaba una semiamplitud cercana a 0,85 segundos por vehículo.
 
-\begin{table}[H]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption[Hiperparámetros fijos de aprendizaje de MAPPO.]{Hiperparámetros fijos de aprendizaje de la comparación multiescenario.}\label{tab:receta_ac}
-\begin{tabular}{>{\raggedright\arraybackslash}p{7cm}r}\hline
-\rowcolor{catAzulCielo!25}
-Parámetro & Valor \\\hline
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
 Arquitectura & Dos capas de 128 unidades \\
-Tasa de aprendizaje (\texttt{lr}) & $4,95235885\times10^{-5}$ \\
+Tasa de aprendizaje (\texttt{lr}) & $4{,}95235885\times10^{-5}$ \\
 Recorte del actor (\texttt{clip\_param}) & 0,20148266 \\
 \acrshort{acr-gae} (\texttt{lambda\_gae}) & 0,90059980 \\
 Coeficiente de entropía & 0,00483113 \\
@@ -511,8 +534,10 @@ Recorridos de optimización & 8 \\
 Episodios por lote & 3 \\
 Tamaño del minilote & 128 \\
 Niveles del codificador ($I$) & 17 \\
-Descuento ($\gamma$) & 0,99 \\\hline
-\end{tabular}\end{table}
+Descuento ($\gamma$) & 0,99 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 La comparación fija el peso de la recompensa vecinal en cero para la variante local y en 0,1 para la vecinal; también asigna observación local o vecinal y normaliza por carriles, según la condición. Los límites de escala del codificador corresponden a cada escenario. Los tres episodios de cada lote representan $3\times(3600/5)=2160$ pasos de entorno por componente de aprendizaje. El número de procesos de simulación no multiplica este tamaño de lote.
 
