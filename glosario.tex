@@ -2,7 +2,7 @@
     name={Agente},
     text={agente},
     plural={agentes},
-    description={Entidad computacional que observa el estado de su entorno y ejecuta acciones según una política determinada con el objetivo de maximizar su recompensa a largo plazo}
+    description={Entidad computacional que recibe información del entorno —que puede ser parcial— y ejecuta acciones según una política determinada, con el objetivo de maximizar el retorno esperado}
 }
 
 \newglossaryentry{entorno}{
@@ -22,7 +22,7 @@
     name={Observación},
     text={observación},
     plural={observaciones},
-    description={Subconjunto de información del estado completo del entorno que es efectivamente visible o medible por un agente individual, especialmente relevante en escenarios de observabilidad parcial}
+    description={Información del entorno que recibe un agente en un momento dado. Puede no revelar el estado completo}
 }
 
 \newglossaryentry{estado_global}{
@@ -248,7 +248,7 @@
     name={Recompensa},
     text={recompensa},
     plural={recompensas},
-    description={Señal escalar devuelta por el entorno que evalúa cuán buena o mala fue la acción ejecutada por el agente en un estado particular. El objetivo del agente es maximizar la suma total de estas señales}
+    description={Señal escalar inmediata devuelta por el entorno tras una acción. El objetivo es maximizar el retorno esperado, que acumula recompensas futuras, usualmente con descuento}
 }
 
 \newglossaryentry{politica}{
@@ -307,13 +307,13 @@
 \newglossaryentry{flujo}{
     name={Flujo vehicular},
     text={flujo},
-    description={Cantidad de vehículos que pasan por una sección transversal específica de un carril o calzada durante un intervalo de tiempo determinado}
+    description={Número de vehículos que atraviesan por unidad de tiempo una sección transversal de un carril o una calzada}
 }
 
 \newglossaryentry{densidad}{
     name={Densidad vehicular},
     text={densidad},
-    description={Número de vehículos presentes en un tramo o longitud específica de un carril en un instante dado}
+    description={Número de vehículos presentes por unidad de longitud de un tramo de carril, en un instante dado}
 }
 
 \newglossaryentry{cola}{

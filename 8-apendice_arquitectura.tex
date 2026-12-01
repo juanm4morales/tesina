@@ -446,15 +446,13 @@ La coincidencia de las huellas identifica los estudios, pero no acredita el uso 
 \subsection{Antecedente de calibración del codificador urbano}
 \label{subsec:protocolo_urbano_mendoza}
 
-El aprendizaje urbano exige recalibrar el codificador y adaptar la inicialización y los presupuestos de entrenamiento.
-
-La calibración exploratoria del codificador se realizó sobre una versión previa de la red y la demanda, identificada como \texttt{v14}. Utilizó las semillas 5001 y 5002, $300\,\text{s}$ de calentamiento, $7.200\,\text{s}$ de control y una memoria de espera de $1.000\,\text{s}$. El percentil 99 del máximo por paso de la suma de esperas de los vehículos por carril produjo $M_{\mathrm{lane}}=5.396\,\text{veh}\cdot\text{s}$, frente a $712$--$1.184\,\text{veh}\cdot\text{s}$ en las redes sintéticas. El cálculo se conserva en \path{docs/mendoza_preparation/encoder_calibration.json} de \texttt{marl-tlc}. El valor no se transfiere al escenario de demanda final y programas fijos: su uso exige una nueva calibración.
+El límite de escala del codificador urbano se calibró de forma exploratoria en una versión previa de la red y la demanda, identificada como \texttt{v14}. Se usaron las semillas 5001 y 5002, $300\,\text{s}$ de calentamiento, $7.200\,\text{s}$ de control y una memoria de espera de $1.000\,\text{s}$. El percentil 99 del máximo por paso de la suma de esperas de los vehículos por carril produjo $M_{\mathrm{lane}}=5.396\,\text{veh}\cdot\text{s}$, frente a $712$--$1.184\,\text{veh}\cdot\text{s}$ en las redes sintéticas. El cálculo se conserva en \path{docs/mendoza_preparation/encoder_calibration.json} de \texttt{marl-tlc}. El valor no se transfiere al escenario final. Entrenar en ese escenario requeriría recalibrar el codificador y revisar la inicialización y los presupuestos de entrenamiento.
 
 \section{Pruebas exploratorias de observación y recompensa}
 \label{sec:cooperacion_vecinal}
 \label{sec:comparacion_local_vecinal}
 
-Este apartado documenta una exploración preliminar de formulaciones con \acrshort{acr-mappo} en $4\times4\_H$ y una comparación pareada de formulaciones local y vecinal en las tres redes sintéticas. Estas pruebas son independientes de la búsqueda de configuraciones del protocolo de comparación y no constituyen por sí solas una demostración de superioridad. Son procedimientos exploratorios distintos del protocolo de comparación de los cuatro algoritmos.
+Este apartado documenta una exploración preliminar de formulaciones con \acrshort{acr-mappo} en $4\times4\_H$ y una comparación pareada de formulaciones local y vecinal en las tres redes sintéticas. Estas pruebas son independientes de la búsqueda de hiperparámetros de los cuatro algoritmos y no constituyen por sí solas una demostración de superioridad.
 
 \subsection{Exploración preliminar de formulaciones}
 \label{subsec:screening_vecinal}
@@ -512,7 +510,7 @@ La comparación A/C usa un diseño pareado: cada \gls{parpoliticas} reúne dos p
 
 La Tabla \ref{tab:receta_ac} conserva los hiperparámetros de \acrshort{acr-mappo} h128 seleccionados en un ensayo histórico de $4\times4\_H$ y aplicados sin cambios entre las tres redes de tráfico. El ensayo \texttt{49cfbba0} está registrado en \path{rho_screening_recipes/mappo_4x4_H_h128.json} e incorporado a los manifiestos de campaña. Los valores continuos se muestran redondeados; la fuente conserva precisión completa.
 
-La planificación usó una desviación de referencia cercana a dos segundos por vehículo y un intervalo del $95\%$ basado en $t$ de Student, bajo supuestos de diferencias independientes y aproximadamente normales. Con 24 parejas, se esperaba una semiamplitud cercana a 0,85 segundos por vehículo.
+La planificación muestral se basó en la diferencia pareada de espera media por vehículo insertado, expresada en segundos por vehículo. Se usó una desviación de referencia cercana a dos segundos por vehículo y un intervalo del $95\%$ basado en $t$ de Student, bajo supuestos de diferencias independientes y aproximadamente normales. Con 24 parejas, se esperaba una semiamplitud cercana a 0,85 segundos por vehículo.
 
 \begin{table}[!htbp]\centering\small
 \caption[Hiperparámetros fijos de aprendizaje de MAPPO.]{Hiperparámetros fijos de aprendizaje de la comparación multiescenario.}\label{tab:receta_ac}
@@ -541,6 +539,7 @@ Descuento ($\gamma$) & 0,99 \\
 
 La comparación fija el peso de la recompensa vecinal en cero para la variante local y en 0,1 para la vecinal; también asigna observación local o vecinal y normaliza por carriles, según la condición. Los límites de escala del codificador corresponden a cada escenario. Los tres episodios de cada lote representan $3\times(3600/5)=2160$ pasos de entorno por componente de aprendizaje. El número de procesos de simulación no multiplica este tamaño de lote.
 
+\Needspace{3\baselineskip}
 Los manifiestos de la comparación registran \acrshort{acr-sumo} 1.26.0, Ray 2.54.1 y PyTorch 2.10.0 con CUDA 12.8. Estas versiones corresponden a esa campaña y no se atribuyen automáticamente a la búsqueda de configuraciones. Los archivos \texttt{manifest.json} de cada par conservan su configuración y versiones efectivas.
 
 \subsection{Calibraciones y semillas}
@@ -577,6 +576,7 @@ La incertidumbre muestral se cuantifica mediante \gls{bootstrap} no paramétrico
 Se adopta una decisión favorable a la incorporación de acoplamiento vecinal (variante C) en una red si y solo si se verifican simultáneamente tres condiciones prácticas:
 \begin{itemize}
     \item \textbf{Reducción relevante de la espera:} el extremo superior del intervalo de confianza del $98{,}33\%$ para el cambio relativo medio $\bar{z}$ es estrictamente menor que $-0{,}05$ (reducción de al menos el $5\%$).
+    \Needspace{3\baselineskip}
     \item \textbf{Preservación de la completitud (\acrshort{acr-ci}):} el extremo inferior del intervalo de confianza del $98{,}33\%$ para la diferencia media $\bar{d}_{\mathrm{CI}}$ es superior a $-0{,}005$ (merma máxima admisible de $0{,}5$ puntos porcentuales).
     \item \textbf{Ausencia de penalización por teletransportes:} el número de inicios de teletransporte de la variante C no supera al de la variante A en ninguna evaluación pareada con igual semilla.
 \end{itemize}
@@ -588,9 +588,9 @@ El protocolo original de la campaña, identificado en \path{docs/PROTOCOLO_COOPE
 
 \subsection{Alcance y limitaciones de la comparación}
 
-El contraste A/C modifica conjuntamente la observación y la recompensa vecinales y aumenta la dimensión de entrada del actor y del crítico centralizado. Por ello, no aísla el efecto individual de cada componente ni el de la información vecinal frente al aumento del número de parámetros. Tampoco anticipa el desempeño de variantes con búsquedas de hiperparámetros independientes.
+El contraste A/C modifica conjuntamente la observación y la recompensa vecinales y aumenta la dimensión de entrada del actor y del crítico centralizado. Por ello, no aísla el efecto individual de cada componente ni el de la información vecinal frente al aumento del número de parámetros. Tampoco anticipa el desempeño de variantes con búsquedas de hiperparámetros independientes. La evidencia se limita a \acrshort{acr-mappo}.
 
-La evidencia se limita a \acrshort{acr-mappo}, por lo que permite comparar A y C, pero no ordenar las formulaciones vecinales en general. La planificación muestral se basó en una diferencia absoluta y un intervalo del $95\%$; la regla de decisión usa el efecto relativo y un intervalo del $98{,}33\%$. Por esa diferencia, el cálculo muestral no asegura la precisión requerida por la regla final.
+La planificación muestral se basó en una diferencia absoluta y un intervalo del $95\%$; la regla de decisión usa el efecto relativo y un intervalo del $98{,}33\%$. Por esa diferencia, el cálculo muestral no asegura la precisión requerida por la regla final.
 
 \section{Detalles del aprendizaje y de la codificación}
 \label{sec:apendice_detalles_aprendizaje}
@@ -598,7 +598,7 @@ La evidencia se limita a \acrshort{acr-mappo}, por lo que permite comparar A y C
 \subsection{Pérdida del valor en los estudios de IPPO y MAPPO}
 \label{subsec:perdida_valor_ippo_mappo}
 
-La Tabla \ref{tab:dominios_ippo_mappo} identifica tres opciones para el ajuste del crítico: la mitad del error cuadrático medio (\texttt{mse\_half}) y la pérdida de Huber con umbral $1$ o $10$. En \acrshort{acr-mappo}, Yu et al. \cite{yu2022surprising} informan un umbral de Huber igual a $10$ (Tabla~7 del Apéndice~C.4 de la versión arXiv v4, \url{https://arxiv.org/html/2103.01955v4}); ese antecedente no implica que el umbral sea preferible ni que se transfiera a estos estudios. Estos umbrales operan en la escala en la que se ajusta el crítico. Cuando se activa la normalización del retorno, el algoritmo de Welford actualiza la media y la varianza acumuladas de los valores objetivo que se usan para normalizarlos. Las opciones declaradas no indican cuál se usó en cada ensayo.
+La Tabla \ref{tab:dominios_ippo_mappo} identifica tres opciones para el ajuste del crítico: la mitad del error cuadrático medio (\texttt{mse\_half}) y la pérdida de Huber con umbral $1$ o $10$. En \acrshort{acr-mappo}, Yu et al. \cite{yu2022surprising} informan un umbral de Huber igual a $10$ (Tabla~7 del Apéndice~C.4 de la versión arXiv v4, \url{https://arxiv.org/html/2103.01955v4}); ese antecedente no implica que el umbral sea preferible ni que se transfiera a estos estudios. Estos umbrales operan en la escala en la que se ajusta el crítico. Cuando se activa la normalización del retorno, el algoritmo de Welford actualiza la media y la varianza acumuladas de los valores objetivo que se usan para normalizarlos. Las opciones declaradas no permiten determinar qué combinación de pérdida y normalización del retorno se usó en cada ensayo.
 
 \subsection{Pérdida del valor en la comparación A/C}
 \label{subsec:perdida_valor_ac}

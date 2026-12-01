@@ -12,8 +12,6 @@ Históricamente, la práctica de la ingeniería de tránsito puso un fuerte énf
 
 La operación de una red vial puede analizarse a partir de la relación entre la demanda vehicular y la capacidad disponible. La demanda vehicular ($D$) corresponde a la cantidad de vehículos que requieren desplazarse por un determinado sistema vial en un lapso dado, mientras que la oferta vial o capacidad ($c$) representa la cantidad máxima de vehículos que pueden circular por dicho espacio físico bajo determinadas condiciones de operación \cite{calymayor}. Cuando la demanda se aproxima a la capacidad, el tránsito se vuelve inestable; cuando la supera ($D > c$), se presentan condiciones de sobresaturación o flujo forzado, caracterizadas por detenciones frecuentes y grandes demoras. En este sentido, la congestión no se entiende solo como una percepción general de mal funcionamiento, sino como un fenómeno con manifestaciones físicas medibles: demoras, colas y detenciones \cite{fernandez}.
 
-Estas magnitudes cumplen una función doble en el modelo computacional: pueden formar parte de las observaciones y de la señal de recompensa de los agentes, y también se utilizan para evaluar el desempeño del agente. Su definición permite vincular la descripción física del tránsito con la formulación posterior del problema de aprendizaje.
-
 \subsection{Terminología de tránsito}
 
 Antes de formular el problema de control, es necesario distinguir algunos términos que se utilizarán a lo largo del capítulo. En particular, se diferencian los movimientos que realizan los vehículos, las fases que habilitan esos movimientos y los intervalos durante los cuales se mantienen las indicaciones semafóricas \cite{fhwa_signal_timing_manual}.
@@ -121,6 +119,7 @@ La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en un
     \label{fig:movimientos_fases_interseccion}
 \end{figure}
 
+\Needspace{3\baselineskip}
 La Figura \ref{fig:conflictos_interseccion} presenta tres formas esquemáticas de relación entre trayectorias. Hay \textit{cruce} cuando dos trayectorias se intersectan en un punto; \textit{convergencia} cuando trayectorias distintas se unen en una misma corriente; y \textit{divergencia} cuando una corriente se separa en trayectorias diferentes. Los puntos coloreados, identificados en la leyenda de la Figura \ref{fig:conflictos_interseccion}, marcan el lugar de interacción que se analiza en cada caso. Cada relación puede originar un punto de conflicto según la geometría y la simultaneidad de los movimientos: por eso, la incompatibilidad no depende solo de que las líneas se relacionen, sino de que su operación conjunta comprometa la seguridad. En el modelo semafórico, estos casos se utilizan para determinar qué movimientos pueden habilitarse en una misma \gls{fase} y cuáles deben retenerse. La Figura muestra relaciones geométricas, no una programación temporal concreta.
 
 \begin{figure}[!htb]
@@ -619,8 +618,7 @@ Configuración & \texttt{.sumocfg} & Archivos de entrada, opciones de ejecución
 
 \subsubsection{Métricas de evaluación operacional}
 
-La simulación produce medidas para evaluar el control semafórico. En este trabajo se consideran las siguientes categorías de indicadores:
-
+Para interpretar el desempeño del control, conviene distinguir las medidas de tránsito de las incidencias que pueden comprometer la comparación:
 \begin{itemize}
     \item \textbf{Demora y tiempo de espera:} cuantifican el tiempo adicional o el tiempo detenido que experimentan los vehículos durante su recorrido. Pueden analizarse de forma agregada en la red y desagregarse por intersección, acceso o agente, siempre que se mantenga una definición operacional consistente \cite{calymayor,SUMO2026_SUMO}.
     \item \textbf{Completitud y flujo servido:} la cantidad de vehículos que completa su itinerario, considerada en relación con la demanda generada, permite distinguir una reducción genuina de la demora de una disminución del flujo atendido.
@@ -630,7 +628,7 @@ La simulación produce medidas para evaluar el control semafórico. En este trab
 
 Las definiciones operacionales, fórmulas, unidades, ventanas de evaluación y procedimientos de agregación empleados en este trabajo se presentan en la metodología. Las recompensas y las pérdidas de optimización corresponden al entrenamiento de los algoritmos de aprendizaje y se desarrollan en las secciones dedicadas a \presentaraprendizaje{acr-rl}{Aprendizaje por Refuerzo} y \presentaraprendizaje{acr-marl}{Aprendizaje por Refuerzo Multiagente}.
 
-En este marco, \acrshort{acr-sumo} permite observar el estado de la red y modificar las fases semafóricas durante la ejecución mediante interfaces de control. Esta capacidad convierte el control semafórico en un problema de decisión secuencial, lo que motiva la introducción del aprendizaje por refuerzo en la siguiente sección.
+En \acrshort{acr-sumo}, la fase elegida influye en las condiciones de tránsito que el agente observa en el paso siguiente. Así, la simulación proporciona el entorno para formular el control semafórico como una tarea de decisión secuencial.
 
 
 \section[Aprendizaje por refuerzo (RL)]{Aprendizaje por refuerzo (\acrshort{acr-rl})}\label{sec:rl}
@@ -986,13 +984,9 @@ En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de 
     \label{fig:actor_critic}
 \end{figure}
 
-En el problema de control semafórico abordado en esta tesina, el estado resume las condiciones de tránsito disponibles para el agente, la acción corresponde a la selección de una fase, la recompensa refleja la consecuencia operativa inmediata y el valor estima su impacto a largo plazo. Cuando el espacio de estados es continuo o de gran escala, como ocurre en las redes viales urbanas, las funciones de valor y las políticas requieren aproximadores de alta capacidad representacional. A continuación se introducen las redes neuronales artificiales como el modelo adoptado para este fin, preservando intactos los fundamentos de \acrshort{acr-rl} expuestos hasta aquí.
-
 \subsection{Aprendizaje profundo y redes neuronales}
 
-En esta sección se introduce el concepto de neurona artificial y su composición en redes neuronales, y se explica cómo se ajustan sus parámetros durante el entrenamiento. Al final se presenta una aplicación al control semafórico.
-
-El \presentaraprendizaje{acr-dl}{Aprendizaje Profundo} se enfoca en el entrenamiento de arquitecturas con múltiples capas de parámetros ajustables, capaces de extraer representaciones jerárquicas y relaciones no lineales directamente de los datos \cite{bishop2024deep,goodfellow2016deep}. Aunque la denominación «neuronal» proviene de una analogía simplificada con modelos biológicos iniciales, las redes neuronales descritas aquí son modelos matemáticos deterministas cuyos parámetros se optimizan a partir de datos y gradientes de pérdida \cite{goodfellow2016deep}.
+En esta tesina se usan redes neuronales para estimar valores y parametrizar políticas a partir de observaciones de tránsito. El \presentaraprendizaje{acr-dl}{Aprendizaje Profundo} se enfoca en el entrenamiento de arquitecturas con múltiples capas de parámetros ajustables, capaces de extraer representaciones jerárquicas y relaciones no lineales directamente de los datos \cite{bishop2024deep,goodfellow2016deep}. Aunque la denominación «neuronal» proviene de una analogía simplificada con modelos biológicos iniciales, las redes neuronales descritas aquí son modelos matemáticos deterministas cuyos parámetros se optimizan a partir de datos y gradientes de pérdida \cite{goodfellow2016deep}.
 
 \subsubsection{La neurona artificial}
 
@@ -1451,14 +1445,14 @@ El orden de las transiciones permite estimar la ventaja a partir de las recompen
 
 \begingroup
 \clubpenalty=10000
-La optimización de políticas se fundamenta en aislar la contribución específica de una acción respecto del rendimiento promedio del estado. Formalmente, la función de ventaja (\textit{Advantage Function}) se define como la diferencia entre el valor de la acción y el valor medio del estado, como se expresa en la Ecuación \eqref{eq:funcion_ventaja} \cite{suttonRL}.
+La Ecuación \eqref{eq:funcion_ventaja} expresa formalmente la función de ventaja \cite{suttonRL}:
 \par
 \endgroup
 \begin{equation}
     A^\pi(s, a) \doteq Q^\pi(s, a) - V^\pi(s).
     \label{eq:funcion_ventaja}
 \end{equation}
-En esta expresión, $Q^\pi(s, a)$ es el retorno esperado al seleccionar la acción $a$ en el estado $s$ bajo la política $\pi$, y $V^\pi(s) = \mathbb{E}_{a\sim\pi}[Q^\pi(s,a)]$ representa el valor esperado medio en dicho estado. Un valor $A^\pi(s, a) > 0$ señala que la fase semafórica ejecutada supera el desempeño promedio de la intersección ante esas condiciones de cola, mientras que $A^\pi(s, a) < 0$ indica una decisión comparativamente deficiente.
+En esta expresión, $Q^\pi(s, a)$ es el retorno esperado al elegir $a$ en $s$ y seguir luego la política $\pi$; $V^\pi(s) = \mathbb{E}_{a\sim\pi}[Q^\pi(s,a)]$ es el retorno esperado al seguir esa política desde $s$. Si $A^\pi(s,a)>0$, elegir $a$ ofrece un retorno esperado mayor que seguir directamente la política desde $s$; si es negativa, ofrece uno menor.
 
 El estimador \acrshort{acr-gae} combina errores de diferencia temporal de varios pasos \cite{schulman2015high}. Para una secuencia finita de transiciones de un mismo episodio, sea $T$ el índice de la última transición observada, que va de $s_T$ a $s_{T+1}$:
 \begin{equation}
@@ -1951,7 +1945,7 @@ El Algoritmo \ref{alg:mappo} especifica el ciclo computacional de \acrshort{acr-
 \EndFor
 \end{algorithmic}
 \end{algorithm}
-Durante el entrenamiento, el crítico centralizado $V_\phi(s)$ procesa el estado global de la red vial para calcular ventajas conjuntas mediante \acrshort{acr-gae}, guiando la optimización paralela de los actores locales $\pi_{\theta_i}$ con el objetivo recortado. Al finalizar cada iteración, el lote $\mathcal{B}$ se descarta por completo para preservar el régimen \textit{on-policy} del método. En la etapa de ejecución, el crítico se desacopla y cada agente actúa con autonomía computacional a partir de su vector local $o_{i,t}$. Los hiperparámetros de entrenamiento y la arquitectura de las redes se detallan en el Capítulo \ref{capitulo:metodologia}.
+En ejecución descentralizada, cada agente selecciona su acción a partir de la observación local $o_{i,t}$ sin consultar el crítico centralizado. El Capítulo \ref{capitulo:metodologia} detalla los hiperparámetros y la arquitectura.
 
 \subsection[HAPPO]{Heterogeneous-Agent Proximal Policy Optimization}\label{subsec:happo}
 
@@ -2117,9 +2111,12 @@ La adaptación para control semafórico de este trabajo conserva la actualizaci�
 
 Esta adaptación utiliza ventajas individuales, mientras que la demostración teórica parte de una recompensa global compartida. Por ello, la adaptación no hereda por sí sola la garantía teórica de mejora y su efecto sobre el aprendizaje debe comprobarse mediante los experimentos.
 
-Para finalizar el estudio comparativo de los algoritmos derivados de \acrshort{acr-ppo} en escenarios \acrshort{acr-marl}, la Tabla \ref{tab:marl_ppo_comparison} sintetiza sus principales propiedades operativas, arquitectónicas y teóricas.
+\FloatBarrier
 
-\begin{table}[!htbp]
+\Needspace{14cm}
+La Tabla \ref{tab:marl_ppo_comparison} compara las propiedades operativas, arquitectónicas y teóricas de los métodos derivados de \acrshort{acr-ppo}.
+
+\begin{table}[H]
 \centering
 \caption{Comparación sintética de familias algorítmicas \acrshort{acr-ppo} en entornos multiagente cooperativos.}
 \label{tab:marl_ppo_comparison}
@@ -2148,21 +2145,20 @@ Tipo de agente & No aplica & Depende de la implementación & Pensado para agente
 
 \subsection{Antecedentes del control semafórico multiagente}\label{subsec:antecedentes_marl_tsc}
 
-Para orientar la comparación, los antecedentes seleccionados se organizan según tres ejes: coordinación y entrenamiento, representación de las observaciones, y tratamiento de la heterogeneidad o la equidad entre intersecciones. Se priorizan investigaciones directamente relacionadas con la formulación de este trabajo.
-
-El control coordinado de múltiples intersecciones mediante aprendizaje por refuerzo constituye un área de investigación activa. Entre los enfoques iniciales se encuentran aquellos que asignaban un agente a cada semáforo y utilizaban información local sobre colas, fases o vehículos detenidos. Sin embargo, la optimización aislada de cada intersección no contempla que una acción modifica el flujo recibido por los cruces vecinos. Por este motivo, la literatura evolucionó hacia formulaciones cooperativas que incorporan mecanismos de coordinación espacial, representaciones estructuradas del estado y esquemas de entrenamiento centralizado \cite{marlbook,liang2025marlreview}.
+Los antecedentes se agrupan en tres ejes pertinentes para esta tesina: coordinación y entrenamiento, representación de las observaciones, y tratamiento de la heterogeneidad o la equidad entre intersecciones. Una decisión semafórica modifica el flujo que reciben los cruces vecinos, por lo que varios trabajos incorporan mecanismos de coordinación espacial, representaciones estructuradas del estado o entrenamiento centralizado \cite{marlbook,liang2025marlreview}.
 
 \subsubsection{Coordinación y entrenamiento}
 
-En la consolidación del control semafórico coordinado mediante aprendizaje profundo, varios trabajos abordaron de manera temprana la asignación de crédito y la no estacionariedad en redes viales:
+Varios trabajos abordaron la asignación de crédito y la no estacionariedad en redes viales:
 \begin{itemize}
     \item \textbf{Control actor-crítico con descuento espacial (MA2C):} Chu et al. \cite{Chu2019} propusieron un método actor-crítico multiagente que incorpora información de agentes vecinos y aplica un descuento espacial a los estados y las recompensas. El diseño busca facilitar la cooperación y la estimación del retorno a partir de información local. Los autores evaluaron el método en una red sintética y en una red urbana de Mónaco. Estas comparaciones permiten evaluar la propuesta conjunta, pero no aislar el efecto de cada componente.
+    \Needspace{3\baselineskip}
     \item \textbf{Coordinación basada en presión vehicular (PressLight):} Wei et al. \cite{presslight2019} fundamentaron su función de recompensa en el principio de \textit{Max-Pressure} de la ingeniería de transporte, que en la teoría de control de redes garantiza estabilidad de cola bajo supuestos específicos de un esquema de servicio discreto. PressLight incorpora ese principio mediante una recompensa igual al negativo de la presión de la intersección, calculada a partir de las densidades vehiculares de entrada y salida. Esa incorporación no hereda la garantía formal de estabilidad y coordina de manera implícita las intersecciones adyacentes sin necesidad de comunicación explícita.
     \item \textbf{Atención en grafos para cooperación a nivel de red (CoLight):} Wei et al. \cite{colight2019} introdujeron redes de atención en grafos para permitir que los agentes semafóricos intercambien dinámicamente representaciones de sus estados con cruces vecinos, adaptando la influencia de cada intersección adyacente según las condiciones variables de congestión.
     \item \textbf{Límites de la coordinación cooperativa en redes viales:} Ault y Sharon \cite{Ault2022_MARL_Limitations} examinaron si los métodos cooperativos ofrecen ventajas sobre el aprendizaje independiente en redes de varias intersecciones. Observaron casos en que los métodos independientes superaron a los cooperativos. Ese resultado cuestiona la ventaja de los mecanismos de cooperación evaluados, pero no establece una superioridad general del aprendizaje independiente.
 \end{itemize}
 
-A partir de estas bases fundacionales, diversas investigaciones recientes han explorado mecanismos alternativos de optimización y distribución de cómputo. Wu et al. \cite{wu2022distributed} estudian el control de redes de gran escala mediante agentes distribuidos de aprendizaje por refuerzo profundo y una arquitectura de cómputo distribuido. Proponen dos variantes, Nash-A2C y Nash-A3C, que incorporan un equilibrio de Nash en el aprendizaje por refuerzo y se despliegan en una arquitectura distribuida para simulación y control. En sus experimentos reportan reducciones del tiempo de congestión y de la demora total de red frente a controladores de referencia. Este antecedente es pertinente como referencia de escalabilidad, pero no es equivalente a la formulación de este trabajo, dado que aquí la ejecución también es local por intersección y los métodos centralizados incorporan información conjunta durante el entrenamiento, sin introducir una capa de cómputo fog ni un equilibrio de Nash.
+Wu et al. \cite{wu2022distributed} abordan el costo de cómputo del control en redes de gran escala con agentes distribuidos de aprendizaje por refuerzo profundo. Sus variantes Nash-A2C y Nash-A3C combinan equilibrio de Nash y cómputo distribuido; los autores reportan reducciones del tiempo de congestión y de la demora total frente a controladores de referencia. El enfoque difiere del de esta tesina: aunque la ejecución también es local por intersección, aquí los métodos centralizados usan información conjunta durante el entrenamiento, sin una capa de cómputo \textit{fog} ni un equilibrio de Nash.
 
 Haddad et al. \cite{haddad2022cooperative} proponen una variante cooperativa de \acrshort{acr-dqn} que incorpora los estados, las acciones y las recompensas de los vecinos en la pérdida de cada agente. Los autores informan mejoras en espera media, longitud media de cola y emisiones medias de dióxido de carbono frente a métodos de referencia. El mecanismo difiere del diseño de esta tesina: la recompensa es local para los cuatro algoritmos de la búsqueda, y \acrshort{acr-mappo} y la adaptación de \acrshort{acr-happo} utilizan información conjunta en el crítico durante el entrenamiento.
 
@@ -2186,7 +2182,7 @@ En el tratamiento de agentes heterogéneos, otro enfoque es HAPS-\acrshort{acr-p
 
 \subsubsection{Posicionamiento del presente trabajo}
 
-Del estado del arte revisado en esta sección se puede inferir que el desempeño del control semafórico multiagente depende de tres decisiones relacionadas: el algoritmo utilizado para aprender y coordinar las políticas, la representación de las condiciones de operación y el tratamiento de intersecciones con demandas, geometrías o espacios de acción diferentes. Los enfoques basados en \acrshort{acr-dqn} proporcionan una referencia para el aprendizaje por valor. Los modelos de grafos construyen representaciones latentes de las relaciones espaciales, mientras que las variantes de \acrshort{acr-mappo} incorporan información global durante el entrenamiento. Los esquemas de cooperación adaptable o con múltiples cabezales atienden distintas formas de heterogeneidad. La codificación por carril y la discretización de variables de tránsito también cuentan con antecedentes en control semafórico \cite{genders2018representations}; aquí se emplean para representar la espera acumulada por carril mediante la transformación especificada en la metodología.
+Del estado del arte revisado se puede inferir que el desempeño del control semafórico multiagente depende del algoritmo de coordinación, la representación de las condiciones de operación y el tratamiento de la heterogeneidad entre intersecciones. La codificación por carril y la discretización de variables de tránsito tienen precedentes en control semafórico \cite{genders2018representations}; aquí se aplican a la espera acumulada por carril mediante la transformación descrita en la metodología.
 
 HeteroLight aborda la heterogeneidad mediante una arquitectura de parámetros compartidos con módulos que extraen características generales y específicas de cada intersección \cite{heterolight2024}, mientras que MATLight se apoya en un marco de aprendizaje especular para agentes heterogéneos (\textit{heterogeneous-agent mirror learning}) y emplea un Transformer para procesar secuencias de estados \cite{matlight2024}. Son mecanismos distintos de la adaptación \acrshort{acr-happo} implementada aquí: no se los presenta como equivalentes ni como evidencia de que \acrshort{acr-happo} sea superior. En los trabajos revisados en esta sección no se identificó una evaluación conjunta de \acrshort{acr-idqn}, \acrshort{acr-ippo}, \acrshort{acr-mappo} y \acrshort{acr-happo} bajo una misma formulación de tránsito semafórico.
 
@@ -2196,4 +2192,4 @@ Su efecto se examina como parte del sistema completo, sin un experimento que com
 
 El diseño experimental contempla la búsqueda de configuraciones para \acrshort{acr-idqn}, \acrshort{acr-ippo}, \acrshort{acr-mappo} y \acrshort{acr-happo} sobre una misma representación local de observación. En \acrshort{acr-mappo} se utiliza un crítico centralizado compartido de múltiples salidas, condicionado por la concatenación de observaciones locales, con valores y ventajas calculados por agente. En \acrshort{acr-happo}, las ventajas individuales estimadas mediante \acrshort{acr-gae} se reponderan en las actualizaciones secuenciales de los actores; esta adaptación no aplica directamente el lema original de descomposición de ventajas.
 
-Dado que la comparación se basa en procedimientos completos, no es posible aislar el efecto directo de un solo elemento, como la actualización secuencial o el crítico centralizado. Determinar dicho impacto requeriría una retirada de componentes, evaluando el sistema sin esa pieza específica mientras los demás factores permanecen constantes. De este modo, la solución puede contrastarse con los antecedentes recientes en términos de representación, paradigma de entrenamiento y capacidad para tratar agentes heterogéneos. El Capítulo \ref{capitulo:metodologia} describe cómo se concreta esta propuesta en el diseño experimental.
+La comparación entre procedimientos completos no aísla el efecto de la actualización secuencial ni el del crítico centralizado. Para aislarlo habría que retirar un componente sin cambiar los demás. El Capítulo \ref{capitulo:metodologia} describe el diseño experimental.

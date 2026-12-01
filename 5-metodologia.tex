@@ -2,7 +2,7 @@
 \chapter{Metodología}
 \label{capitulo:metodologia}
 
-Este capítulo describe cómo se entrenan y evalúan políticas de control semafórico en redes viales simuladas. El diseño utiliza cuatro escenarios: el corredor $3\times1$, la cuadrícula $3\times3$, la red heterogénea $4\times4\_H$ y el centro de Mendoza. El diseño prevé la búsqueda de hiperparámetros en las tres redes sintéticas para \acrshort{acr-mappo}, una adaptación de \acrshort{acr-happo} y los métodos independientes \acrshort{acr-ippo} e \acrshort{acr-idqn}. El protocolo principal utiliza una recompensa local basada en la variación de la espera atribuida a cada intersección. La evaluación considera la espera vehicular, la atención a la demanda y la distribución de las demoras entre intersecciones. En Mendoza se comprueba el funcionamiento del escenario con programas semafóricos fijos, sin evaluar políticas aprendidas.
+Este capítulo define el entrenamiento y la evaluación de políticas de control semafórico en redes viales simuladas. El diseño abarca cuatro escenarios: el corredor $3\times1$, la cuadrícula $3\times3$, la red heterogénea $4\times4\_H$ y el centro de Mendoza. En las tres redes sintéticas, contempla la búsqueda de hiperparámetros para \acrshort{acr-mappo}, una adaptación de \acrshort{acr-happo} y los métodos independientes \acrshort{acr-ippo} e \acrshort{acr-idqn}. El protocolo principal usa una recompensa local basada en la variación de la espera atribuida a cada intersección; las métricas consideran la espera vehicular, la atención a la demanda y la distribución de las demoras entre intersecciones. Mendoza cumple otra función: se comprueba el escenario con programas semafóricos fijos, sin evaluar políticas aprendidas.
 
 La Figura \ref{fig:flujo_metodologico_general} resume el recorrido en cuatro pasos: preparar los escenarios, buscar configuraciones, entrenar cada configuración y medir su desempeño. La búsqueda no entrega una configuración ya validada. Cada propuesta se entrena con el presupuesto asignado y después se mide con la función objetivo definida en este capítulo.
 
@@ -131,14 +131,14 @@ $4\times4\_H$: C4 y D1 & $V_1=41,\; A_1=4,\; V_2=40,\; A_2=4,$\newline $R=1\text
 \end{tabularx}
 \end{table}
 
-Durante el control aprendido, los cambios de fase siguen la regla temporal descrita en el apartado «Acciones permitidas y cambios de fase» de la Sección \ref{subsec:acciones_masking}. La tabla documenta la referencia fija para futuras comparaciones. Para realizar ese contraste, el programa fijo y la política aprendida deben partir del mismo estado vehicular al inicio del control.
+La tabla documenta la referencia fija para futuras comparaciones. Para realizar ese contraste, el programa fijo y la política aprendida deben partir del mismo estado vehicular al inicio del control.
 
 \FloatBarrier
 
 \subsection{Red vial del centro de Mendoza}
 \label{subsec:escenario_mendoza}
 
-El escenario del centro de Mendoza representa una red urbana de geometría irregular. La configuración \texttt{mendoza\_220k\_balance} utiliza una demanda sintética nominal de 220.000 viajes diarios, distribuida entre 37 zonas \acrshort{acr-taz}, y 74 controladores semafóricos fijos. Esta versión modifica la red y la demanda respecto de una variante histórica previa documentada en el Apéndice \ref{apendice:arquitectura_software}.
+El escenario \texttt{mendoza\_220k\_balance} representa una red urbana irregular con 74 controladores semafóricos fijos. La demanda sintética nominal de 220.000 viajes diarios se distribuye entre 37 zonas \acrshort{acr-taz}. La red y la demanda difieren de la variante histórica que se documenta en el Apéndice \ref{apendice:arquitectura_software}.
 
 \subsubsection{Área de estudio y datos disponibles}
 \label{subsubsec:mendoza_dominio_datos}
@@ -485,7 +485,7 @@ La especificación v3 preparada para \acrshort{acr-happo} e \acrshort{acr-idqn} 
 \section{Evaluación y análisis del desempeño}
 \label{sec:evaluacion_modelos}
 
-A continuación se definen las métricas globales y locales de desempeño. Luego se describe el balance de vehículos usado para verificar el escenario de Mendoza con programas fijos.
+La evaluación de las políticas en las redes sintéticas usa métricas globales y locales de desempeño. Para Mendoza, se describe el balance de vehículos usado en la comprobación del escenario con programas fijos.
 
 \Needspace{9\baselineskip}
 \subsection{Métricas de desempeño y vehículos evaluados}
@@ -588,7 +588,9 @@ El puntaje de un ensayo orienta la búsqueda: caracteriza el punto de control fi
 
 La búsqueda fija el mismo presupuesto de pasos para algoritmos que utilizan los datos de manera distinta: la familia \acrshort{acr-ppo} trabaja \textit{on-policy}, mientras que \acrshort{acr-idqn} reutiliza experiencias del \textit{replay buffer} y opera \textit{off-policy}. La comparación debe leerse teniendo en cuenta esa diferencia, el espacio de hiperparámetros explorado y las condiciones de tránsito definidas en este capítulo.
 
-Tres aspectos de diseño acotan además la interpretación de los resultados sintéticos. En la red $3\times1$, las capas ocultas más anchas ($2\times256$ en \acrshort{acr-ippo} y \acrshort{acr-mappo} frente a $2\times128$ en \acrshort{acr-happo} e \acrshort{acr-idqn}) impiden atribuir diferencias únicamente al algoritmo, aunque no invalidan comparar procedimientos completos según la configuración fijada. Asimismo, en las versiones cotejadas de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el entorno trata el horizonte de 3.600\,s como cierre terminal (\texttt{terminated=True}), lo que corresponde a una tarea de horizonte finito. En términos conceptuales, cuando el tiempo restante forma parte de la tarea pero se omite de la observación $o_{i,t}$, esta no distingue situaciones iguales en lo demás con distinto tiempo disponible y los agentes enfrentan observabilidad parcial cerca del límite temporal \cite{pardo2018timelimits}. Por último, la desigualdad espacial se interpreta entre algoritmos sobre una misma red ($n$ fijo) y no entre redes con distinto número de agentes.
+En la red $3\times1$, \acrshort{acr-ippo} y \acrshort{acr-mappo} usan capas ocultas más anchas ($2\times256$ frente a $2\times128$ en \acrshort{acr-happo} e \acrshort{acr-idqn}). La comparación entre procedimientos completos sigue siendo posible, pero no aísla el efecto del algoritmo. Para comparar la desigualdad espacial entre algoritmos se usa una misma red ($n$ fijo), no redes con distinto número de agentes.
+
+En las versiones cotejadas de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el entorno trata el horizonte de 3.600\,s como cierre terminal (\texttt{terminated=True}), lo que corresponde a una tarea de horizonte finito. Cuando el tiempo restante forma parte de la tarea pero se omite de la observación $o_{i,t}$, esta no distingue situaciones iguales en lo demás con distinto tiempo disponible; por ello, los agentes enfrentan observabilidad parcial cerca del límite temporal \cite{pardo2018timelimits}.
 
 \begingroup
 \clubpenalty=10000
@@ -596,6 +598,4 @@ En el escenario de Mendoza, la construcción de la demanda redistribuyó solicit
 \par
 \endgroup
 
-En Mendoza, completar el horizonte sin teletransportes y superar el umbral de completitud no garantiza que haya ingresado toda la demanda. Por eso, los vehículos que aún esperan ingresar deben informarse junto con los viajes completados. La estabilidad de las colas y el desempeño en períodos más extensos quedan fuera de estos horizontes.
-
-La evaluación urbana se limita a programas semafóricos fijos. El entrenamiento y la evaluación de políticas aprendidas en Mendoza requieren adaptar y verificar el procedimiento con los datos de esa red.
+La comprobación urbana se limita a programas semafóricos fijos. Completar el horizonte sin teletransportes y superar el umbral de completitud no garantiza que haya ingresado toda la demanda: los vehículos pendientes de ingreso deben informarse junto con los viajes completados. Estos horizontes tampoco permiten establecer la estabilidad de las colas ni el desempeño en períodos más extensos. Entrenar y evaluar políticas aprendidas en Mendoza requiere adaptar y verificar el procedimiento con los datos de esa red.
