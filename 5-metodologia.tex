@@ -193,11 +193,11 @@ En ambas ventanas, el paso de simulación es de un segundo. El umbral de teletra
 \setstretch{1}
 \begin{tikzpicture}[
     met/base,
-    cfg/head/.style={font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries,text=black!90,align=center},
-    cfg/in/.style={met/box,minimum width=5.4cm,inner xsep=5pt,inner ysep=4pt,font=\sffamily\fontsize{9}{11}\selectfont},
-    cfg/sub/.style={met/box,minimum width=5.05cm,inner xsep=5pt,inner ysep=4pt,font=\sffamily\fontsize{9}{11}\selectfont},
-    cfg/cfg/.style={met/box,fill=catMelocoton!32,draw=catMelocoton!70!black,minimum width=3.1cm,inner xsep=5pt,inner ysep=5pt,font=\sffamily\fontsize{9}{11}\selectfont},
-    cfg/sim/.style={met/box,fill=catVerdeMenta!26,draw=catVerdeMenta!65!black,minimum width=2.7cm,minimum height=2.1cm,inner xsep=5pt,inner ysep=6pt,font=\sffamily\fontsize{9.5}{11}\selectfont},
+    cfg/head/.style={font=\sffamily\fontsize{10}{12}\selectfont\bfseries,text=black!90,align=center},
+    cfg/in/.style={met/box,minimum width=5.4cm,inner xsep=5pt,inner ysep=4pt,font=\sffamily\fontsize{9.5}{11.5}\selectfont},
+    cfg/sub/.style={met/box,minimum width=5.05cm,inner xsep=5pt,inner ysep=4pt,font=\sffamily\fontsize{9.5}{11.5}\selectfont},
+    cfg/cfg/.style={met/box,fill=catMelocoton!32,draw=catMelocoton!70!black,minimum width=3.1cm,inner xsep=5pt,inner ysep=5pt,font=\sffamily\fontsize{9.5}{11.5}\selectfont},
+    cfg/sim/.style={met/box,fill=catVerdeMenta!26,draw=catVerdeMenta!65!black,minimum width=2.7cm,minimum height=2.1cm,inner xsep=5pt,inner ysep=6pt,font=\sffamily\fontsize{9.5}{11.5}\selectfont},
     cfg/ref/.style={draw=black!75,densely dashed,line width=.8pt},
     cfg/refarrow/.style={-{Stealth[length=2mm]},cfg/ref},
     cfg/note/.style={font=\sffamily\fontsize{8.5}{10}\selectfont,text=black!75,align=center}
@@ -208,7 +208,7 @@ En ambas ventanas, el paso de simulación es de un segundo. El umbral de teletra
 \node[cfg/in, below=0.22cm of hdrLeft] (net) {\texttt{.net.xml} (\texttt{net-file})\\Red vial, geometría y conexiones};
 \node[cfg/in, below=0.22cm of net] (rou) {\texttt{.rou.xml} (\texttt{route-files})\\Demanda y rutas vehiculares};
 
-\node[font=\sffamily\fontsize{9}{10.5}\selectfont,text=black!85, below=0.40cm of rou] (addhdr) {\texttt{additional-files}};
+\node[font=\sffamily\fontsize{8.5}{10}\selectfont,text=black!85, below=0.40cm of rou] (addhdr) {\texttt{additional-files}};
 \node[cfg/sub, below=0.14cm of addhdr] (taz) {\texttt{.taz.xml}\\Zonas \acrshort{acr-taz} y tramos};
 \node[cfg/sub, below=0.20cm of taz] (addpoly) {\texttt{.add.xml} (polígonos)\\Visualización urbana};
 \node[cfg/sub, below=0.20cm of addpoly] (addtls) {\texttt{.add.xml}\\Programas semafóricos};

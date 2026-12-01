@@ -24,102 +24,106 @@ Antes de formular el problema de control, es necesario distinguir algunos térmi
     \item \textbf{Fase (\textit{phase}), ciclo (\textit{cycle}) e intervalo (\textit{interval}):} una fase es una configuración de señales que habilita simultáneamente un conjunto de movimientos compatibles \cite{ite_handbook}. El ciclo corresponde a la secuencia completa de fases necesaria para atender los movimientos de la intersección. Un intervalo es el período durante el cual las indicaciones semafóricas permanecen constantes \cite{calymayor}.
 \end{itemize}
 
-La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en una intersección de cuatro accesos con dos carriles por sentido. Los números 1 a 8 identifican los ocho carriles de entrada, comenzando por el carril interior del acceso norte y siguiendo en sentido antihorario alrededor de la intersección. Las flechas, sin numerar, muestran los movimientos que se ejecutan desde cada carril. La numeración solo señala el punto de entrada y no implica que los movimientos se habiliten simultáneamente. Tampoco representa la configuración de una red experimental ni una asignación obligatoria de \glspl{fase} para el caso de estudio. La Figura reúne en un mismo esquema los doce movimientos de la intersección, de modo que se aprecian tanto los cruces entre trayectorias como la relación entre cada movimiento y el carril del que parte. Las trayectorias peatonales de cada acceso se muestran sin numerar. El color sirve solo para diferenciar trayectorias que comparten carril o se cruzan; no indica prioridad de paso ni separación de niveles. Cada flecha ocupa el carril que le corresponde en la circulación por la derecha. En este trabajo, la Figura se utiliza para separar la noción geométrica de movimiento de la regla semafórica que habilita un conjunto de movimientos compatibles. Por ejemplo, dos movimientos que no comparten un punto de conflicto pueden incluirse en una misma fase, mientras que los que sí lo comparten deben atenderse en fases compatibles o sucesivas.
+La Figura \ref{fig:movimientos_fases_interseccion} ilustra estos conceptos en una intersección de cuatro accesos con dos carriles por sentido. Los números 1 a 8 identifican los ocho carriles de entrada, comenzando por el carril interior del acceso norte y siguiendo en sentido antihorario alrededor de la intersección. Las flechas, sin numerar, muestran los movimientos que se ejecutan desde cada carril. La numeración solo señala el punto de entrada y no implica que los movimientos se habiliten simultáneamente. Tampoco representa la configuración de una red experimental ni una asignación obligatoria de \glspl{fase} para el caso de estudio. La Figura reúne en un mismo esquema los doce movimientos de la intersección, de modo que se aprecian tanto los cruces entre trayectorias como la relación entre cada movimiento y el carril del que parte. Las sendas peatonales de cada acceso se muestran sin numerar. El color sirve solo para diferenciar trayectorias que comparten carril o se cruzan; no indica prioridad de paso ni separación de niveles. Cada flecha ocupa el carril que le corresponde en la circulación por la derecha. En este trabajo, la Figura se utiliza para separar la noción geométrica de movimiento de la regla semafórica que habilita un conjunto de movimientos compatibles. Por ejemplo, dos movimientos que no comparten un punto de conflicto pueden incluirse en una misma fase, mientras que los que sí lo comparten deben atenderse en fases compatibles o sucesivas.
 
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
     \centering
-    {\colorlet{violetaDer}{seqNivelCinco!90!black}%
-     \colorlet{naranjaDer}{seqNivelDos!80!black}%
-     \colorlet{azulDer}{catAzulCielo!55!black}%
+    {\colorlet{violetaDer}{seqNivelCinco!88!black}%
+     \colorlet{naranjaDer}{seqNivelDos!78!black}%
+     \colorlet{azulDer}{colVehiculo!90!black}%
     % Panel único: los ocho carriles de entrada numerados 1-8 en sentido
     % antihorario desde el norte; las flechas, sin rótulos, muestran los movimientos.
     \begin{tikzpicture}[
-            x=1.45cm, y=1.45cm, >=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont,
-            calzada/.style={fill=black!8, draw=none},
-            calzadaCruce/.style={fill=black!13, draw=none},
-            borde/.style={draw=black!50, line width=1.2pt},
-            eje/.style={draw=black!45, line width=1.4pt},
-            division/.style={draw=black!30, line width=1.05pt, dash pattern=on 6pt off 4.5pt},
-            mov/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=azulDer},
-            movA/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=violetaDer},
-            movB/.style={-{Stealth[length=13pt,width=9.5pt]}, line width=3.0pt, line cap=round, line join=round, draw=naranjaDer},
-            num/.style={circle, fill=white, draw=black!45, line width=0.8pt, inner sep=0pt, minimum size=26pt, font=\sffamily\fontsize{10.5}{12}\selectfont\bfseries, text=black},
-            peaton/.style={{Stealth[length=11pt,width=8pt]}-{Stealth[length=11pt,width=8pt]}, draw=black!45, line width=1.6pt, dash pattern=on 8pt off 5.5pt, line cap=round},
+            x=1.00cm, y=1.00cm, >=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont,
+            calzada/.style={fill=black!10, draw=none},
+            vereda/.style={draw=black!5, line width=3.8pt, line cap=butt},
+            borde/.style={draw=black!48, line width=0.85pt, line cap=round},
+            calzadaCruce/.style={fill=black!14, draw=black!30, line width=0.65pt, rounded corners=4pt},
+            eje/.style={draw=black!42, line width=0.95pt},
+            division/.style={draw=black!32, line width=0.7pt, dash pattern=on 4pt off 3.2pt},
+            senda/.style={draw=white!88, line width=2.0pt, line cap=butt},
+            mov/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=azulDer},
+            movA/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=violetaDer},
+            movB/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=naranjaDer},
+            num/.style={circle, fill=white, draw=black!52, line width=0.75pt, inner sep=0pt, minimum size=18pt, font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, text=black!88},
         ]
-            % Calzada de los accesos y plano diferenciado del interior del cruce
-            \fill[calzada] (-2.30,-4.55) rectangle (2.30,4.55);
-            \fill[calzada] (-4.55,-2.30) rectangle (4.55,2.30);
-            \fill[calzadaCruce] (-2.30,-2.30) rectangle (2.30,2.30);
-            % Bordes de calzada interrumpidos en el cruce, con esquinas curvas
-            \draw[borde] (-2.30,-4.55) -- (-2.30,-2.86);
-            \draw[borde] (-2.30, 2.86) -- (-2.30, 4.55);
-            \draw[borde] ( 2.30,-4.55) -- ( 2.30,-2.86);
-            \draw[borde] ( 2.30, 2.86) -- ( 2.30, 4.55);
-            \draw[borde] (-4.55,-2.30) -- (-2.86,-2.30);
-            \draw[borde] (-2.86, 2.30) -- (-4.55, 2.30);
-            \draw[borde] ( 2.86,-2.30) -- (4.55,-2.30);
-            \draw[borde] ( 2.86, 2.30) -- (4.55, 2.30);
-            \draw[borde] (-2.30,-2.86) .. controls (-2.30,-2.46) and (-2.46,-2.30) .. (-2.86,-2.30);
-            \draw[borde] (-2.30, 2.86) .. controls (-2.30, 2.46) and (-2.46, 2.30) .. (-2.86, 2.30);
-            \draw[borde] ( 2.30,-2.86) .. controls ( 2.30,-2.46) and ( 2.46,-2.30) .. ( 2.86,-2.30);
-            \draw[borde] ( 2.30, 2.86) .. controls ( 2.30, 2.46) and ( 2.46, 2.30) .. ( 2.86, 2.30);
+            % Calzada de los accesos y cuadrantes curvos en las cuatro esquinas
+            \fill[calzada] (-2.30,-4.35) rectangle (2.30,4.35);
+            \fill[calzada] (-4.35,-2.30) rectangle (4.35,2.30);
+            \fill[calzada] (-2.86, 2.30) .. controls (-2.46, 2.30) and (-2.30, 2.46) .. (-2.30, 2.86) -- (-2.30, 2.30) -- cycle;
+            \fill[calzada] ( 2.86, 2.30) .. controls ( 2.46, 2.30) and ( 2.30, 2.46) .. ( 2.30, 2.86) -- ( 2.30, 2.30) -- cycle;
+            \fill[calzada] (-2.86,-2.30) .. controls (-2.46,-2.30) and (-2.30,-2.46) .. (-2.30,-2.86) -- (-2.30,-2.30) -- cycle;
+            \fill[calzada] ( 2.86,-2.30) .. controls ( 2.46,-2.30) and ( 2.30,-2.46) .. ( 2.30,-2.86) -- ( 2.30,-2.30) -- cycle;
+
+            % Veredas sutiles y cordones abiertos con esquinas redondeadas
+            \foreach \estilo in {vereda, borde}{
+                \draw[\estilo] (-2.30, 4.35) -- (-2.30, 2.86) .. controls (-2.30, 2.46) and (-2.46, 2.30) .. (-2.86, 2.30) -- (-4.35, 2.30);
+                \draw[\estilo] ( 2.30, 4.35) -- ( 2.30, 2.86) .. controls ( 2.30, 2.46) and ( 2.46, 2.30) .. ( 2.86, 2.30) -- ( 4.35, 2.30);
+                \draw[\estilo] (-2.30,-4.35) -- (-2.30,-2.86) .. controls (-2.30,-2.46) and (-2.46,-2.30) .. (-2.86,-2.30) -- (-4.35,-2.30);
+                \draw[\estilo] ( 2.30,-4.35) -- ( 2.30,-2.86) .. controls ( 2.30,-2.46) and ( 2.46,-2.30) .. ( 2.86,-2.30) -- ( 4.35,-2.30);
+            }
+
+            % Plano diferenciado del interior del cruce
+            \filldraw[calzadaCruce] (-2.22,-2.22) rectangle (2.22,2.22);
+
             % Eje y divisiones de carril, solo sobre los accesos
-            \draw[eje] (0,-4.55) -- (0,-2.30);
-            \draw[eje] (0, 2.30) -- (0, 4.55);
-            \draw[eje] (-4.55,0) -- (-2.30,0);
-            \draw[eje] ( 2.30,0) -- ( 4.55,0);
+            \draw[eje] (0,-4.35) -- (0,-2.30);
+            \draw[eje] (0, 2.30) -- (0, 4.35);
+            \draw[eje] (-4.35,0) -- (-2.30,0);
+            \draw[eje] ( 2.30,0) -- ( 4.35,0);
             \foreach \x in {-1.15,1.15}{
-                \draw[division] (\x,-4.55) -- (\x,-2.30);
-                \draw[division] (\x, 2.30) -- (\x, 4.55);
+                \draw[division] (\x,-4.35) -- (\x,-2.30);
+                \draw[division] (\x, 2.30) -- (\x, 4.35);
             }
             \foreach \y in {-1.15,1.15}{
-                \draw[division] (-4.55,\y) -- (-2.30,\y);
-                \draw[division] ( 2.30,\y) -- ( 4.55,\y);
+                \draw[division] (-4.35,\y) -- (-2.30,\y);
+                \draw[division] ( 2.30,\y) -- ( 4.35,\y);
             }
-            % Trayectorias peatonales sin numerar
-            \draw[peaton] (-2.30, 2.575) -- ( 2.30, 2.575);
-            \draw[peaton] (-2.30,-2.575) -- ( 2.30,-2.575);
-            \draw[peaton] (-2.575,-2.30) -- (-2.575, 2.30);
-            \draw[peaton] ( 2.575,-2.30) -- ( 2.575, 2.30);
-            % Movimientos directos: carril exterior, de acceso a salida opuesta
-            \draw[mov] (-1.725, 3.75) -- (-1.725,-3.75);          % directo norte -> sur
-            \draw[mov] ( 1.725,-3.75) -- ( 1.725, 3.75);          % directo sur -> norte
-            \draw[mov] ( 3.75, 1.725) -- (-3.75, 1.725);          % directo este -> oeste
-            \draw[mov] (-3.75,-1.725) -- ( 3.75,-1.725);          % directo oeste -> este
-            % Giros a la izquierda: recta de aproximación, arco circular de radio 1.4
-            % con tangencias exactas en ambos extremos y recta de salida; misma
-            % plantilla rotada 4 veces (planos ±3.75 de entrada y de salida).
-            \draw[movA] (-3.75,-0.575) -- (-0.825,-0.575) arc[start angle=-90, end angle=0, radius=1.4] -- ( 0.575, 3.75);    % gi izquierda oeste -> norte
-            \draw[movB] (-0.575, 3.75) -- (-0.575, 0.825) arc[start angle=180, end angle=270, radius=1.4] -- ( 3.75,-0.575);  % gi izquierda norte -> este
-            \draw[movB] ( 0.575,-3.75) -- ( 0.575,-0.825) arc[start angle=0, end angle=90, radius=1.4] -- (-3.75, 0.575);     % gi izquierda sur -> oeste
-            \draw[movA] ( 3.75, 0.575) -- ( 0.825, 0.575) arc[start angle=90, end angle=180, radius=1.4] -- (-0.575,-3.75);   % gi izquierda este -> sur
-            % Giros a la derecha: comparten origen y destino con las rectas del brazo
-            % (planos ±3.75); arco tangente continuo y color completo distinto al azul.
-            \draw[movB] (-1.725, 3.75) -- (-1.725, 2.125) arc[start angle=0, end angle=-90, radius=0.4] -- (-3.75, 1.725);   % gi derecha norte -> oeste
-            \draw[movB] ( 3.75, 1.725) -- ( 2.125, 1.725) arc[start angle=-90, end angle=-180, radius=0.4] -- ( 1.725, 3.75); % gi derecha este -> norte
-            \draw[movB] ( 1.725,-3.75) -- ( 1.725,-2.125) arc[start angle=180, end angle=90, radius=0.4] -- ( 3.75,-1.725);   % gi derecha sur -> este
-            \draw[movB] (-3.75,-1.725) -- (-2.125,-1.725) arc[start angle=90, end angle=0, radius=0.4] -- (-1.725,-3.75);     % gi derecha oeste -> sur
-            % Carriles de entrada numerados 1-8 en sentido antihorario
-            % Carriles de entrada: 1-2 norte, 3-4 oeste, 5-6 sur, 7-8 este
-            \node[num] at (-0.575, 3.30) {1};
-            \node[num] at (-1.725, 3.30) {2};
-            \node[num] at (-3.30,-0.575) {3};
-            \node[num] at (-3.30,-1.725) {4};
-            \node[num] at ( 0.575,-3.30) {5};
-            \node[num] at ( 1.725,-3.30) {6};
-            \node[num] at ( 3.30, 0.575) {7};
-            \node[num] at ( 3.30, 1.725) {8};
+
+            % Sendas peatonales discretas sin flechas sobre ellas
+            \foreach \t in {-1.92,-1.38,-0.84,-0.30,0.30,0.84,1.38,1.92}{
+                \draw[senda] (\t, 2.38) -- (\t, 2.77);
+                \draw[senda] (\t,-2.38) -- (\t,-2.77);
+                \draw[senda] (-2.38,\t) -- (-2.77,\t);
+                \draw[senda] ( 2.38,\t) -- ( 2.77,\t);
+            }
+
+            % Movimientos directos: carril exterior, de entrada a salida opuesta
+            \draw[mov] (-1.725, 3.42) -- (-1.725,-4.05);          % directo norte -> sur
+            \draw[mov] ( 1.725,-3.42) -- ( 1.725, 4.05);          % directo sur -> norte
+            \draw[mov] ( 3.42, 1.725) -- (-4.05, 1.725);          % directo este -> oeste
+            \draw[mov] (-3.42,-1.725) -- ( 4.05,-1.725);          % directo oeste -> este
+
+            % Giros a la izquierda realistas (radio 2.65): pares opuestos compatibles
+            % giran por delante sin cruzarse; perpendiculares se cruzan en rombo central.
+            \draw[movA] (-3.42,-0.575) -- (-2.075,-0.575) arc[start angle=-90, end angle=0, radius=2.65] -- ( 0.575, 4.05);    % giro izquierda oeste -> norte
+            \draw[movB] (-0.575, 3.42) -- (-0.575, 2.075) arc[start angle=180, end angle=270, radius=2.65] -- ( 4.05,-0.575);  % giro izquierda norte -> este
+            \draw[movB] ( 0.575,-3.42) -- ( 0.575,-2.075) arc[start angle=0, end angle=90, radius=2.65] -- (-4.05, 0.575);     % giro izquierda sur -> oeste
+            \draw[movA] ( 3.42, 0.575) -- ( 2.075, 0.575) arc[start angle=90, end angle=180, radius=2.65] -- (-0.575,-4.05);   % giro izquierda este -> sur
+
+            % Giros a la derecha concéntricos con el cordón curvo (radio 1.135)
+            \draw[movB] (-1.725, 2.86) arc[start angle=0, end angle=-90, radius=1.135] -- (-3.45, 1.725);   % giro derecha norte -> oeste
+            \draw[movB] ( 2.86, 1.725) arc[start angle=-90, end angle=-180, radius=1.135] -- ( 1.725, 3.45); % giro derecha este -> norte
+            \draw[movB] ( 1.725,-2.86) arc[start angle=180, end angle=90, radius=1.135] -- ( 3.45,-1.725);   % giro derecha sur -> este
+            \draw[movB] (-2.86,-1.725) arc[start angle=90, end angle=0, radius=1.135] -- (-1.725,-3.45);     % giro derecha oeste -> sur
+
+            % Carriles de entrada numerados 1-8 en sentido antihorario (con sombra sutil)
+            \foreach \nx/\ny/\nl in {-0.575/3.42/1, -1.725/3.42/2, -3.42/-0.575/3, -3.42/-1.725/4, 0.575/-3.42/5, 1.725/-3.42/6, 3.42/0.575/7, 3.42/1.725/8}{
+                \fill[black!14] ({\nx+0.025},{\ny-0.025}) circle (9pt);
+                \node[num] at (\nx,\ny) {\nl};
+            }
+
             % Orientación
-            \draw[-{Stealth[length=8pt,width=6pt]}, black!38, line width=1.0pt] (4.85,3.85) -- (4.85,4.55);
-            \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, black!45] at (4.85,3.60) {N};
+            \draw[-{Stealth[length=6.5pt,width=4.8pt]}, black!48, line width=0.85pt] (4.65,3.65) -- (4.65,4.35);
+            \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, black!55] at (4.65,3.35) {N};
         \end{tikzpicture}}
-    \caption[Movimientos vehiculares y trayectorias peatonales sobre los carriles numerados de una intersección de cuatro accesos]{Movimientos vehiculares y trayectorias peatonales en una intersección de cuatro accesos con circulación por la derecha. La numeración de los carriles de entrada comienza en el carril interior del acceso norte y avanza en sentido antihorario.}
+    \caption[Movimientos vehiculares y sendas peatonales sobre los carriles numerados de una intersección de cuatro accesos]{Movimientos vehiculares y sendas peatonales en una intersección de cuatro accesos con circulación por la derecha. La numeración de los carriles de entrada comienza en el carril interior del acceso norte y avanza en sentido antihorario.}
     \label{fig:movimientos_fases_interseccion}
 \end{figure}
 
 La Figura \ref{fig:conflictos_interseccion} presenta tres formas esquemáticas de relación entre trayectorias. Hay \textit{cruce} cuando dos trayectorias se intersectan en un punto; \textit{convergencia} cuando trayectorias distintas se unen en una misma corriente; y \textit{divergencia} cuando una corriente se separa en trayectorias diferentes. Los puntos coloreados, identificados en la leyenda de la Figura \ref{fig:conflictos_interseccion}, marcan el lugar de interacción que se analiza en cada caso. Cada relación puede originar un punto de conflicto según la geometría y la simultaneidad de los movimientos: por eso, la incompatibilidad no depende solo de que las líneas se relacionen, sino de que su operación conjunta comprometa la seguridad. En el modelo semafórico, estos casos se utilizan para determinar qué movimientos pueden habilitarse en una misma \gls{fase} y cuáles deben retenerse. La Figura muestra relaciones geométricas, no una programación temporal concreta.
 
-\begin{figure}[htp]
+\begin{figure}[!htb]
     \centering
     \begin{tikzpicture}[>=Stealth, thick, font=\sffamily\fontsize{9.5}{11.5}\selectfont, scale=0.9]
         % Cruce
@@ -202,52 +206,60 @@ La Figura \ref{fig:variables_microscopicas} complementa estas definiciones con l
 
 \begin{figure}[!htbp]
     \centering
-    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont, x=0.82cm, y=0.82cm,
-        guiaEsp/.style={densely dashed, draw=colSeparacionEsp!85!black, line width=0.75pt},
-        guiaTmp/.style={densely dashed, draw=colSeparacionTmp!85!black, line width=0.75pt},
-        cotaEsp/.style={<->, draw=colSeparacionEsp!85!black, line width=1.05pt},
-        cotaTmp/.style={<->, draw=colSeparacionTmp!85!black, line width=1.05pt},
-        rotulo/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt}]
-        % Eje de la calle
-        \fill[black!4] (0.5,-0.08) rectangle (12.5,1.48);
-        \draw[black!55, line width=0.8pt] (0.5,0) -- (12.5,0);
+    \colorlet{colTmp}{colSeparacionTmp!80!black}%
+    \colorlet{colEsp}{colSeparacionEsp!85!black}%
+    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont, x=0.84cm, y=0.84cm,
+        guiaEsp/.style={densely dashed, draw=colEsp!80, line width=0.65pt},
+        guiaTmp/.style={densely dashed, draw=colTmp!80, line width=0.65pt},
+        cotaEsp/.style={<->, draw=colEsp, line width=1.05pt},
+        cotaTmp/.style={<->, draw=colTmp, line width=1.05pt},
+        rotulo/.style={font=\sffamily\fontsize{8.5}{10}\selectfont, inner sep=1pt},
+        carSide/.pic={
+            \fill[black!18, rounded corners=1.2pt] (0.04,0.01) rectangle (1.96,0.14);
+            \path[draw=colVehiculo!95!black, fill=catAzulCielo!80!white, line width=0.85pt, rounded corners=2pt]
+                (0.00,0.19) -- (0.02,0.72) -- (0.24,0.82) -- (0.56,1.18) -- (1.42,1.18) --
+                (1.76,0.82) -- (1.98,0.74) -- (2.00,0.19) -- cycle;
+            \fill[catAzulCielo!55!white, rounded corners=1pt] (0.59,1.08) rectangle (1.39,1.15);
+            \fill[black!68] (0.34,0.82) -- (0.58,1.10) -- (0.94,1.10) -- (0.94,0.82) -- cycle;
+            \fill[black!68] (1.03,0.82) -- (1.03,1.10) -- (1.38,1.10) -- (1.68,0.82) -- cycle;
+            \fill[seqNivelUno!85!white] (1.92,0.48) rectangle (1.995,0.66);
+            \fill[colConflicto] (0.005,0.46) rectangle (0.075,0.65);
+            \foreach \wx in {0.44,1.58}{
+                \filldraw[fill=black!82, draw=black!92, line width=0.5pt] (\wx,0.19) circle (0.175);
+                \fill[white!88] (\wx,0.19) circle (0.085);
+                \fill[black!45] (\wx,0.19) circle (0.032);
+            }
+        }]
+        % Calzada horizontal coherente con el estilo editorial de la tesina
+        \draw[black!5, line width=3.5pt, line cap=butt] (0.6,-0.18) -- (12.2,-0.18);
+        \fill[black!10] (0.6,-0.18) rectangle (12.2,0.00);
+        \draw[black!48, line width=0.95pt] (0.6,0.00) -- (12.2,0.00);
 
-        % Vehículo 1 (Atrás)
-        \foreach \x in {2,8}{
-            \path[draw=colVehiculo!90!black, fill=colVehiculo!72, line width=1pt, rounded corners=2pt]
-                (\x,0.18) -- (\x+0.20,0.83) -- (\x+0.58,1.18) -- (\x+1.48,1.18) --
-                (\x+1.86,0.83) -- (\x+2.00,0.76) -- (\x+2.00,0.18) -- cycle;
-            \path[fill=white!88, draw=colVehiculo!75!black, line width=0.6pt]
-                (\x+0.64,0.84) -- (\x+0.82,1.08) -- (\x+1.18,1.08) -- (\x+1.18,0.84) -- cycle;
-            \path[fill=white!88, draw=colVehiculo!75!black, line width=0.6pt]
-                (\x+1.27,0.84) -- (\x+1.27,1.08) -- (\x+1.43,1.08) -- (\x+1.67,0.84) -- cycle;
-            \filldraw[fill=black!80, draw=black!90] (\x+0.42,0.18) circle (0.16);
-            \filldraw[fill=black!80, draw=black!90] (\x+1.62,0.18) circle (0.16);
-            \fill[white!75] (\x+0.42,0.18) circle (0.065);
-            \fill[white!75] (\x+1.62,0.18) circle (0.065);
+        % Vehículos consecutivos (en x=2 y x=8, largo exacto 2.00)
+        \pic at (2,0) {carSide};
+        \pic at (8,0) {carSide};
+
+        % Dirección y velocidad
+        \draw[-{Stealth[length=6.5pt,width=4.8pt]}, draw=colVehiculo!90!black, line width=1.45pt, line cap=round]
+            (4.95,0.68) -- (7.20,0.68) node[midway, above=3pt, rotulo, text=colVehiculo!90!black] {$v$};
+
+        % Líneas guía (Espacio y Tiempo)
+        \foreach \x in {2,4,8,10}{
+            \draw[guiaEsp] (\x,0.00) -- (\x,-1.85);
+            \draw[guiaTmp] (\x,1.24) -- (\x,3.20);
         }
 
-        % Dirección
-        \draw[-{Stealth[length=6pt,width=5pt]}, colVehiculo, line width=1.5pt]
-            (5.05,0.72) -- (7.25,0.72) node[midway, above=3pt, rotulo] {$v$};
-
-        % Líneas guía (Espacio)
-        \foreach \x in {2,4,8,10}{\draw[guiaEsp] (\x,0.05) -- (\x,-1.65);}
-
-        % Líneas guía (Tiempo)
-        \foreach \x in {2,4,8,10}{\draw[guiaTmp] (\x,1.24) -- (\x,3.18);}
-
         % Cotas Espacio (Abajo)
-        \draw[cotaEsp] (2,-0.55) -- node[midway, above=2pt, rotulo] {largo $l$} (4,-0.55);
-        \draw[cotaEsp] (4,-1.02) -- node[midway, above=2pt, rotulo] {separación libre $e$} (8,-1.02);
-        \draw[cotaEsp] (4,-1.48) -- node[midway, below=2pt, rotulo] {espaciamiento $s$} (10,-1.48);
-    \node[anchor=east, font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, text=colSeparacionEsp!80!black] at (1.65,-1.02) {Espacio (metros)};
+        \draw[cotaEsp] (2,-0.62) -- node[midway, above=2pt, rotulo] {largo $l$} (4,-0.62);
+        \draw[cotaEsp] (4,-1.14) -- node[midway, above=2pt, rotulo] {separación libre $e$} (8,-1.14);
+        \draw[cotaEsp] (4,-1.66) -- node[midway, below=2pt, rotulo] {espaciamiento $s$} (10,-1.66);
+        \node[anchor=east, font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, text=colEsp] at (1.65,-1.14) {Espacio (metros)};
 
         % Cotas Tiempo (Arriba)
-        \draw[cotaTmp] (2,1.72) -- node[midway, above=2pt, rotulo] {avance $\beta$} (4,1.72);
-        \draw[cotaTmp] (4,2.30) -- node[midway, above=2pt, rotulo] {brecha $g$} (8,2.30);
-        \draw[cotaTmp] (4,2.88) -- node[midway, above=2pt, rotulo] {intervalo $h$} (10,2.88);
-        \node[anchor=east, font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, text=colSeparacionTmp!80!black] at (1.65,2.30) {Tiempo (segundos)};
+        \draw[cotaTmp] (2,1.74) -- node[midway, above=2pt, rotulo] {avance $\beta$} (4,1.74);
+        \draw[cotaTmp] (4,2.34) -- node[midway, above=2pt, rotulo] {brecha $g$} (8,2.34);
+        \draw[cotaTmp] (4,2.94) -- node[midway, above=2pt, rotulo] {intervalo $h$} (10,2.94);
+        \node[anchor=east, font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, text=colTmp] at (1.65,2.34) {Tiempo (segundos)};
     \end{tikzpicture}
     \caption{Relaciones temporales y espaciales entre vehículos consecutivos de una corriente de tránsito: intervalo ($h$) y espaciamiento ($s$).}
     \label{fig:variables_microscopicas}
@@ -430,86 +442,138 @@ La naturaleza microscópica de la simulación no se reduce a representar visualm
 
 En este trabajo final de carrera \acrshort{acr-sumo} constituye el entorno operativo sobre el cual se formaliza el problema de control semafórico. La Figura \ref{fig:sumo_intersection_elements} esquematiza la representación microscópica de una intersección con circulación por la derecha, en la que se distinguen carriles y conexiones:
 \begin{itemize}
-    \item \textbf{Carriles entrantes ($L_{\text{in}}$) y salientes ($L_{\text{out}}$):} los carriles entrantes conducen el flujo vehicular hacia la intersección y los salientes reciben la descarga tras cruzar el nodo, indicados mediante flechas que señalan el sentido de circulación. Las marcas blancas transversales indican las líneas de detención de los carriles entrantes.
+    \item \textbf{Carriles entrantes ($L_{\text{in}}$) y salientes ($L_{\text{out}}$):} los carriles entrantes conducen el flujo vehicular hacia la intersección y los salientes reciben la descarga tras cruzar el nodo, indicados mediante flechas que señalan el sentido de circulación. Las marcas transversales oscuras indican las líneas de detención de los carriles entrantes.
     \item \textbf{Conexiones (\textit{links}):} unen un carril entrante con uno saliente. En \acrshort{acr-sumo}, cada conexión controlada tiene un índice y un estado de señal. En la fase ilustrada, el verde prioritario ($G$) habilita los dos movimientos directos del eje horizontal. Las flechas discontinuas en rojo ($r$) muestran solo algunas de las conexiones retenidas.
 \end{itemize}
 
 \begin{figure}[!htbp]
     \centering
     \begin{tikzpicture}[
-        scale=0.86,
+        x=1cm, y=1cm,
         font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         >=Stealth,
-        roadAsphalt/.style={fill=black!75, draw=black!90, line width=1.4pt},
-        stopLine/.style={draw=white, line width=2.5pt},
-        dashDivider/.style={draw=white, dashed, line width=1pt},
-        linkStraight/.style={-{Stealth[length=7pt,width=5pt]}, line width=2.2pt, colSemaforoVerde},
+        roadFill/.style={fill=black!10, draw=none},
+        sidewalk/.style={draw=black!5, line width=4.5pt, line cap=butt},
+        curb/.style={draw=black!48, line width=0.95pt, line cap=round},
+        lane/.style={draw=black!34, line width=0.75pt, dash pattern=on 4.5pt off 3.5pt},
+        crosswalk/.style={draw=white!88, line width=2.2pt, line cap=butt},
+        stopline/.style={draw=black!72, line width=1.8pt, line cap=butt},
+        junctionBox/.style={fill=catMelocoton!24, draw=catMelocoton!60!black, line width=0.8pt, rounded corners=4pt},
+        laneInArrow/.style={-{Stealth[length=5.5pt,width=4.2pt]}, draw=colVehiculo!90!black, line width=1.15pt, line cap=round},
+        laneOutArrow/.style={-{Stealth[length=5.5pt,width=4.2pt]}, draw=black!45, line width=1.05pt, line cap=round},
+        linkGreen/.style={-{Stealth[length=7.5pt,width=5.4pt]}, draw=colFlujoLibre!78!black, line width=2.0pt, line cap=round},
         % El estado r se distingue del G también por trazo discontinuo, no solo por color (lectura en grises).
-        linkLeft/.style={-{Stealth[length=7pt,width=5pt]}, line width=2.2pt, colSemaforoRojo, dash pattern=on 4.5pt off 2.5pt},
-        linkRight/.style={-{Stealth[length=7pt,width=5pt]}, line width=2.2pt, colSemaforoRojo, dash pattern=on 4.5pt off 2.5pt}
+        linkRed/.style={-{Stealth[length=7pt,width=5pt]}, draw=colConflicto!85!black, line width=1.8pt, dash pattern=on 4.5pt off 2.6pt, line cap=round},
+        sigGreen/.pic={
+            \fill[black!15, rounded corners=2pt] (-0.11,-0.26) rectangle (0.15,0.22);
+            \path[draw=black!85, fill=black!82, line width=0.6pt, rounded corners=2pt] (-0.13,-0.24) rectangle (0.13,0.24);
+            \fill[black!55] (0,0.105) circle (0.075);
+            \fill[catVerdeMenta!45] (0,-0.105) circle (0.105);
+            \fill[catVerdeMenta] (0,-0.105) circle (0.075);
+        },
+        sigRed/.pic={
+            \fill[black!15, rounded corners=2pt] (-0.11,-0.26) rectangle (0.15,0.22);
+            \path[draw=black!85, fill=black!82, line width=0.6pt, rounded corners=2pt] (-0.13,-0.24) rectangle (0.13,0.24);
+            \fill[catRosaSalmon!45] (0,0.105) circle (0.105);
+            \fill[catRosaSalmon] (0,0.105) circle (0.075);
+            \fill[black!55] (0,-0.105) circle (0.075);
+        }
     ]
+        \def\halfRoad{1.15}
+        \pgfmathsetmacro{\laneOff}{\halfRoad/2}
+        \def\armExt{4.45}
+        \def\cornerR{0.36}
+        \def\stopOff{1.62}
 
-        % 1. BASE DE CALZADA DE ASFALTO (Tránsito por la Derecha - RHT Argentina)
-        \fill[roadAsphalt] (-5.0, -1.3) rectangle (5.0, 1.3);
-        \fill[roadAsphalt] (-1.3, -4.6) rectangle (1.3, 4.6);
+        % --- Capas 1-2: Calzada, esquinas curvas, veredas sutiles y cordones abiertos ---
+        \fill[roadFill] (-\armExt,-\halfRoad) rectangle (\armExt,\halfRoad);
+        \fill[roadFill] (-\halfRoad,-\armExt) rectangle (\halfRoad,\armExt);
+        \fill[roadFill] ({-\halfRoad-\cornerR},\halfRoad) .. controls ({-\halfRoad-0.15},\halfRoad) and (-\halfRoad,{\halfRoad+0.15}) .. (-\halfRoad,{\halfRoad+\cornerR}) -- (-\halfRoad,\halfRoad) -- cycle;
+        \fill[roadFill] ({\halfRoad+\cornerR},\halfRoad) .. controls ({\halfRoad+0.15},\halfRoad) and (\halfRoad,{\halfRoad+0.15}) .. (\halfRoad,{\halfRoad+\cornerR}) -- (\halfRoad,\halfRoad) -- cycle;
+        \fill[roadFill] ({-\halfRoad-\cornerR},-\halfRoad) .. controls ({-\halfRoad-0.15},-\halfRoad) and (-\halfRoad,{-\halfRoad-0.15}) .. (-\halfRoad,{-\halfRoad-\cornerR}) -- (-\halfRoad,-\halfRoad) -- cycle;
+        \fill[roadFill] ({\halfRoad+\cornerR},-\halfRoad) .. controls ({\halfRoad+0.15},-\halfRoad) and (\halfRoad,{-\halfRoad-0.15}) .. (\halfRoad,{-\halfRoad-\cornerR}) -- (\halfRoad,-\halfRoad) -- cycle;
 
-        % Área interna de cruzamiento (Junction Box)
-        \fill[black!65] (-1.3, -1.3) rectangle (1.3, 1.3);
-        \draw[white!40, dashed, line width=0.8pt] (-1.3, -1.3) rectangle (1.3, 1.3);
+        \foreach \styleName in {sidewalk, curb}{
+            \draw[\styleName] (-\armExt,\halfRoad) -- ({-\halfRoad-\cornerR},\halfRoad)
+                .. controls ({-\halfRoad-0.15},\halfRoad) and (-\halfRoad,{\halfRoad+0.15}) .. (-\halfRoad,{\halfRoad+\cornerR}) -- (-\halfRoad,\armExt);
+            \draw[\styleName] (\armExt,\halfRoad) -- ({\halfRoad+\cornerR},\halfRoad)
+                .. controls ({\halfRoad+0.15},\halfRoad) and (\halfRoad,{\halfRoad+0.15}) .. (\halfRoad,{\halfRoad+\cornerR}) -- (\halfRoad,\armExt);
+            \draw[\styleName] (-\armExt,-\halfRoad) -- ({-\halfRoad-\cornerR},-\halfRoad)
+                .. controls ({-\halfRoad-0.15},-\halfRoad) and (-\halfRoad,{-\halfRoad-0.15}) .. (-\halfRoad,{-\halfRoad-\cornerR}) -- (-\halfRoad,-\armExt);
+            \draw[\styleName] (\armExt,-\halfRoad) -- ({\halfRoad+\cornerR},-\halfRoad)
+                .. controls ({\halfRoad+0.15},-\halfRoad) and (\halfRoad,{-\halfRoad-0.15}) .. (\halfRoad,{-\halfRoad-\cornerR}) -- (\halfRoad,-\armExt);
+        }
 
-        % Líneas divisorias de carril (Líneas blancas discontinuas)
-        \draw[dashDivider] (-5.0, 0) -- (-1.3, 0);
-        \draw[dashDivider] (1.3, 0) -- (5.0, 0);
-        \draw[dashDivider] (0, 1.3) -- (0, 4.6);
-        \draw[dashDivider] (0, -4.6) -- (0, -1.3);
+        % --- Capa 3: Caja interna del cruce, divisorias, sendas peatonales y líneas de detención ---
+        \filldraw[junctionBox] (-1.08,-1.08) rectangle (1.08,1.08);
 
-        % 2. LÍNEAS DE DETENCIÓN (Stop Lines en los carriles entrantes L_in)
-        \draw[stopLine] (-1.3, -1.3) -- (-1.3, 0);   % Oeste L_in (carril inferior)
-        \draw[stopLine] (1.3, 0) -- (1.3, 1.3);      % Este L_in (carril superior)
-        \draw[stopLine] (-1.3, 1.3) -- (0, 1.3);     % Norte L_in (carril izquierdo)
-        \draw[stopLine] (0, -1.3) -- (1.3, -1.3);    % Sur L_in (carril derecho)
+        \draw[lane] (-\armExt,0) -- (-\halfRoad,0);
+        \draw[lane] (\halfRoad,0) -- (\armExt,0);
+        \draw[lane] (0,-\armExt) -- (0,-\halfRoad);
+        \draw[lane] (0,\halfRoad) -- (0,\armExt);
 
-        % 3. ETIQUETAS DE CARRILES Y SENTIDOS DE CIRCULACIÓN (Manejo por la Derecha / Argentina)
-        % Acceso Oeste (y < 0 es L_in ingresando al Este; y > 0 es L_out saliendo al Oeste)
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno] at (-3.2, -0.65) {$L_{\text{in}}$};
-        \draw[->, colEntorno, line width=1.2pt] (-4.0, -0.25) -- (-2.4, -0.25);
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white] at (-3.2, 0.65) {$L_{\text{out}}$};
-        \draw[<-, white, line width=1.2pt] (-4.0, 0.25) -- (-2.4, 0.25);
+        \foreach \off in {-0.88,-0.44,0,0.44,0.88}{
+            \draw[crosswalk] (\off,1.22) -- (\off,1.48);
+            \draw[crosswalk] (\off,-1.22) -- (\off,-1.48);
+            \draw[crosswalk] (-1.22,\off) -- (-1.48,\off);
+            \draw[crosswalk] (1.22,\off) -- (1.48,\off);
+        }
 
-        % Acceso Este (y > 0 es L_in ingresando al Oeste; y < 0 es L_out saliendo al Este)
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno] at (3.2, 0.65) {$L_{\text{in}}$};
-        \draw[<-, colEntorno, line width=1.2pt] (2.4, 0.25) -- (4.0, 0.25);
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white] at (3.2, -0.65) {$L_{\text{out}}$};
-        \draw[->, white, line width=1.2pt] (2.4, -0.25) -- (4.0, -0.25);
+        \draw[stopline] (-\stopOff,-\halfRoad) -- (-\stopOff,0);
+        \draw[stopline] (\stopOff,0) -- (\stopOff,\halfRoad);
+        \draw[stopline] (-\halfRoad,\stopOff) -- (0,\stopOff);
+        \draw[stopline] (0,-\stopOff) -- (\halfRoad,-\stopOff);
 
-        % Acceso Norte (x < 0 es L_in ingresando al Sur; x > 0 es L_out saliendo al Norte)
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno, rotate=-90] at (-0.65, 3.0) {$L_{\text{in}}$};
-        \draw[->, colEntorno, line width=1.2pt] (-0.25, 3.8) -- (-0.25, 2.2);
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white, rotate=-90] at (0.65, 3.0) {$L_{\text{out}}$};
-        \draw[<-, white, line width=1.2pt] (0.25, 3.8) -- (0.25, 2.2);
+        % --- Capa 4: Rótulos horizontales y flechas de sentido en carriles L_in y L_out ---
+        % Acceso Oeste
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=colVehiculo!90!black] at (-3.48,-\laneOff) {$L_{\text{in}}$};
+        \draw[laneInArrow] (-2.98,-\laneOff) -- (-2.00,-\laneOff);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=black!70] at (-3.48,\laneOff) {$L_{\text{out}}$};
+        \draw[laneOutArrow] (-2.00,\laneOff) -- (-2.94,\laneOff);
 
-        % Acceso Sur (x > 0 es L_in ingresando al Norte; x < 0 es L_out saliendo al Sur)
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, colEntorno, rotate=90] at (0.65, -3.0) {$L_{\text{in}}$};
-        \draw[->, colEntorno, line width=1.2pt] (0.25, -3.8) -- (0.25, -2.2);
-        \node[font=\sffamily\fontsize{9.5}{11}\selectfont\bfseries, white, rotate=90] at (-0.65, -3.0) {$L_{\text{out}}$};
-        \draw[<-, white, line width=1.2pt] (-0.25, -3.8) -- (-0.25, -2.2);
+        % Acceso Este
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=colVehiculo!90!black] at (3.48,\laneOff) {$L_{\text{in}}$};
+        \draw[laneInArrow] (2.98,\laneOff) -- (2.00,\laneOff);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=black!70] at (3.48,-\laneOff) {$L_{\text{out}}$};
+        \draw[laneOutArrow] (2.00,-\laneOff) -- (2.94,-\laneOff);
 
-        % Conexiones representadas en una fase con prioridad para el eje horizontal.
-        \draw[linkStraight] (-1.3, -0.65) -- (1.3, -0.65);
-        \draw[linkStraight] (1.3, 0.65) -- (-1.3, 0.65);
-        \draw[linkLeft] (-1.3, -0.35) to[out=0, in=-90] (0.65, 1.3);
-        \draw[linkRight] (-1.3, -0.95) to[out=0, in=90] (-0.65, -1.3);
-        \draw[linkLeft] (-0.65, 1.3) -- (-0.65, -1.3);
-        \draw[linkLeft] (0.65, -1.3) -- (0.65, 1.3);
+        % Acceso Norte
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=colVehiculo!90!black] at (-\laneOff,3.35) {$L_{\text{in}}$};
+        \draw[laneInArrow] (-\laneOff,2.92) -- (-\laneOff,1.98);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=black!70] at (\laneOff,3.35) {$L_{\text{out}}$};
+        \draw[laneOutArrow] (\laneOff,1.98) -- (\laneOff,2.88);
 
-        % 5. LEYENDA AL PIE: los dos estados de señal de la fase ilustrada, centrada
-        \begin{scope}[shift={(0, -5.75)}]
-            \draw[linkStraight] (-3.85, 0.43) -- (-3.05, 0.43);
-            \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (-2.95, 0.43) {Verde prioritario (\textbf{G})};
+        % Acceso Sur
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=colVehiculo!90!black] at (\laneOff,-3.35) {$L_{\text{in}}$};
+        \draw[laneInArrow] (\laneOff,-2.92) -- (\laneOff,-1.98);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont, text=black!70] at (-\laneOff,-3.35) {$L_{\text{out}}$};
+        \draw[laneOutArrow] (-\laneOff,-1.98) -- (-\laneOff,-2.88);
 
-            \draw[linkLeft] (1.75, 0.43) -- (2.55, 0.43);
-            \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (2.65, 0.43) {Rojo (\textbf{r})};
-        \end{scope}
+        % --- Capa 5: Conexiones (links) de la fase ilustrada ---
+        \draw[linkGreen] (-1.56,-\laneOff) -- (1.56,-\laneOff);
+        \draw[linkGreen] (1.56,\laneOff) -- (-1.56,\laneOff);
+
+        \draw[linkRed] (-\laneOff,1.56) -- (-\laneOff,-1.56);
+        \draw[linkRed] (\laneOff,-1.56) -- (\laneOff,1.56);
+        \draw[linkRed] (-1.56,-0.32) to[out=0, in=-90] (\laneOff,1.54);
+        \draw[linkRed] (-1.56,-0.82) to[out=0, in=90] (-\laneOff,-1.54);
+
+        % --- Capa 6: Semáforos minimalistas ---
+        \draw[black!65, line width=0.9pt] (-\stopOff,-\halfRoad) -- (-\stopOff,-1.55);
+        \pic at (-\stopOff,-1.55) {sigGreen};
+        \draw[black!65, line width=0.9pt] (\stopOff,\halfRoad) -- (\stopOff,1.55);
+        \pic at (\stopOff,1.55) {sigGreen};
+        \draw[black!65, line width=0.9pt] (-\halfRoad,\stopOff) -- (-1.55,\stopOff);
+        \pic at (-1.55,\stopOff) {sigRed};
+        \draw[black!65, line width=0.9pt] (\halfRoad,-\stopOff) -- (1.55,-\stopOff);
+        \pic at (1.55,-\stopOff) {sigRed};
+
+        % --- Capa 7: Leyenda limpia sin recuadro al pie ---
+        \draw[linkGreen] (-3.55,-5.10) -- (-2.85,-5.10);
+        \node[anchor=base west, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, inner sep=0pt] at (-2.72,-5.18) {Verde prioritario (\textbf{G})};
+
+        \draw[linkRed] (1.40,-5.10) -- (2.10,-5.10);
+        \node[anchor=base west, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, inner sep=0pt] at (2.23,-5.18) {Rojo (\textbf{r})};
     \end{tikzpicture}
     \caption{Esquema conceptual de carriles y conexiones de una intersección semaforizada bajo circulación por la derecha.}
     \label{fig:sumo_intersection_elements}
@@ -586,7 +650,7 @@ El marco matemático estándar para estudiar problemas de aprendizaje por refuer
     \setstretch{1}
     \begin{tikzpicture}[
         bloque/.style={rectangle, rounded corners=5pt, thick, align=center,
-            minimum width=4.0cm, minimum height=1.2cm, font=\sffamily\fontsize{10}{12}\selectfont},
+            minimum width=4.0cm, minimum height=1.2cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont},
         bloqueAgente/.style={bloque, draw=colAgente!70!black, fill=colAgente!20},
         bloqueEntorno/.style={bloque, draw=colEntorno!70!black, fill=colEntorno!20},
         flecha/.style={-{Stealth[length=6pt]}, thick, line cap=round},
@@ -644,13 +708,13 @@ La Figura \ref{fig:metodo_basado_valor} muestra cómo se elige una fase a partir
     \setstretch{1}
     \begin{tikzpicture}[
         >=Stealth,
-        font=\sffamily\fontsize{9}{10.5}\selectfont,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         mv/arrow/.style={-{Stealth[length=2mm]}, draw=black!75, line width=0.8pt}
     ]
         % Etapa 1: Estado observado ilustrativo + cruce semaforizado
         \filldraw[fill=colEntorno!13, draw=colEntorno!70!black, line width=0.7pt, rounded corners=3pt]
             (0.0, -2.25) rectangle (3.6, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (1.8, 1.92) {Estado observado $s$};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (1.8, 1.92) {Estado observado $s$};
 
         % Esquema compacto de intersección (circulación por la derecha)
         \fill[black!75] (0.75, 0.02) rectangle (2.85, 0.58);
@@ -678,31 +742,31 @@ La Figura \ref{fig:metodo_basado_valor} muestra cómo se elige una fase a partir
         % Etapa 2: Función de valor de acción Q(s, a)
         \filldraw[fill=colInterfaz!18, draw=colInterfaz!65!black, line width=0.7pt, rounded corners=3pt]
             (4.3, -2.25) rectangle (8.8, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (6.55, 1.92) {Valor por fase · $Q(s,a)$};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (6.55, 1.92) {Valor por fase · $Q(s,a)$};
 
-        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.60, 0.40) rectangle (8.50, 0.98);
-        \node[anchor=west] at (4.76, 0.69) {Fase 1};
-        \node[anchor=east] at (8.34, 0.69) {$-12{,}4$};
+        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.52, 0.40) rectangle (8.58, 0.98);
+        \node[anchor=west] at (4.66, 0.69) {Fase 1};
+        \node[anchor=east] at (8.44, 0.69) {$-12{,}4$};
 
-        \filldraw[fill=colAgente!14, draw=colAgente!70!black, line width=0.8pt, rounded corners=2pt] (4.60, -0.35) rectangle (8.50, 0.23);
-        \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries] at (4.76, -0.06) {Fase 2};
-        \node[anchor=east] at (8.34, -0.06) {\textbf{$-4{,}2$} {\sffamily\fontsize{8.5}{10}\selectfont(máximo)}};
+        \filldraw[fill=colAgente!14, draw=colAgente!70!black, line width=0.8pt, rounded corners=2pt] (4.52, -0.35) rectangle (8.58, 0.23);
+        \node[anchor=west, font=\sffamily\bfseries] at (4.66, -0.06) {Fase 2};
+        \node[anchor=east] at (8.44, -0.06) {\textbf{$-4{,}2$} {\sffamily\fontsize{8.5}{10}\selectfont(máximo)}};
 
-        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.60, -1.10) rectangle (8.50, -0.52);
-        \node[anchor=west] at (4.76, -0.81) {Fase 3};
-        \node[anchor=east] at (8.34, -0.81) {$-9{,}1$};
+        \filldraw[fill=white, draw=black!35, rounded corners=2pt] (4.52, -1.10) rectangle (8.58, -0.52);
+        \node[anchor=west] at (4.66, -0.81) {Fase 3};
+        \node[anchor=east] at (8.44, -0.81) {$-9{,}1$};
 
         \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!75] at (6.55, -1.78) {Fases admisibles};
 
         % Etapa 3: Explotación y exploración
         \draw[draw=black!55, dashed, line width=0.7pt, rounded corners=3pt]
             (9.45, -2.25) rectangle (15.2, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (13.225, 1.92) {Selección $\epsilon_{\mathrm{exp}}$-greedy};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (13.225, 1.92) {Selección $\epsilon_{\mathrm{exp}}$-greedy};
 
         \filldraw[fill=colAgente!16, draw=colAgente!70!black, line width=0.7pt, rounded corners=3pt]
             (11.5, 0.04) rectangle (14.95, 1.48);
         \node[font=\sffamily\bfseries] at (13.225, 1.16) {Explotación};
-        \node[font=\sffamily\fontsize{12}{14}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (13.225, 0.60) {Fase 2};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (13.225, 0.60) {Fase 2};
 
         \filldraw[fill=catLilaSuave!24, draw=catLilaSuave!75!black, line width=0.7pt, rounded corners=3pt]
             (11.5, -1.96) rectangle (14.95, -0.34);
@@ -749,7 +813,7 @@ Q-learning es un algoritmo \textit{off-policy}, lo que significa que la polític
 
 Los métodos basados en política parametrizan directamente la regla de decisión $\pi_\theta(a \mid s) = \Pr\{A_t = a \mid S_t = s, \theta\}$, donde $\theta \in \mathbb{R}^d$ contiene los parámetros ajustables. Al muestrear de una política estocástica, cada acción se elige con la probabilidad asignada \cite{suttonRL}. En cambio, elegir siempre la más probable, con un desempate fijo, da una regla determinista.
 
-La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \cite[cap.~III, Sección~2]{devroye1986}. Se divide $[0,1)$ en tramos con longitudes iguales a las probabilidades de las fases. Se genera un valor con distribución uniforme en ese intervalo y se elige la fase del tramo que lo contiene.
+La Figura \ref{fig:metodo_basado_politica} muestra cómo se selecciona una fase con una política estocástica. Para el estado observado, la política asigna probabilidades del 15\%, 70\% y 15\% a las fases 1, 2 y 3, respectivamente. El muestreo por inversión divide $[0,1)$ en tramos con esas longitudes. Se genera un valor con distribución uniforme en ese intervalo y se elige la fase cuyo tramo lo contiene \cite[cap.~III, Sección~2]{devroye1986}. En el ejemplo, $0{,}10$ cae en el primer tramo. Por eso se elige la fase 1, aunque la fase 2 sea la más probable.
 
 \begin{figure}[!htbp]
     \centering
@@ -757,13 +821,13 @@ La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \c
     \setstretch{1}
     \begin{tikzpicture}[
         >=Stealth,
-        font=\sffamily\fontsize{9}{10.5}\selectfont,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         mp/arrow/.style={-{Stealth[length=2mm]}, draw=black!75, line width=0.8pt}
     ]
         % Etapa 1: Estado observado ilustrativo + mismo cruce semaforizado
         \filldraw[fill=colEntorno!13, draw=colEntorno!70!black, line width=0.7pt, rounded corners=3pt]
             (0.0, -2.25) rectangle (3.6, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (1.8, 1.92) {Estado observado $s$};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (1.8, 1.92) {Estado observado $s$};
 
         \fill[black!75] (0.75, 0.02) rectangle (2.85, 0.58);
         \fill[black!75] (1.52, -0.70) rectangle (2.08, 1.30);
@@ -790,7 +854,7 @@ La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \c
         % Etapa 2: Política estocástica sobre las mismas fases admisibles
         \filldraw[fill=colInterfaz!18, draw=colInterfaz!65!black, line width=0.7pt, rounded corners=3pt]
             (4.3, -2.25) rectangle (8.8, 2.25);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (6.55, 1.92) {Política $\pi_\theta(a\mid s)$};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (6.55, 1.92) {Política $\pi_\theta(a\mid s)$};
 
         \filldraw[fill=white, draw=black!35, line width=0.8pt, rounded corners=2pt] (4.60, 1.01) rectangle (8.50, 1.59);
         \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (4.74, 1.30) {Fase 1};
@@ -818,7 +882,7 @@ La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \c
         % Etapa 3: acción elegida mediante muestreo
         \filldraw[fill=colAgente!16, draw=colAgente!70!black, line width=0.7pt, rounded corners=3pt]
             (10.25, -1.65) rectangle (15.2, 1.65);
-        \node[font=\sffamily\fontsize{10}{11.5}\selectfont\bfseries] at (12.725, 1.30) {Fase elegida};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (12.725, 1.30) {Fase elegida};
 
         % Intervalos acumulados de la distribución y muestra ilustrativa u=0,10
         \filldraw[fill=white, draw=black!45, line width=0.7pt]
@@ -839,10 +903,10 @@ La Figura \ref{fig:metodo_basado_politica} ilustra el muestreo por inversión \c
         \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (14.2475, -0.42) {$0{,}85$};
         \node[font=\sffamily\fontsize{8.5}{10}\selectfont] at (14.90, -0.42) {$1$};
 
-        \node[font=\sffamily\fontsize{12}{14}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (12.725, -1.15) {Fase 1};
+        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=white, fill=colAgente!70!black, draw=colAgente!70!black, rounded corners=2pt, inner xsep=7pt, inner ysep=2pt] at (12.725, -1.15) {Fase 1};
     \end{tikzpicture}
     \endgroup
-    \caption[Esquema de un método basado en política]{Muestreo por inversión: el valor $0{,}10$ corresponde a la fase 1.}
+    \caption[Esquema de un método basado en política]{Selección de fase mediante muestreo de una política estocástica.}
     \label{fig:metodo_basado_politica}
 \end{figure}
 
@@ -879,7 +943,7 @@ En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de 
     \begingroup
     \setstretch{1}
     \begin{tikzpicture}[
-        font=\sffamily\fontsize{10}{12}\selectfont,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         bloque/.style={draw, rounded corners=4pt, line width=0.85pt, align=center, minimum height=1.2cm, inner xsep=5pt, inner ysep=4pt},
         dato/.style={bloque, fill=colEntorno!18, draw=colEntorno!75!black, text width=3.2cm},
         actor/.style={bloque, fill=colAgente!20, draw=colAgente!75!black, text width=3.8cm},
@@ -947,7 +1011,7 @@ En esta expresión, $\mathbf{x} = (x_1, \dots, x_n)^{\top}$ es el vector de entr
     \centering
     \begingroup
     \setstretch{1}
-    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{10}{12}\selectfont,
+    \begin{tikzpicture}[>=Stealth, font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         entrada/.style={circle, draw=catVerdeMenta!65!black, fill=catVerdeMenta!28, line width=1pt, minimum size=0.82cm, inner sep=0pt},
         suma/.style={circle, draw=catAzulCielo!65!black, fill=catAzulCielo!30, line width=1.2pt, minimum size=1.38cm, font=\sffamily\Large},
         activacion/.style={circle, draw=catRosaSalmon!65!black, fill=catRosaSalmon!28, line width=1.2pt, minimum size=1.38cm, font=\sffamily\Large},
@@ -973,7 +1037,7 @@ En esta expresión, $\mathbf{x} = (x_1, \dots, x_n)^{\top}$ es el vector de entr
         \node[peso, anchor=west] at (4.62,-1.18) {Sesgo};
         \draw[flujo] (sum.east) -- node[peso, above=3pt] {$z$} (act.west);
         \draw[flujo] (act.east) -- (out.west);
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] at (4.15,1.45) {Suma ponderada\\$+$ Sesgo};
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] at (4.15,1.45) {Suma ponderada\\$+$ sesgo};
         \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] at (7.05,1.35) {Función de\\activación};
     \end{tikzpicture}
     \endgroup
@@ -1003,7 +1067,7 @@ donde $\mathbf{W}_k$ y $\mathbf{b}_k$ denotan la matriz de pesos y el vector de 
     \setstretch{1}
     \begin{tikzpicture}[
         >=Stealth,
-        font=\sffamily\fontsize{10}{12}\selectfont,
+        font=\sffamily\fontsize{9.5}{11.5}\selectfont,
         neurona/.style={circle, draw=colDatoPrimario!80!black, fill=colDatoPrimario!15, line width=1pt, minimum size=0.86cm, inner sep=0pt},
         oculta/.style={circle, draw=colAgente!80!black, fill=colAgente!15, line width=1pt, minimum size=0.86cm, inner sep=0pt},
         salida/.style={circle, draw=colInterfaz!80!black, fill=colInterfaz!25, line width=1pt, minimum size=0.86cm, inner sep=0pt},
@@ -1096,7 +1160,7 @@ En la repetición de experiencias priorizada, las transiciones con mayor magnitu
 
 La Figura \ref{fig:arquitectura_dqn} muestra cómo \acrshort{acr-dqn} reúne y reutiliza experiencias. En cada decisión, la red en línea estima los valores $Q$ de las fases admisibles en el estado $s_t$. En explotación, la regla $\epsilon_{\mathrm{exp}}$-greedy selecciona una fase admisible con el mayor valor estimado. \acrshort{acr-sumo} ejecuta la fase seleccionada $a_t$ y la transición resultante se guarda en la memoria de experiencias $\mathcal{D}$.
 
-Para entrenar, se extrae un minilote de esa memoria. Se usa esa misma red en línea para estimar el valor de la fase $a_j$ registrada en cada transición: $Q_j=Q(s_j,a_j;\theta)$. La pérdida \acrshort{acr-td} compara esa predicción con el valor objetivo $y_j$. El índice $t$ numera los pasos de interacción y el índice $j$ numera las transiciones extraídas al azar del \textit{buffer}.
+Para entrenar, el agente extrae al azar un minilote de esa memoria. Las transiciones no tienen por qué ser consecutivas: $t$ indica el paso de interacción y $j$ la posición en el minilote. La misma red en línea estima el valor de la fase registrada, $Q_j=Q(s_j,a_j;\theta)$, y la pérdida \acrshort{acr-td} compara esa predicción con el valor objetivo $y_j$.
 
 Si la transición termina el episodio, $y_j$ es la recompensa inmediata. En caso contrario, incorpora además una estimación descontada del valor futuro obtenida con la red objetivo. El gradiente de la pérdida actualiza solo la red en línea. Cada $C$ decisiones, los parámetros $\theta$ de esa red se copian a la red objetivo, cuyos parámetros $\theta^-$ permanecen fijos entre copias.
 
@@ -1267,7 +1331,7 @@ En los métodos basados en política, una red neuronal parametriza directamente 
 \endgroup
 La función softmax garantiza valores estrictamente positivos que suman la unidad. En este ejemplo, las acciones corresponden a las fases semafóricas admisibles: las variables del estado de tránsito ingresan a la red y sus salidas representan probabilidades sobre dicho conjunto de acciones. Las políticas basadas en observaciones locales se formalizan posteriormente mediante \glsdisp{acr-decpomdp}{Proceso de Decisión de Markov Parcialmente Observable Descentralizado (\glsentryuseri{acr-decpomdp}, \glsentryshort{acr-decpomdp})}. La acción puede muestrearse de esa distribución durante el entrenamiento, preservando la exploración estocástica.
 
-La Figura \ref{fig:red_politica} distingue la selección de la acción de la actualización de la política. La ventaja se estima a partir de las transiciones recolectadas en el lote $\mathcal{B}$ y los valores que predice el crítico (Figura \ref{fig:actor_critic}). El bloque inferior representa el objetivo $J(\theta)$, cuyo gradiente se aproxima con la Ecuación \eqref{eq:gradiente_politica}. Durante el entrenamiento, la ventaja pondera el gradiente del logaritmo de la probabilidad de la acción registrada; no interviene en la selección.
+La Figura \ref{fig:red_politica} muestra el lote de trayectorias $\mathcal{B}$, recolectado con una misma versión de la política. Cada fila de flechas muestra transiciones consecutivas de una trayectoria. En cambio, DQN extrae al azar un minilote de su memoria de experiencias (Figura \ref{fig:arquitectura_dqn}).
 
 \begin{figure}[!htbp]
     \centering
@@ -1327,8 +1391,8 @@ La Figura \ref{fig:red_politica} distingue la selección de la acción de la act
         \node[red] (policyAct) at (-3.75,3.25) {};
         \pic at ($(policyAct.west)+(0.14,0)$) {neticon};
         \node[align=center, text width=2.30cm, font=\sffamily\fontsize{9.5}{11.5}\selectfont] at ($(policyAct.center)+(0.45,0)$) {Red de política\\$\theta$};
-        \node[operacion, minimum width=2.25cm] (dist) at (0.55,3.25) {Softmax\\$\pi_\theta(\cdot\mid s_t)$};
-        \node[sumo, minimum width=1.80cm] (env) at (4.00,3.25) {SUMO};
+        \node[operacion, minimum width=2.25cm] (dist) at (0.30,3.25) {Softmax\\$\pi_\theta(\cdot\mid s_t)$};
+        \node[sumo, minimum width=1.80cm] (env) at (3.60,3.25) {SUMO};
 
         \draw[flujo] (state) -- (policyAct);
         \draw[flujo] (policyAct) -- node[etiqueta, above=2pt] {Puntajes\\$\mathbf{z}$} (dist);
@@ -1336,13 +1400,19 @@ La Figura \ref{fig:red_politica} distingue la selección de la acción de la act
 
         % Lote recolectado de transiciones (análogo on-policy al Buffer de DQN).
         \draw[rounded corners=4pt, line width=0.85pt, draw=catMelocoton!75!black, fill=catMelocoton!32]
-            (4.75,0.90) rectangle (7.65,2.35);
-        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont] at (6.20,2.10) {Lote $\mathcal{B}$};
-        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.98,1.10) rectangle (7.50,1.88);
-        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.88,1.00) rectangle (7.40,1.78);
-        \node[align=center, inner sep=0pt, font=\sffamily\fontsize{8.5}{10}\selectfont] at (6.14,1.39) {$(s_t,\,a_t,\,r_{t+1},$\\$s_{t+1},\,d_{t+1})$};
-        \draw[flujo] (env.east) -| (6.20,2.35);
-        \node[etiqueta, above=2pt] at ($(env.east)!0.5!(6.20,3.25)$) {Transición};
+            (4.75,0.90) rectangle (7.65,2.77);
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont] at (6.20,2.50) {Lote $\mathcal{B}$};
+        \draw[draw=catMelocoton!75!black, fill=white, line width=.55pt, rounded corners=2pt] (4.88,1.00) rectangle (7.50,2.29);
+        \node[align=center, inner sep=0pt, font=\sffamily\fontsize{8.5}{10}\selectfont] at (6.20,1.85) {$(s_t,\,a_t,\,r_{t+1},$\\$s_{t+1},\,d_{t+1})$};
+        \foreach \y in {1.12,1.33} {
+            \foreach \x in {5.62,6.19,6.76} {
+                \fill[black!75] (\x,\y) circle (1.15pt);
+            }
+            \draw[-{Stealth[length=3.2pt,width=2.4pt]}, line width=.6pt, draw=black!75] (5.67,\y) -- (6.12,\y);
+            \draw[-{Stealth[length=3.2pt,width=2.4pt]}, line width=.6pt, draw=black!75] (6.26,\y) -- (6.71,\y);
+        }
+        \draw[flujo] (env.east) -| (6.20,2.77);
+        \node[etiqueta, above=2pt] at ($(env.east)!0.52!(6.20,3.25)$) {Transición};
 
         % Entrenamiento: política, crítico, ventaja y actualización de parámetros.
         \node[red] (policyBatch) at (-4.35,-0.85) {};
@@ -1354,7 +1424,7 @@ La Figura \ref{fig:red_politica} distingue la selección de la acción de la act
         \node[aprendizajeBox, minimum width=2.65cm] (adv) at (5.50,-0.85) {Cálculo de $\hat{A}_t$};
         \node[aprendizajeBox, minimum width=2.85cm] (update) at (-4.35,-2.75) {Objetivo\\$J(\theta)$};
 
-        \draw[flujo, -] (6.20,0.90) -- node[etiqueta, right=3pt] {Muestras} (6.20,0.35) -- (-4.35,0.35);
+        \draw[flujo, -] (6.20,0.90) -- (6.20,0.35) -- node[etiqueta, above=2pt] {Transiciones} (-4.35,0.35);
         \draw[flujo] (-4.35,0.35) -- node[etiqueta, left=2pt] {$s_t, a_t$} (policyBatch.north);
         \draw[flujo] (critic.north |- 0,0.35) -- node[etiqueta, left=2pt] {$s_t, s_{t+1}$} (critic.north);
         \draw[flujo] (5.50,0.35) -- node[etiqueta, right=2pt] {$r_{t+1}, d_{t+1}$} (adv.north);
@@ -1370,6 +1440,9 @@ La Figura \ref{fig:red_politica} distingue la selección de la acción de la act
     \caption[Red de política para un espacio discreto de acciones]{Red de política para un espacio discreto de acciones \cite{konda2003actorcritic}.}
     \label{fig:red_politica}
 \end{figure}
+\FloatBarrier
+
+El orden de las transiciones permite estimar la ventaja a partir de las recompensas y los valores que predice el crítico (Figura \ref{fig:actor_critic}). La ventaja no interviene en la selección de la fase. Durante el entrenamiento, pondera el gradiente del logaritmo de la probabilidad de la fase registrada para aproximar el gradiente del objetivo $J(\theta)$ (Ecuación \eqref{eq:gradiente_politica}).
 
 \begingroup
 \clubpenalty=10000
@@ -1470,105 +1543,211 @@ La Figura \ref{fig:marl_interaction} muestra dos intersecciones vecinas y ejempl
     \begingroup
     \setstretch{1}
     \begin{tikzpicture}[
+        x=1cm, y=1cm,
         font=\sffamily\fontsize{9.5}{11.5}\selectfont,
-        asphalt/.style={fill=black!72,draw=none},
-        junctionA/.style={fill=catRosaSalmon!60,draw=catRosaSalmon!70!black,line width=1pt},
-        junctionB/.style={fill=seqNivelTres!72,draw=seqNivelTres!75!black,line width=1pt},
-        curb/.style={draw=black!90,line width=1pt},
-        lane/.style={draw=white!55,line width=0.8pt,dash pattern=on 5pt off 4pt},
-        movement/.style={-{Stealth[length=10pt,width=7pt]},draw=catAzulCielo,line width=2.7pt,line cap=round},
-        car/.style={rectangle,rounded corners=2pt,draw=black!88,fill=white,line width=0.8pt,minimum width=0.76cm,minimum height=0.38cm,inner sep=0pt},
-        agentA/.style={draw=catRosaSalmon!70!black,fill=catRosaSalmon!60,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt},
-        agentB/.style={draw=seqNivelTres!75!black,fill=seqNivelTres!72,rounded corners=2pt,line width=0.9pt,minimum width=2.45cm,minimum height=0.76cm,align=center,inner sep=4pt}
+        roadFill/.style={fill=black!10, draw=none},
+        sidewalk/.style={draw=black!5, line width=4.5pt, line cap=butt},
+        curb/.style={draw=black!48, line width=0.95pt, line cap=round},
+        lane/.style={draw=black!34, line width=0.75pt, dash pattern=on 4.5pt off 3.5pt},
+        crosswalk/.style={draw=white!88, line width=2.2pt, line cap=butt},
+        stopline/.style={draw=black!72, line width=1.8pt, line cap=butt},
+        laneArrow/.style={-{Stealth[length=4.5pt,width=3.6pt]}, draw=black!24, line width=1pt, line cap=round},
+        junctionA/.style={fill=catMelocoton!32, draw=catMelocoton!65!black, line width=0.8pt, rounded corners=4pt},
+        junctionB/.style={fill=catVerdeMenta!32, draw=catVerdeMenta!55!black, line width=0.8pt, rounded corners=4pt},
+        movement/.style={-{Stealth[length=9.5pt,width=6.8pt]}, draw=colVehiculo!90!black, line width=2pt, line cap=round},
+        agentShadow/.style={fill=black!12, draw=none, rounded corners=3.5pt, minimum width=2.35cm, minimum height=0.72cm},
+        agentA/.style={draw=catMelocoton!65!black, fill=catMelocoton!42, rounded corners=3.5pt, line width=0.9pt, minimum width=2.35cm, minimum height=0.72cm, align=center, inner sep=4pt, text=black!88},
+        agentB/.style={draw=catVerdeMenta!55!black, fill=catVerdeMenta!42, rounded corners=3.5pt, line width=0.9pt, minimum width=2.35cm, minimum height=0.72cm, align=center, inner sep=4pt, text=black!88},
+        carMoving/.pic={
+            \fill[black!18, rounded corners=2.4pt] (-0.37,-0.21) rectangle (0.41,0.17);
+            \path[draw=colVehiculo!95!black, fill=catAzulCielo!80!white, line width=0.75pt, rounded corners=2.4pt]
+                (-0.39,-0.19) rectangle (0.39,0.19);
+            \fill[catAzulCielo!55!white, rounded corners=1.2pt] (-0.17,-0.145) rectangle (0.14,0.145);
+            \fill[black!70] (0.08,-0.14) -- (0.24,-0.11) -- (0.24,0.11) -- (0.08,0.14) -- cycle;
+            \fill[black!52] (-0.25,-0.12) -- (-0.15,-0.135) -- (-0.15,0.135) -- (-0.25,0.12) -- cycle;
+            \fill[seqNivelUno!85!white] (0.35,-0.145) rectangle (0.385,-0.065);
+            \fill[seqNivelUno!85!white] (0.35,0.065) rectangle (0.385,0.145);
+        },
+        carWaiting/.pic={
+            \fill[black!18, rounded corners=2.4pt] (-0.37,-0.21) rectangle (0.41,0.17);
+            \path[draw=black!72, fill=white, line width=0.75pt, rounded corners=2.4pt]
+                (-0.39,-0.19) rectangle (0.39,0.19);
+            \fill[black!6, rounded corners=1.2pt] (-0.17,-0.145) rectangle (0.14,0.145);
+            \fill[black!70] (0.08,-0.14) -- (0.24,-0.11) -- (0.24,0.11) -- (0.08,0.14) -- cycle;
+            \fill[black!52] (-0.25,-0.12) -- (-0.15,-0.135) -- (-0.15,0.135) -- (-0.25,0.12) -- cycle;
+            \fill[colConflicto] (-0.385,-0.145) rectangle (-0.35,-0.065);
+            \fill[colConflicto] (-0.385,0.065) rectangle (-0.35,0.145);
+        },
+        sigGreen/.pic={
+            \fill[black!15, rounded corners=2pt] (-0.11,-0.26) rectangle (0.15,0.22);
+            \path[draw=black!85, fill=black!82, line width=0.6pt, rounded corners=2pt] (-0.13,-0.24) rectangle (0.13,0.24);
+            \fill[black!55] (0,0.105) circle (0.075);
+            \fill[catVerdeMenta!45] (0,-0.105) circle (0.105);
+            \fill[catVerdeMenta] (0,-0.105) circle (0.075);
+        },
+        sigRed/.pic={
+            \fill[black!15, rounded corners=2pt] (-0.11,-0.26) rectangle (0.15,0.22);
+            \path[draw=black!85, fill=black!82, line width=0.6pt, rounded corners=2pt] (-0.13,-0.24) rectangle (0.13,0.24);
+            \fill[catRosaSalmon!45] (0,0.105) circle (0.105);
+            \fill[catRosaSalmon] (0,0.105) circle (0.075);
+            \fill[black!55] (0,-0.105) circle (0.075);
+        }
     ]
-        \def\roadW{2.7}
+        \def\crossOne{-3.6}
+        \def\crossTwo{3.6}
+        \def\roadW{2.2}
         \pgfmathsetmacro{\halfRoad}{\roadW/2}
-        \def\roadY{-1.3}
-        \def\crossOne{-4}
-        \def\crossTwo{4}
-        \def\roadEnd{7.3}
-        \def\armEnd{2.0}
-        \def\armBottom{-5.1}
-        \pgfmathsetmacro{\pathY}{\roadY-\halfRoad/2}
+        \pgfmathsetmacro{\laneOff}{\halfRoad/2}
+        \def\roadEnd{6.9}
+        \def\armTop{3.65}
+        \def\armBot{-3.65}
+        \def\cornerR{0.35}
+        \def\stopOff{1.56}
 
-        % Corredor y brazos de igual ancho; la línea central separa los sentidos.
-        \fill[asphalt] (-\roadEnd,{\roadY-\halfRoad}) rectangle (\roadEnd,{\roadY+\halfRoad});
-        \foreach \x in {\crossOne,\crossTwo}{
-            \fill[asphalt] ({\x-\halfRoad},\armBottom) rectangle ({\x+\halfRoad},\armEnd);
+        % --- Capa 1: Calzada y cuadrantes curvos en las esquinas ---
+        \fill[roadFill] (-\roadEnd,-\halfRoad) rectangle (\roadEnd,\halfRoad);
+        \foreach \cx in {\crossOne,\crossTwo}{
+            \fill[roadFill] ({\cx-\halfRoad},\armBot) rectangle ({\cx+\halfRoad},\armTop);
+            \fill[roadFill] ({\cx-\halfRoad-\cornerR},\halfRoad) .. controls ({\cx-\halfRoad-0.15},\halfRoad) and ({\cx-\halfRoad},{\halfRoad+0.15}) .. ({\cx-\halfRoad},{\halfRoad+\cornerR}) -- ({\cx-\halfRoad},\halfRoad) -- cycle;
+            \fill[roadFill] ({\cx+\halfRoad+\cornerR},\halfRoad) .. controls ({\cx+\halfRoad+0.15},\halfRoad) and ({\cx+\halfRoad},{\halfRoad+0.15}) .. ({\cx+\halfRoad},{\halfRoad+\cornerR}) -- ({\cx+\halfRoad},\halfRoad) -- cycle;
+            \fill[roadFill] ({\cx-\halfRoad-\cornerR},-\halfRoad) .. controls ({\cx-\halfRoad-0.15},-\halfRoad) and ({\cx-\halfRoad},{-\halfRoad-0.15}) .. ({\cx-\halfRoad},{-\halfRoad-\cornerR}) -- ({\cx-\halfRoad},-\halfRoad) -- cycle;
+            \fill[roadFill] ({\cx+\halfRoad+\cornerR},-\halfRoad) .. controls ({\cx+\halfRoad+0.15},-\halfRoad) and ({\cx+\halfRoad},{-\halfRoad-0.15}) .. ({\cx+\halfRoad},{-\halfRoad-\cornerR}) -- ({\cx+\halfRoad},-\halfRoad) -- cycle;
         }
 
-        % Bordes de calzada, interrumpidos en los cruces.
-        \foreach \y in {\roadY-\halfRoad,\roadY+\halfRoad}{
-            \draw[curb] (-\roadEnd,\y) -- ({\crossOne-\halfRoad},\y);
-            \draw[curb] ({\crossOne+\halfRoad},\y) -- ({\crossTwo-\halfRoad},\y);
-            \draw[curb] ({\crossTwo+\halfRoad},\y) -- (\roadEnd,\y);
-        }
-        \draw[curb] (-\roadEnd,{\roadY-\halfRoad}) -- (-\roadEnd,{\roadY+\halfRoad});
-        \draw[curb] (\roadEnd,{\roadY-\halfRoad}) -- (\roadEnd,{\roadY+\halfRoad});
-        \foreach \x in {\crossOne,\crossTwo}{
-            \draw[curb] ({\x-\halfRoad},\armBottom) -- ({\x-\halfRoad},{\roadY-\halfRoad});
-            \draw[curb] ({\x+\halfRoad},\armBottom) -- ({\x+\halfRoad},{\roadY-\halfRoad});
-            \draw[curb] ({\x-\halfRoad},{\roadY+\halfRoad}) -- ({\x-\halfRoad},\armEnd);
-            \draw[curb] ({\x+\halfRoad},{\roadY+\halfRoad}) -- ({\x+\halfRoad},\armEnd);
-            \draw[curb] ({\x-\halfRoad},\armBottom) -- ({\x+\halfRoad},\armBottom);
-            \draw[curb] ({\x-\halfRoad},\armEnd) -- ({\x+\halfRoad},\armEnd);
-            \draw[lane] (\x,\armBottom) -- (\x,{\roadY-\halfRoad});
-            \draw[lane] (\x,{\roadY+\halfRoad}) -- (\x,\armEnd);
-        }
-        \draw[lane] (-\roadEnd,\roadY) -- ({\crossOne-\halfRoad},\roadY);
-        \draw[lane] ({\crossOne+\halfRoad},\roadY) -- ({\crossTwo-\halfRoad},\roadY);
-        \draw[lane] ({\crossTwo+\halfRoad},\roadY) -- (\roadEnd,\roadY);
-
-        % Líneas de detención solo en los dos accesos con vehículos en espera.
-        \draw[white!90,line width=1.5pt] ({\crossOne-\halfRoad},0.12) -- (\crossOne,0.12);
-        \draw[white!90,line width=1.5pt] (\crossTwo,-2.78) -- ({\crossTwo+\halfRoad},-2.78);
-
-        % Los colores del cruce identifican también a su agente local.
-        \fill[junctionA] ({\crossOne-\halfRoad},{\roadY-\halfRoad}) rectangle ({\crossOne+\halfRoad},{\roadY+\halfRoad});
-        \fill[junctionB] ({\crossTwo-\halfRoad},{\roadY-\halfRoad}) rectangle ({\crossTwo+\halfRoad},{\roadY+\halfRoad});
-        \node[agentA] (agentOne) at (\crossOne,2.75) {\textbf{Agente 1}};
-        \node[agentB] (agentTwo) at (\crossTwo,2.75) {\textbf{Agente 2}};
-        % Leaders externos vinculan cada agente con la esquina de su cruce;
-        % evitan confundirse con movimientos sobre la calzada.
-        \draw[catRosaSalmon!70!black,line width=0.8pt] (agentOne.west) -- (-5.8,2.75) -- (-5.8,0.22) -- (-5.35,0.05);
-        \fill[catRosaSalmon!70!black] (-5.35,0.05) circle (1.6pt);
-        \draw[seqNivelTres!75!black,line width=0.8pt] (agentTwo.east) -- (5.8,2.75) -- (5.8,0.22) -- (5.35,0.05);
-        \fill[seqNivelTres!75!black] (5.35,0.05) circle (1.6pt);
-        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries,text=black!85] at (\crossOne,-0.33) {Cruce 1};
-        \node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries,text=black!85] at (\crossTwo,-0.33) {Cruce 2};
-
-        % Dos accesos entrantes adicionales esperan antes de sus cruces.
-        % Norte -> sur: carril oeste; sur -> norte: carril este (circulación derecha).
-        \foreach \y in {0.55,1.55}{
-            \begin{scope}[shift={({\crossOne-0.675},\y)},rotate=-90,transform shape]
-                \node[car] at (0,0) {};
-                \fill[black!58] (-0.22,-0.105) rectangle (-0.035,0.105);
-                \fill[catAzulCielo!50] (0.035,-0.105) rectangle (0.22,0.105);
-            \end{scope}
-        }
-        \foreach \y in {-3.4,-4.45}{
-            \begin{scope}[shift={({\crossTwo+0.675},\y)},rotate=90,transform shape]
-                \node[car] at (0,0) {};
-                \fill[black!58] (-0.22,-0.105) rectangle (-0.035,0.105);
-                \fill[catAzulCielo!50] (0.035,-0.105) rectangle (0.22,0.105);
-            \end{scope}
-        }
-        \node[font=\sffamily\fontsize{9}{11}\selectfont\bfseries,text=black!80,anchor=west] at (-2.53,1.15) {En espera};
-        \node[font=\sffamily\fontsize{9}{11}\selectfont\bfseries,text=black!80,anchor=east] at (2.53,-3.92) {En espera};
-
-        % Movimiento ilustrativo directo: sale del cruce 1 y termina en la
-        % aproximación al cruce 2. Los vehículos quedan sobre esa misma trayectoria.
-        \draw[movement] (-6.65,\pathY) -- (2.58,\pathY);
-        \foreach \x in {-6.2,-4.8,-1.85,-0.3,1.2}{
-            \node[car] at (\x,\pathY) {};
-            \fill[black!58] (\x-0.22,\pathY-0.105) rectangle (\x-0.035,\pathY+0.105);
-            \fill[catAzulCielo!50] (\x+0.035,\pathY-0.105) rectangle (\x+0.22,\pathY+0.105);
+        % --- Capa 2: Veredas sutiles y cordones abiertos ---
+        \foreach \styleName in {sidewalk,curb}{
+            \draw[\styleName] (-\roadEnd,\halfRoad) -- ({\crossOne-\halfRoad-\cornerR},\halfRoad)
+                .. controls ({\crossOne-\halfRoad-0.15},\halfRoad) and ({\crossOne-\halfRoad},{\halfRoad+0.15}) .. ({\crossOne-\halfRoad},{\halfRoad+\cornerR})
+                -- ({\crossOne-\halfRoad},\armTop);
+            \draw[\styleName] (-\roadEnd,-\halfRoad) -- ({\crossOne-\halfRoad-\cornerR},-\halfRoad)
+                .. controls ({\crossOne-\halfRoad-0.15},-\halfRoad) and ({\crossOne-\halfRoad},{-\halfRoad-0.15}) .. ({\crossOne-\halfRoad},{-\halfRoad-\cornerR})
+                -- ({\crossOne-\halfRoad},\armBot);
+            \draw[\styleName] ({\crossOne+\halfRoad},\armTop) -- ({\crossOne+\halfRoad},{\halfRoad+\cornerR})
+                .. controls ({\crossOne+\halfRoad},{\halfRoad+0.15}) and ({\crossOne+\halfRoad+0.15},\halfRoad) .. ({\crossOne+\halfRoad+\cornerR},\halfRoad)
+                -- ({\crossTwo-\halfRoad-\cornerR},\halfRoad)
+                .. controls ({\crossTwo-\halfRoad-0.15},\halfRoad) and ({\crossTwo-\halfRoad},{\halfRoad+0.15}) .. ({\crossTwo-\halfRoad},{\halfRoad+\cornerR})
+                -- ({\crossTwo-\halfRoad},\armTop);
+            \draw[\styleName] ({\crossOne+\halfRoad},\armBot) -- ({\crossOne+\halfRoad},{-\halfRoad-\cornerR})
+                .. controls ({\crossOne+\halfRoad},{-\halfRoad-0.15}) and ({\crossOne+\halfRoad+0.15},-\halfRoad) .. ({\crossOne+\halfRoad+\cornerR},-\halfRoad)
+                -- ({\crossTwo-\halfRoad-\cornerR},-\halfRoad)
+                .. controls ({\crossTwo-\halfRoad-0.15},-\halfRoad) and ({\crossTwo-\halfRoad},{-\halfRoad-0.15}) .. ({\crossTwo-\halfRoad},{-\halfRoad-\cornerR})
+                -- ({\crossTwo-\halfRoad},\armBot);
+            \draw[\styleName] (\roadEnd,\halfRoad) -- ({\crossTwo+\halfRoad+\cornerR},\halfRoad)
+                .. controls ({\crossTwo+\halfRoad+0.15},\halfRoad) and ({\crossTwo+\halfRoad},{\halfRoad+0.15}) .. ({\crossTwo+\halfRoad},{\halfRoad+\cornerR})
+                -- ({\crossTwo+\halfRoad},\armTop);
+            \draw[\styleName] (\roadEnd,-\halfRoad) -- ({\crossTwo+\halfRoad+\cornerR},-\halfRoad)
+                .. controls ({\crossTwo+\halfRoad+0.15},-\halfRoad) and ({\crossTwo+\halfRoad},{-\halfRoad-0.15}) .. ({\crossTwo+\halfRoad},{-\halfRoad-\cornerR})
+                -- ({\crossTwo+\halfRoad},\armBot);
         }
 
-        % Etiqueta breve del acceso de llegada, fuera de la calzada.
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont,align=center,text=black!85] (llegada) at (0.2,-3.05) {Arribos al cruce 2};
-        \draw[white,line width=1.05pt] (llegada.north) -- (2.34,\pathY);
-        \fill[white,draw=black!55,line width=0.4pt] (2.34,\pathY) circle (1.55pt);
+        % --- Capa 3: Zonas de cruce, divisorias y banda de flujo ---
+        \filldraw[junctionA] ({\crossOne-1.04},-1.04) rectangle ({\crossOne+1.04},1.04);
+        \filldraw[junctionB] ({\crossTwo-1.04},-1.04) rectangle ({\crossTwo+1.04},1.04);
+
+        % Líneas divisorias de sentido
+        \draw[lane] (-\roadEnd,0) -- ({\crossOne-\halfRoad},0);
+        \draw[lane] ({\crossOne+\halfRoad},0) -- ({\crossTwo-\halfRoad},0);
+        \draw[lane] ({\crossTwo+\halfRoad},0) -- (\roadEnd,0);
+        \foreach \cx in {\crossOne,\crossTwo}{
+            \draw[lane] (\cx,\armBot) -- (\cx,-\halfRoad);
+            \draw[lane] (\cx,\halfRoad) -- (\cx,\armTop);
+        }
+
+        % Sendas peatonales discretas en los cuatro accesos de cada cruce
+        \foreach \cx in {\crossOne,\crossTwo}{
+            \foreach \off in {-0.84,-0.42,0,0.42,0.84}{
+                \draw[crosswalk] ({\cx+\off},1.16) -- ({\cx+\off},1.42);
+                \draw[crosswalk] ({\cx+\off},-1.16) -- ({\cx+\off},-1.42);
+                \draw[crosswalk] ({\cx-1.16},\off) -- ({\cx-1.42},\off);
+                \draw[crosswalk] ({\cx+1.16},\off) -- ({\cx+1.42},\off);
+            }
+        }
+
+        % Líneas de detención en los accesos relevantes
+        \draw[stopline] ({\crossOne-\halfRoad},\stopOff) -- (\crossOne,\stopOff);
+        \draw[stopline] ({\crossOne-\stopOff},-\halfRoad) -- ({\crossOne-\stopOff},0);
+        \draw[stopline] ({\crossTwo-\stopOff},-\halfRoad) -- ({\crossTwo-\stopOff},0);
+        \draw[stopline] (\crossTwo,-\stopOff) -- ({\crossTwo+\halfRoad},-\stopOff);
+
+        % Flechas direccionales tenues en carriles libres (circulación por la derecha)
+        \draw[laneArrow] (-5.35,\laneOff) -- (-6.05,\laneOff);
+        \draw[laneArrow] (0.55,\laneOff) -- (-0.45,\laneOff);
+        \draw[laneArrow] (6.15,\laneOff) -- (5.35,\laneOff);
+        \draw[laneArrow] (5.35,-\laneOff) -- (6.15,-\laneOff);
+        \draw[laneArrow] ({\crossOne+\laneOff},2.15) -- ({\crossOne+\laneOff},2.95);
+        \draw[laneArrow] ({\crossOne-\laneOff},-2.15) -- ({\crossOne-\laneOff},-2.95);
+        \draw[laneArrow] ({\crossOne+\laneOff},-2.95) -- ({\crossOne+\laneOff},-2.15);
+        \draw[laneArrow] ({\crossTwo-\laneOff},2.95) -- ({\crossTwo-\laneOff},2.15);
+        \draw[laneArrow] ({\crossTwo+\laneOff},2.15) -- ({\crossTwo+\laneOff},2.95);
+        \draw[laneArrow] ({\crossTwo-\laneOff},-2.15) -- ({\crossTwo-\laneOff},-2.95);
+
+        % --- Capa 4: Vector de movimiento habilitado ---
+        \draw[movement] (-6.65,-\laneOff) -- (2.40,-\laneOff);
+
+        % --- Capa 5: Vehículos ---
+        \foreach \vx in {-6.05,-3.75,-1.35,0.05,1.40}{
+            \pic at (\vx,-\laneOff) {carMoving};
+        }
+        \foreach \vy in {2.15,3.12}{
+            \pic[rotate=-90] at ({\crossOne-\laneOff},\vy) {carWaiting};
+        }
+        \foreach \vy in {-2.15,-3.12}{
+            \pic[rotate=90] at ({\crossTwo+\laneOff},\vy) {carWaiting};
+        }
+
+        % --- Capa 6: Semáforos minimalistas ---
+        \draw[black!65, line width=0.9pt] (-5.18,-1.10) -- (-5.18,-1.50);
+        \pic at (-5.18,-1.50) {sigGreen};
+        \draw[black!65, line width=0.9pt] ({\crossOne-\halfRoad},\stopOff) -- (-5.02,\stopOff);
+        \pic at (-5.02,\stopOff) {sigRed};
+        \draw[black!65, line width=0.9pt] ({\crossTwo+\halfRoad},-\stopOff) -- (5.02,-\stopOff);
+        \pic at (5.02,-\stopOff) {sigRed};
+
+        % --- Capa 7: Etiquetas, tarjetas de agentes, conectores y leyenda ---
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, text=black!85] at (\crossOne,0.52) {Cruce 1};
+        \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, text=black!85] at (\crossTwo,0.52) {Cruce 2};
+
+        % Tarjetas de agentes con sombra suave
+        \node[agentShadow] at ({\crossOne+0.04},4.34) {};
+        \node[agentShadow] at ({\crossTwo+0.04},4.34) {};
+        \node[agentA] (agentOne) at (\crossOne,4.38) {\textbf{Agente 1}};
+        \node[agentB] (agentTwo) at (\crossTwo,4.38) {\textbf{Agente 2}};
+
+        % Conectores internos simétricos hacia las esquinas de cada cruce
+        \draw[catMelocoton!65!black, line width=0.95pt, rounded corners=5pt]
+            (agentOne.east) -- (-2.05,4.38) -- (-2.05,1.53) -- (-2.56,1.04);
+        \fill[white] (-2.56,1.04) circle (2.8pt);
+        \fill[catMelocoton!65!black] (-2.56,1.04) circle (1.9pt);
+
+        \draw[catVerdeMenta!55!black, line width=0.95pt, rounded corners=5pt]
+            (agentTwo.west) -- (2.05,4.38) -- (2.05,1.53) -- (2.56,1.04);
+        \fill[white] (2.56,1.04) circle (2.8pt);
+        \fill[catVerdeMenta!55!black] (2.56,1.04) circle (1.9pt);
+
+        % Corchetes finos y rótulos de colas en espera
+        \draw[black!55, line width=0.75pt] (-4.82,1.98) -- (-4.92,1.98) -- (-4.92,3.46) -- (-4.82,3.46);
+        \draw[black!55, line width=0.75pt] (-4.92,2.72) -- (-5.04,2.72);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!80, anchor=east] at (-5.10,2.72) {En espera};
+
+        \draw[black!55, line width=0.75pt] (4.82,-1.98) -- (4.92,-1.98) -- (4.92,-3.46) -- (4.82,-3.46);
+        \draw[black!55, line width=0.75pt] (4.92,-2.72) -- (5.04,-2.72);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!80, anchor=west] at (5.10,-2.72) {En espera};
+
+        % Anotación de arribos al cruce 2 con línea guía contrastada
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, align=center] (llegada) at (0.15,-2.02) {Arribos al cruce 2};
+        \draw[colVehiculo!90!black, line width=0.85pt] (llegada.north) -- (1.88,-0.78);
+        \fill[white] (1.88,-0.78) circle (2.7pt);
+        \fill[colVehiculo!90!black] (1.88,-0.78) circle (1.8pt);
+
+        % Leyenda compacta sin recuadro ni fondo, centrada respecto a x=0
+        \pic[scale=0.66] at (-5.64,-4.35) {carMoving};
+        \node[anchor=base west, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, inner sep=0pt] at (-5.26,-4.44) {Vehículo en circulación};
+
+        \pic[scale=0.66] at (-1.34,-4.35) {carWaiting};
+        \node[anchor=base west, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, inner sep=0pt] at (-0.96,-4.44) {Vehículo en espera};
+
+        \draw[-{Stealth[length=6pt,width=4.5pt]}, draw=colVehiculo!90!black, line width=1.35pt, line cap=round] (2.14,-4.35) -- (2.82,-4.35);
+        \node[anchor=base west, font=\sffamily\fontsize{8.5}{10}\selectfont, text=black!85, inner sep=0pt] at (2.94,-4.44) {Movimiento habilitado};
     \end{tikzpicture}
     \endgroup
     \caption[Movimiento entre intersecciones vecinas]{Ejemplo conceptual del movimiento de vehículos entre dos intersecciones vecinas.}
@@ -1663,10 +1842,10 @@ Los algoritmos multiagente pueden clasificarse según la información disponible
         \draw[dashed, draw=gray!70, rounded corners, fill=gray!5] (-7.7, -1.1) rectangle (0.7, 4.0);
 
         % Estado Global
-        \node[box, fill=colEntorno!18, draw=colEntorno!75!black, minimum width=4.0cm, minimum height=0.95cm] (estado) at (-3.5, 3.25) {Estado Global ($s$)};
+        \node[box, fill=colEntorno!18, draw=colEntorno!75!black, minimum width=4.0cm, minimum height=0.95cm] (estado) at (-3.5, 3.32) {Estado Global ($s$)};
 
         % Crítico centralizado
-        \node[critic] (critico) at (-3.5, 1.55) {Crítico centralizado\\$V_\phi(s)$};
+        \node[critic] (critico) at (-3.5, 1.70) {Crítico centralizado\\$V_\phi(s)$};
 
         % Actores
         \node[actor] (actor1) at (-5.35, -0.25) {Actor 1\\$\pi_{\theta_1}$};
@@ -1675,10 +1854,10 @@ Los algoritmos multiagente pueden clasificarse según la información disponible
 
         % Conexiones Entrenamiento
         \draw[arr] (estado) -- (critico);
-        \draw[arr, dashed, draw=colConflicto!80!black] (critico.200) -| (actor1.north);
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=east] at (-5.45, 0.72) {Ventaja /\\valor};
-        \draw[arr, dashed, draw=colConflicto!80!black] (critico.340) -| (actor2.north);
-        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=west] at (-1.55, 0.72) {Ventaja /\\valor};
+        \draw[arr, dashed, draw=colConflicto!80!black] (critico.south -| actor1.north) -- (actor1.north);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=east] at (-5.55, 0.69) {Ventaja /\\valor};
+        \draw[arr, dashed, draw=colConflicto!80!black] (critico.south -| actor2.north) -- (actor2.north);
+        \node[font=\sffamily\fontsize{8.5}{10}\selectfont, text=colConflicto!80!black, align=center, anchor=west] at (-1.45, 0.69) {Ventaja /\\valor};
 
         \draw[arr] (-5.35, -1.65) -- node[left, lbl] {$o_1$} (actor1);
         \draw[arr] (-1.65, -1.65) -- node[right, lbl] {$o_n$} (actor2);

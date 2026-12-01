@@ -24,7 +24,7 @@ La Figura \ref{fig:uml_entorno_agentes} organiza las responsabilidades del entor
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize,
+  font=\sffamily\fontsize{8.5}{10}\selectfont,
   node distance=0.8cm and 2cm,
   >=Stealth,
   umlclass/.style={
@@ -117,7 +117,7 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
 \begingroup
 \setstretch{1}
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize,
+  font=\sffamily\fontsize{8.5}{10}\selectfont,
   node distance=0.6cm and 0.45cm,
   >=Stealth,
   umlclass/.style={
@@ -176,7 +176,7 @@ El cálculo de la señal de recompensa se desacopla del bucle principal del ento
   \draw[->, thick, line width=1pt] (diffacc) -- (rewardfn);
   \draw[->, thick, line width=1pt] (neighavg) -- (rewardfn);
   \draw[->, thick, line width=1pt] (neighrel) -- (rewardfn);
-  \draw[-{Stealth[length=5pt]}, dashed, thick, line width=0.8pt] (neighrel.south west) -- ++(0,-0.55cm) coordinate (componeA2Right) -- node[above, font=\sffamily\scriptsize] {compone} (neighavg.south |- componeA2Right) -- (neighavg.south);
+  \draw[-{Stealth[length=5pt]}, dashed, thick, line width=0.8pt] (neighrel.south west) -- ++(0,-0.55cm) coordinate (componeA2Right) -- node[above, font=\sffamily\fontsize{8.5}{10}\selectfont] {compone} (neighavg.south |- componeA2Right) -- (neighavg.south);
 
 \end{tikzpicture}
 \endgroup

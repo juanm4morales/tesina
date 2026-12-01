@@ -4,7 +4,7 @@
 \setlength{\parindent}{0pt}
 \begin{tikzpicture}[
   x=0.108cm, y=1cm,
-  font=\sffamily,
+  font=\sffamily\fontsize{8.5}{10}\selectfont,
   verde/.style={draw=catVerdeMenta!60!black, fill=colSemaforoVerde, line width=0.5pt},
   amarillo/.style={draw=seqNivelUno!80!black, fill=colSemaforoAmarillo, line width=0.5pt},
   rojo/.style={draw=catRosaSalmon!90!black, fill=colSemaforoRojo, line width=0.5pt},
@@ -20,99 +20,99 @@
   % -------------------------------------------------------------
   % FILA 1: Secuencia común (y = 4.0)
   % -------------------------------------------------------------
-  \node[anchor=east, align=right, font=\sffamily\footnotesize, text width=3.3cm] at (-2, 4.0) {
-    \textbf{Secuencia común}\\
-    \scriptsize $3\times1$, $3\times3$ y\\
-    \scriptsize 13 cruces de $4\times4\_H$
+  \node[anchor=east, align=right, font=\sffamily\fontsize{8.5}{10}\selectfont, text width=3.3cm] at (-2, 4.0) {
+    {\fontsize{9.5}{11.5}\selectfont\bfseries Secuencia común}\\
+    $3\times1$, $3\times3$ y\\
+    13 cruces de $4\times4\_H$
   };
 
   % V1 (0-41)
   \filldraw[verde] (0, 3.62) rectangle (41, 4.38);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (20.5, 4.0) {$V_1 = 41\text{ s}$ \normalfont\footnotesize(Norte--Sur)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90] at (20.5, 4.0) {$V_1 = 41\text{ s}$ {\normalfont(Norte--Sur)}};
 
   % A1 (41-45)
   \filldraw[amarillo] (41, 3.62) rectangle (45, 4.38);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (43, 4.0) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (43, 4.0) {4};
 
   % V2 (45-86)
   \filldraw[verde] (45, 3.62) rectangle (86, 4.38);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (65.5, 4.0) {$V_2 = 41\text{ s}$ \normalfont\footnotesize(Este--Oeste)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90] at (65.5, 4.0) {$V_2 = 41\text{ s}$ {\normalfont(Este--Oeste)}};
 
   % A2 (86-90)
   \filldraw[amarillo] (86, 3.62) rectangle (90, 4.38);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (88, 4.0) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (88, 4.0) {4};
 
   % -------------------------------------------------------------
   % FILA 2: Intersección C1 (y = 2.1)
   % -------------------------------------------------------------
-  \node[anchor=east, align=right, font=\sffamily\footnotesize, text width=3.3cm] at (-2, 2.1) {
-    \textbf{Intersección C1}\\
-    \scriptsize $4\times4\_H$ (3 fases verdes)
+  \node[anchor=east, align=right, font=\sffamily\fontsize{8.5}{10}\selectfont, text width=3.3cm] at (-2, 2.1) {
+    {\fontsize{9.5}{11.5}\selectfont\bfseries Intersección C1}\\
+    $4\times4\_H$ (3 fases verdes)
   };
 
   % V1 (0-36)
   \filldraw[verde] (0, 1.72) rectangle (36, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (18, 2.1) {$V_1 = 36\text{ s}$ \normalfont\footnotesize(Norte--Sur)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90] at (18, 2.1) {$V_1 = 36\text{ s}$ {\normalfont(Norte--Sur)}};
 
   % A1 (36-40)
   \filldraw[amarillo] (36, 1.72) rectangle (40, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (38, 2.1) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (38, 2.1) {4};
 
   % V2 (40-76)
   \filldraw[verde] (40, 1.72) rectangle (76, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (58, 2.1) {$V_2 = 36\text{ s}$ \normalfont\footnotesize(Este--Oeste)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90] at (58, 2.1) {$V_2 = 36\text{ s}$ {\normalfont(Este--Oeste)}};
 
   % A2 (76-80)
   \filldraw[amarillo] (76, 1.72) rectangle (80, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (78, 2.1) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (78, 2.1) {4};
 
   % V3 (80-86)
   \filldraw[verde] (80, 1.72) rectangle (86, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90, inner sep=0pt] at (83, 2.1) {$V_3$};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90, inner sep=0pt] at (83, 2.1) {$V_3$};
   % A3 (86-90)
   \filldraw[amarillo] (86, 1.72) rectangle (90, 2.48);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (88, 2.1) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (88, 2.1) {4};
 
   % La llamada apunta al verde V3 desde el espacio libre superior.
   \draw[flecha] (93.7, 2.95) -- (83, 2.52);
-  \node[anchor=west, font=\sffamily\scriptsize, align=left, inner sep=1pt] at (94.2, 2.95) {Giro protegido\\($V_3 = 6\text{ s}$)};
+  \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont, align=left, inner sep=1pt] at (94.2, 2.95) {Giro protegido\\($V_3 = 6\text{ s}$)};
 
   % -------------------------------------------------------------
   % FILA 3: Intersecciones C4 y D1 (y = 0.2)
   % -------------------------------------------------------------
-  \node[anchor=east, align=right, font=\sffamily\footnotesize, text width=3.3cm] at (-2, 0.2) {
-    \textbf{Cruces C4 y D1}\\
-    \scriptsize $4\times4\_H$ (con todo rojo)
+  \node[anchor=east, align=right, font=\sffamily\fontsize{8.5}{10}\selectfont, text width=3.3cm] at (-2, 0.2) {
+    {\fontsize{9.5}{11.5}\selectfont\bfseries Cruces C4 y D1}\\
+    $4\times4\_H$ (con todo rojo)
   };
 
   % V1 (0-41)
   \filldraw[verde] (0, -0.18) rectangle (41, 0.58);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (20.5, 0.2) {$V_1 = 41\text{ s}$ \normalfont\footnotesize(Acceso principal)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90] at (20.5, 0.2) {$V_1 = 41\text{ s}$ {\normalfont(Acceso principal)}};
 
   % A1 (41-45)
   \filldraw[amarillo] (41, -0.18) rectangle (45, 0.58);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (43, 0.2) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (43, 0.2) {4};
 
   % V2 (45-85)
   \filldraw[verde] (45, -0.18) rectangle (85, 0.58);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!90] at (65, 0.2) {$V_2 = 40\text{ s}$ \normalfont\scriptsize(Acceso transversal)};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!90, inner sep=0pt] at (65, 0.2) {$V_2 = 40\text{ s}$ {\normalfont(Acceso transversal)}};
 
   % A2 (85-89)
   \filldraw[amarillo] (85, -0.18) rectangle (89, 0.58);
-  \node[font=\sffamily\scriptsize\bfseries, text=black!85, inner sep=0pt] at (87, 0.2) {4};
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, text=black!85, inner sep=0pt] at (87, 0.2) {4};
 
   % R (89-90)
   \filldraw[rojo] (89, -0.18) rectangle (90, 0.58);
   % LLAMADA A TODO ROJO DESDE LA DERECHA (¡Cero interferencia vertical!)
   \draw[flecha] (94, 0.2) -- (90.3, 0.2);
-  \node[anchor=west, font=\sffamily\scriptsize\bfseries, align=left, text=colSemaforoRojo!80!black, inner sep=1pt] at (94.2, 0.2) {Todo rojo\\($R = 1\text{ s}$)};
+  \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont\bfseries, align=left, text=colSemaforoRojo!80!black, inner sep=1pt] at (94.2, 0.2) {Todo rojo\\($R = 1\text{ s}$)};
 
   % -------------------------------------------------------------
   % EJE DE TIEMPO
   % -------------------------------------------------------------
-  \draw[draw=black!70, line width=0.6pt, ->] (0, -0.6) -- (93, -0.6) node[right, font=\sffamily\scriptsize] {$t\text{ (s)}$};
+  \draw[draw=black!70, line width=0.6pt, ->] (0, -0.6) -- (93, -0.6) node[right, font=\sffamily\fontsize{8.5}{10}\selectfont] {$t\text{ (s)}$};
   \foreach \t in {0, 15, 30, 45, 60, 75, 90} {
-    \draw[line width=0.6pt, draw=black!70] (\t, -0.6) -- (\t, -0.72) node[below, font=\sffamily\scriptsize] {\t};
+    \draw[line width=0.6pt, draw=black!70] (\t, -0.6) -- (\t, -0.72) node[below, font=\sffamily\fontsize{8.5}{10}\selectfont] {\t};
   }
   \foreach \t in {5, 10, 20, 25, 35, 40, 50, 55, 65, 70, 80, 85} {
     \draw[line width=0.4pt, draw=black!40] (\t, -0.6) -- (\t, -0.68);
@@ -121,19 +121,19 @@
   % -------------------------------------------------------------
   % LEYENDA INFERIOR
   % -------------------------------------------------------------
-  \node[anchor=west, font=\sffamily\footnotesize] at (0, -1.5) {
+  \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (0, -1.5) {
     \tikz[x=1cm,y=1cm,baseline=-0.6ex]{
       \filldraw[verde] (0, -0.15) rectangle (0.5, 0.15);
     }\;\textbf{Verde ($V$)}
   };
 
-  \node[anchor=west, font=\sffamily\footnotesize] at (36, -1.5) {
+  \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (36, -1.5) {
     \tikz[x=1cm,y=1cm,baseline=-0.6ex]{
       \filldraw[amarillo] (0, -0.15) rectangle (0.5, 0.15);
     }\;\textbf{Amarillo ($A$): 4 s}
   };
 
-  \node[anchor=west, font=\sffamily\footnotesize] at (68, -1.5) {
+  \node[anchor=west, font=\sffamily\fontsize{8.5}{10}\selectfont] at (68, -1.5) {
     \tikz[x=1cm,y=1cm,baseline=-0.6ex]{
       \filldraw[rojo] (0, -0.15) rectangle (0.5, 0.15);
     }\;\textbf{Todo rojo ($R$): 1 s}
