@@ -106,12 +106,12 @@ Las flechas de la Figura \ref{fig:movimientos_fases_interseccion} trazan los doc
             \draw[-{Stealth[length=6.5pt,width=4.8pt]}, black!48, line width=0.85pt] (4.65,3.65) -- (4.65,4.35);
             \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, black!55] at (4.65,3.35) {N};
         \end{tikzpicture}}
-    \caption[Movimientos vehiculares en una intersección de cuatro accesos]{Movimientos vehiculares en una intersección con circulación por la derecha. Los carriles de entrada se numeran en sentido antihorario a partir del carril interior del acceso norte.}
+    \caption[Movimientos vehiculares en una intersección de cuatro accesos]{Movimientos vehiculares en una intersección con circulación por la derecha. Los carriles de entrada se numeran en sentido antihorario a partir del carril interior del acceso norte. Los colores facilitan el seguimiento de las trayectorias.}
     \label{fig:movimientos_fases_interseccion}
 \end{figure}
 
 \Needspace{3\baselineskip}
-La Figura \ref{fig:conflictos_interseccion} distingue tres formas en que esas trayectorias interactúan. Dos trayectorias se intersectan en un cruce, dos corrientes se unen en una convergencia y una corriente se divide en una divergencia. Estas interacciones ayudan a determinar qué movimientos pueden compartir una \gls{fase}.
+La Figura \ref{fig:conflictos_interseccion} distingue tres formas en que esas trayectorias interactúan. Dos trayectorias se intersectan en un cruce, dos corrientes se unen en una convergencia y una corriente se divide en una divergencia. Estas interacciones ayudan a determinar qué movimientos pueden habilitarse simultáneamente con seguridad en una misma \gls{fase}.
 
 \begin{figure}[!htb]
     \centering
@@ -930,11 +930,11 @@ Después de ejecutar $a_t$ en $s_t$, el entorno devuelve la recompensa $r_{t+1}$
 En la Ecuación \eqref{eq:actor_critic_td}, el factor $(1-d_{t+1})$ anula la contribución del estado siguiente ante transiciones terminales. Cuando $V_\phi$ aproxima adecuadamente el valor real $V^\pi$ (notación equivalente a $v_\pi$; de igual modo se escribirá $Q^\pi$ por $q_\pi$ en lo que sigue), $\delta_t$ actúa como un estimador de un paso de la \gls{ventaja}. La Ecuación \eqref{eq:funcion_ventaja} define la ventaja como la diferencia entre el retorno esperado al elegir una acción y seguir luego la política $\pi$ y el retorno esperado al seguir esa misma política desde el estado. Un valor positivo de $\delta_t$ sugiere que la fase ejecutada superó la estimación actual del crítico para ese estado, mientras que uno negativo sugiere lo contrario. El crítico ajusta sus parámetros $\phi$ minimizando el error temporal, mientras que el actor utiliza esta misma señal $\delta_t$ para modular la actualización de la política según la Ecuación \eqref{eq:actor_critic_update}.
 \begin{equation}
     \theta \leftarrow \theta + \alpha_\theta\,\delta_t\,
-    \nabla_\theta \log \pi_\theta(a_t\mid s_t).
+    \nabla_\theta \ln \pi_\theta(a_t\mid s_t).
     \label{eq:actor_critic_update}
 \end{equation}
 \endgroup
-En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de aprendizaje del actor y $\nabla_\theta \log \pi_\theta(a_t\mid s_t)$ indica cómo cambiar sus parámetros para aumentar la probabilidad de la acción elegida. Un error $\delta_t$ positivo favorece esa acción, mientras que uno negativo reduce su probabilidad. Los métodos posteriores emplean estimadores de ventaja de varios pasos, como \glsdisp{acr-gae}{Estimación Generalizada de Ventaja (\glsentryuseri{acr-gae}, \glsentryshort{acr-gae})}, y procesan conjuntos de transiciones llamados \glsdisp{batch_entrenamiento}{lotes} (\textit{batches}). La Figura \ref{fig:actor_critic} sintetiza el flujo operativo entre actor y entorno y muestra el circuito de evaluación del crítico, que produce el error temporal o la ventaja usados para actualizar el actor.
+En la Ecuación \eqref{eq:actor_critic_update}, $\alpha_\theta>0$ es la tasa de aprendizaje del actor y $\nabla_\theta \ln \pi_\theta(a_t\mid s_t)$ indica cómo cambiar sus parámetros para aumentar la probabilidad de la acción elegida. Un error $\delta_t$ positivo favorece esa acción, mientras que uno negativo reduce su probabilidad. Los métodos posteriores emplean estimadores de ventaja de varios pasos, como \glsdisp{acr-gae}{Estimación Generalizada de Ventaja (\glsentryuseri{acr-gae}, \glsentryshort{acr-gae})}, y procesan conjuntos de transiciones llamados \glsdisp{batch_entrenamiento}{lotes} (\textit{batches}). La Figura \ref{fig:actor_critic} sintetiza el flujo operativo entre actor y entorno y muestra el circuito de evaluación del crítico, que produce el error temporal o la ventaja usados para actualizar el actor.
 
 \begin{figure}[!htbp]
     \centering
@@ -1423,7 +1423,7 @@ La Figura \ref{fig:red_politica} muestra el lote de trayectorias $\mathcal{B}$, 
         \draw[flujo] (critic.north |- 0,0.35) -- node[etiqueta, left=2pt] {$s_t, s_{t+1}$} (critic.north);
         \draw[flujo] (5.50,0.35) -- node[etiqueta, right=2pt] {$r_{t+1}, d_{t+1}$} (adv.north);
 
-        \draw[flujo] (policyBatch.south) -- node[etiqueta, right=3pt] {$\log \pi_\theta(a_t\mid s_t)$} (update.north);
+        \draw[flujo] (policyBatch.south) -- node[etiqueta, right=3pt] {$\ln \pi_\theta(a_t\mid s_t)$} (update.north);
         \draw[flujo] (critic.east) -- node[etiqueta, above=2pt] {$V_\phi$} (adv.west);
         \draw[flujo] (adv.south) |- node[etiqueta, right=3pt, pos=0.18] {$\hat{A}_t$} (update.east);
         \draw[gradiente] (update.west) -- (-7.15,-2.75) |- (policyBatch.west);
@@ -1458,7 +1458,7 @@ donde $\delta_t^V=r_{t+1}+\gamma(1-d_{t+1})V_\phi(s_{t+1})-V_\phi(s_t)$ es el re
 
 El Teorema del Gradiente de Política (\textit{Policy Gradient Theorem}) \cite{sutton1999policygradient} fundamenta la optimización directa del retorno esperado $J(\theta)$. Para reducir la varianza, se usa el valor del estado como línea de base: al restarlo del valor de la acción se obtiene la ventaja. El gradiente se aproxima mediante un promedio sobre un lote de transiciones:
 \begin{equation}
-    \nabla_\theta J(\theta) \approx \hat{\mathbb{E}}_t \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \hat{A}_t \right]
+    \nabla_\theta J(\theta) \approx \hat{\mathbb{E}}_t \left[ \nabla_\theta \ln \pi_\theta(a_t \mid s_t) \hat{A}_t \right]
     \label{eq:gradiente_politica}
 \end{equation}
 donde $\pi_\theta(a_t \mid s_t)$ denota la probabilidad asignada a la fase $a_t$ bajo los parámetros $\theta$, y $\hat{A}_t$ es la ventaja estimada mediante \acrshort{acr-gae}. La esperanza muestral promedia los productos correspondientes a las transiciones recolectadas. Una ventaja positiva favorece la probabilidad de la fase observada, mientras que una negativa la reduce; esta interpretación describe la dirección de la actualización, no garantiza que cada paso de entrenamiento aumente el retorno observado.
@@ -1467,12 +1467,12 @@ donde $\pi_\theta(a_t \mid s_t)$ denota la probabilidad asignada a la fase $a_t$
 
 Un paso de gradiente puede alterar las probabilidades de acción lo suficiente como para reducir el retorno esperado. A partir de la actualización conservadora de Kakade y Langford \cite{kakade2002approximately}, Schulman et al. \cite{schulman2015trust} propusieron la \glsdisp{acr-trpo}{Optimización de Política por Región de Confianza (\glsentryuseri{acr-trpo}, \glsentryshort{acr-trpo})}, que limita cuánto puede cambiar la política en cada actualización.
 
-Para cuantificar ese cambio, \acrshort{acr-trpo} usa la divergencia de Kullback--Leibler (\acrshort{acr-kl}). En un estado $s$, esta compara las probabilidades de acción de la política anterior $\pi_{\mathrm{old}}(\cdot \mid s)$ con las de la candidata $\pi(\cdot \mid s)$. Para políticas discretas sobre el mismo conjunto de acciones admisibles $\mathcal{A}(s)$, se calcula mediante la siguiente expresión \cite{cover2006elements}.
+Para cuantificar ese cambio, \acrshort{acr-trpo} usa la divergencia de Kullback--Leibler (\acrshort{acr-kl}). En un estado $s$, esta compara las probabilidades de acción de la política anterior $\pi_{\mathrm{old}}(\cdot \mid s)$ con las de la candidata $\pi(\cdot \mid s)$. Para políticas discretas sobre el mismo conjunto de acciones admisibles $\mathcal{A}(s)$, la divergencia se calcula mediante la Ecuación \eqref{eq:divergencia_kl} \cite{cover2006elements}.
 \begin{equation}
     D_{\mathrm{KL}}\!\left(\pi_{\mathrm{old}}(\cdot \mid s) \,\|\, \pi(\cdot \mid s)\right) \doteq \sum_{a \in \mathcal{A}(s)} \pi_{\mathrm{old}}(a \mid s)\,\ln \frac{\pi_{\mathrm{old}}(a \mid s)}{\pi(a \mid s)}.
     \label{eq:divergencia_kl}
 \end{equation}
-Las acciones con probabilidad cero en la política anterior aportan cero a la suma. Si la política candidata asigna probabilidad cero a alguna acción que antes tenía probabilidad positiva, la divergencia es infinita. La KL es no negativa, vale cero si y solo si ambas distribuciones coinciden y, en general, cambia al invertir el orden de sus argumentos.
+Las acciones con probabilidad cero en la política anterior aportan cero a la suma. Si la política candidata asigna probabilidad cero a alguna acción que antes tenía probabilidad positiva, la divergencia es infinita. La divergencia \acrshort{acr-kl} es no negativa y vale cero si y solo si ambas distribuciones coinciden. Su valor puede cambiar al invertir el orden de los argumentos, por lo que no es una métrica.
 
 El análisis teórico utiliza un objetivo sustituto que aproxima el retorno de una política candidata tomando como referencia la política anterior. A este objetivo se le resta una penalización por la divergencia \acrshort{acr-kl} máxima entre ambas políticas, considerando todos los estados. El resultado es una cota inferior: un valor que no supera el retorno esperado de la política candidata. Bajo los supuestos del análisis y con una evaluación exacta de las ventajas, maximizar esta cota garantiza que el retorno esperado no disminuya respecto de la política anterior \cite{schulman2015trust}. Esta garantía se expresa en la Ecuación \eqref{eq:garantia_trpo}.
 \begin{equation}
@@ -1481,7 +1481,7 @@ El análisis teórico utiliza un objetivo sustituto que aproxima el retorno de u
 \end{equation}
 En esta expresión, $J(\pi)$ es el retorno esperado de la política $\pi$. La política $\pi_{k+1}$ se obtiene al maximizar la cota construida a partir de $\pi_k$.
 
-La implementación de TRPO optimiza el objetivo sustituto sujeto a un límite sobre el cambio entre políticas, en lugar de maximizar directamente esa cota penalizada. Este límite se aplica a la divergencia \acrshort{acr-kl} promedio sobre los estados visitados por la política anterior, y no a la divergencia máxima utilizada en el análisis teórico. Las ventajas se estiman a partir de las trayectorias recolectadas. Con esos mismos datos se calculan los promedios utilizados en la optimización, que se resuelve de forma aproximada. Por estas diferencias, la garantía de retorno no decreciente de la Ecuación \eqref{eq:garantia_trpo} no se aplica automáticamente a las actualizaciones de la implementación \cite{schulman2015trust}.
+La implementación de \acrshort{acr-trpo} optimiza el objetivo sustituto sujeto a un límite sobre el cambio entre políticas, en lugar de maximizar directamente esa cota penalizada. Este límite se aplica a la divergencia \acrshort{acr-kl} promedio sobre los estados visitados por la política anterior, y no a la divergencia máxima utilizada en el análisis teórico. Las ventajas se estiman a partir de las trayectorias recolectadas. Con esos mismos datos se calculan los promedios utilizados en la optimización, que se resuelve de forma aproximada. Por estas diferencias, la garantía de retorno no decreciente de la Ecuación \eqref{eq:garantia_trpo} no se aplica automáticamente a las actualizaciones de la implementación \cite{schulman2015trust}.
 
 En la variante recortada de \acrshort{acr-ppo} \cite{schulman2017ppo}, el control del cambio entre políticas se incorpora al objetivo mediante el \glsdisp{acr-clip}{\textit{Clipped Surrogate Objective} (\glsentryshort{acr-clip})}. Este objetivo utiliza la razón entre la probabilidad de elegir una acción bajo la política actual y su probabilidad bajo la política que recolectó el lote de transiciones, evaluadas en el mismo estado. La Ecuación \eqref{eq:razon_ppo} define esa razón.
 \begin{equation}
@@ -1500,7 +1500,7 @@ En la arquitectura actor-crítico, este objetivo de política se combina con la 
     J^{\text{PPO}}(\theta, \phi) = J^{\text{CLIP}}(\theta) - c_1 \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - \hat{G}_t \right)^2 \right] + c_2 \hat{\mathbb{E}}_t\left[\mathcal{H}[\pi_\theta](s_t)\right]
     \label{eq:objetivo_combinado_ppo}
 \end{equation}
-donde $\phi$ son los parámetros del crítico, $\hat{G}_t$ es el retorno objetivo estimado (calculado antes de las actualizaciones como $\hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ con los parámetros previos $\phi_{\text{old}}$ y mantenido fijo durante la optimización de $\phi$), $\mathcal{H}[\pi_\theta](s_t) \doteq -\sum_a \pi_\theta(a \mid s_t) \log \pi_\theta(a \mid s_t)$ es la entropía de Shannon de la política en $s_t$, y $c_1, c_2 > 0$ son coeficientes de ponderación \cite{schulman2017ppo}. La inclusión del término entrópico favorece la exploración activa al penalizar distribuciones excesivamente concentradas, favoreciendo que se consideren distintas fases durante el aprendizaje.
+donde $\phi$ son los parámetros del crítico, $\hat{G}_t$ es el retorno objetivo estimado (calculado antes de las actualizaciones como $\hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ con los parámetros previos $\phi_{\text{old}}$ y mantenido fijo durante la optimización de $\phi$), $\mathcal{H}[\pi_\theta](s_t) \doteq -\sum_a \pi_\theta(a \mid s_t) \ln \pi_\theta(a \mid s_t)$ es la entropía de Shannon de la política en $s_t$, y $c_1, c_2 > 0$ son coeficientes de ponderación \cite{schulman2017ppo}. La inclusión del término entrópico favorece la exploración activa al penalizar distribuciones excesivamente concentradas, favoreciendo que se consideren distintas fases durante el aprendizaje.
 
 Schulman et al. \cite{schulman2017ppo} contemplan incorporar una penalización por divergencia \acrshort{acr-kl} al objetivo recortado. En esta tesina, la configuración experimental de \acrshort{acr-ippo} y \acrshort{acr-mappo} añade esa penalización al objetivo de la Ecuación \eqref{eq:objetivo_combinado_ppo} (Sección \ref{subsec:hpo_busqueda}).
 

@@ -621,13 +621,13 @@ La Figura \ref{fig:mezcla_log_lineal} muestra las contribuciones logarítmica y 
 
 En cada decisión, $\mathcal{A}^{\mathrm{adm}}_i(t)$ es el subconjunto de acciones permitidas por la señal vigente. La máscara binaria $b_i(a,t)$ vale uno si $a$ pertenece a ese conjunto y cero en caso contrario. Si $z_i(a,t)$ es la puntuación no normalizada (\gls{logit}) asignada por el actor, la puntuación enmascarada $\widetilde z_i(a,t)$ se obtiene sumando el logaritmo natural de la máscara:
 \begin{equation}
-\widetilde z_i(a,t) = z_i(a,t) + \log b_i(a,t), \qquad b_i(a,t) = \begin{cases}
+\widetilde z_i(a,t) = z_i(a,t) + \ln b_i(a,t), \qquad b_i(a,t) = \begin{cases}
     1 & \text{si } a \in \mathcal{A}^{\mathrm{adm}}_i(t) \\
     0 & \text{si } a \notin \mathcal{A}^{\mathrm{adm}}_i(t)
     \end{cases}
     \label{eq:action_mask}
 \end{equation}
-Con $\log(0)=-\infty$, las acciones no permitidas reciben probabilidad cero después de normalizar la política. La implementación sustituye el infinito por una puntuación finita muy baja y requiere al menos una acción admisible. Los algoritmos PPO aplican la máscara a las puntuaciones de política; IDQN filtra las acciones al seleccionarlas y evaluarlas.
+En la formulación ideal se toma $\ln 0=-\infty$ por extensión mediante el límite por la derecha. Así, las acciones no permitidas reciben una puntuación enmascarada de $-\infty$ y, tras aplicar \gls{softmax}, probabilidad cero. La implementación sustituye el infinito por una puntuación finita muy baja y requiere al menos una acción admisible. Los algoritmos PPO aplican la máscara a las puntuaciones de política; IDQN filtra las acciones al seleccionarlas y evaluarlas.
 
 \subsection{Preparación de las figuras de escenarios}
 
