@@ -22,7 +22,7 @@ Antes de formular el problema de control, es necesario distinguir algunos térmi
     \item \textbf{Fase (\textit{phase}), ciclo (\textit{cycle}) e intervalo (\textit{interval}):} una fase es una configuración de señales que habilita simultáneamente un conjunto de movimientos compatibles \cite{ite_handbook}. El ciclo corresponde a la secuencia completa de fases necesaria para atender los movimientos de la intersección. Un intervalo es el período durante el cual las indicaciones semafóricas permanecen constantes \cite{calymayor}.
 \end{itemize}
 
-La Figura \ref{fig:movimientos_fases_interseccion} reúne los doce movimientos de una intersección de cuatro accesos con dos carriles por sentido. Los números 1 a 8 identifican los ocho carriles de entrada, comenzando por el carril interior del acceso norte y siguiendo en sentido antihorario alrededor de la intersección. Las flechas, sin numerar, permiten reconocer el carril de partida de cada movimiento y dónde se cruzan las trayectorias. También se muestran las sendas peatonales de cada acceso. El color diferencia trayectorias que comparten carril o se cruzan, pero no indica prioridad de paso ni separación de niveles. Cada flecha ocupa el carril que le corresponde en la circulación por la derecha. El esquema no representa una red experimental ni prescribe una asignación de \glspl{fase}: mostrar los movimientos juntos no significa que puedan habilitarse al mismo tiempo. Dos movimientos compatibles pueden incluirse en una misma fase; los incompatibles deben atenderse por separado.
+Las flechas de la Figura \ref{fig:movimientos_fases_interseccion} trazan los doce movimientos de una intersección de cuatro accesos con dos carriles por sentido. Los números del 1 al 8 identifican los carriles de entrada.
 
 \begin{figure}[!htb]
     \centering
@@ -39,7 +39,6 @@ La Figura \ref{fig:movimientos_fases_interseccion} reúne los doce movimientos d
             calzadaCruce/.style={fill=black!14, draw=black!30, line width=0.65pt, rounded corners=4pt},
             eje/.style={draw=black!42, line width=0.95pt},
             division/.style={draw=black!32, line width=0.7pt, dash pattern=on 4pt off 3.2pt},
-            senda/.style={draw=white!88, line width=2.0pt, line cap=butt},
             mov/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=azulDer},
             movA/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=violetaDer},
             movB/.style={-{Stealth[length=7.8pt,width=5.6pt]}, line width=2.0pt, line cap=round, line join=round, draw=naranjaDer},
@@ -78,14 +77,6 @@ La Figura \ref{fig:movimientos_fases_interseccion} reúne los doce movimientos d
                 \draw[division] ( 2.30,\y) -- ( 4.35,\y);
             }
 
-            % Sendas peatonales discretas sin flechas sobre ellas
-            \foreach \t in {-1.92,-1.38,-0.84,-0.30,0.30,0.84,1.38,1.92}{
-                \draw[senda] (\t, 2.38) -- (\t, 2.77);
-                \draw[senda] (\t,-2.38) -- (\t,-2.77);
-                \draw[senda] (-2.38,\t) -- (-2.77,\t);
-                \draw[senda] ( 2.38,\t) -- ( 2.77,\t);
-            }
-
             % Movimientos directos: carril exterior, de entrada a salida opuesta
             \draw[mov] (-1.725, 3.42) -- (-1.725,-4.05);          % directo norte -> sur
             \draw[mov] ( 1.725,-3.42) -- ( 1.725, 4.05);          % directo sur -> norte
@@ -115,12 +106,12 @@ La Figura \ref{fig:movimientos_fases_interseccion} reúne los doce movimientos d
             \draw[-{Stealth[length=6.5pt,width=4.8pt]}, black!48, line width=0.85pt] (4.65,3.65) -- (4.65,4.35);
             \node[font=\sffamily\fontsize{9.5}{11.5}\selectfont\bfseries, black!55] at (4.65,3.35) {N};
         \end{tikzpicture}}
-    \caption[Movimientos vehiculares y sendas peatonales sobre los carriles numerados de una intersección de cuatro accesos]{Movimientos vehiculares y sendas peatonales en una intersección de cuatro accesos con circulación por la derecha. La numeración de los carriles de entrada comienza en el carril interior del acceso norte y avanza en sentido antihorario.}
+    \caption[Movimientos vehiculares en una intersección de cuatro accesos]{Movimientos vehiculares en una intersección con circulación por la derecha. Los carriles de entrada se numeran en sentido antihorario a partir del carril interior del acceso norte.}
     \label{fig:movimientos_fases_interseccion}
 \end{figure}
 
 \Needspace{3\baselineskip}
-La Figura \ref{fig:conflictos_interseccion} muestra tres relaciones geométricas entre trayectorias, sin indicar cuándo se habilita cada movimiento. Hay \textit{cruce} cuando dos trayectorias se intersectan en un punto; \textit{convergencia} cuando trayectorias distintas se unen en una misma corriente; y \textit{divergencia} cuando una corriente se separa en trayectorias diferentes. Los puntos señalan dónde interactúan las trayectorias en cada caso. Dos movimientos son incompatibles si realizarlos al mismo tiempo compromete la seguridad. Este criterio permite distinguir qué movimientos pueden habilitarse en una misma \gls{fase} y cuáles deben habilitarse por separado.
+La Figura \ref{fig:conflictos_interseccion} distingue tres formas en que esas trayectorias interactúan. Dos trayectorias se intersectan en un cruce, dos corrientes se unen en una convergencia y una corriente se divide en una divergencia. Estas interacciones ayudan a determinar qué movimientos pueden compartir una \gls{fase}.
 
 \begin{figure}[!htb]
     \centering
@@ -1474,14 +1465,14 @@ donde $\pi_\theta(a_t \mid s_t)$ denota la probabilidad asignada a la fase $a_t$
 
 \subsubsection[Proximal Policy Optimization (PPO)]{Proximal Policy Optimization (\acrshort{acr-ppo}) y control de las actualizaciones}
 
-Una actualización demasiado grande de los parámetros puede reducir el rendimiento de la política. Los métodos que se describen a continuación buscan limitar ese cambio para conservar un aprendizaje estable.
+Un paso de gradiente puede alterar las probabilidades de acción lo suficiente como para reducir el retorno esperado. A partir de la actualización conservadora de Kakade y Langford \cite{kakade2002approximately}, Schulman et al. \cite{schulman2015trust} propusieron la \glsdisp{acr-trpo}{Optimización de Política por Región de Confianza (\glsentryuseri{acr-trpo}, \glsentryshort{acr-trpo})}, que limita cuánto puede cambiar la política en cada actualización.
 
-Para limitar el cambio entre políticas, Kakade y Langford \cite{kakade2002approximately} propusieron una actualización conservadora con una garantía de mejora monótona. Schulman et al. \cite{schulman2015trust} desarrollaron a partir de ese enfoque la \glsdisp{acr-trpo}{Optimización de Política por Región de Confianza (\glsentryuseri{acr-trpo}, \glsentryshort{acr-trpo})}. TRPO busca evitar que una actualización empeore el rendimiento de la política. Para ello, controla cuánto cambia la distribución de probabilidades con la que se seleccionan las acciones. La diferencia entre las políticas anterior y nueva se mide mediante la divergencia de Kullback--Leibler (\acrshort{acr-kl}). Para dos políticas discretas $\pi_{\mathrm{old}}(\cdot \mid s)$ y $\pi(\cdot \mid s)$ definidas sobre el mismo conjunto de acciones admisibles $\mathcal{A}(s)$ en un estado $s$, la divergencia \acrshort{acr-kl} se define como \cite[cap.~2]{cover2006elements}:
+Para cuantificar ese cambio, \acrshort{acr-trpo} usa la divergencia de Kullback--Leibler (\acrshort{acr-kl}). En un estado $s$, esta compara las probabilidades de acción de la política anterior $\pi_{\mathrm{old}}(\cdot \mid s)$ con las de la candidata $\pi(\cdot \mid s)$. Para políticas discretas sobre el mismo conjunto de acciones admisibles $\mathcal{A}(s)$, se calcula mediante la siguiente expresión \cite{cover2006elements}.
 \begin{equation}
-    D_{\mathrm{KL}}\!\left(\pi_{\mathrm{old}}(\cdot \mid s) \,\|\, \pi(\cdot \mid s)\right) \doteq \sum_{a \in \mathcal{A}(s)} \pi_{\mathrm{old}}(a \mid s)\,\log \frac{\pi_{\mathrm{old}}(a \mid s)}{\pi(a \mid s)}.
+    D_{\mathrm{KL}}\!\left(\pi_{\mathrm{old}}(\cdot \mid s) \,\|\, \pi(\cdot \mid s)\right) \doteq \sum_{a \in \mathcal{A}(s)} \pi_{\mathrm{old}}(a \mid s)\,\ln \frac{\pi_{\mathrm{old}}(a \mid s)}{\pi(a \mid s)}.
     \label{eq:divergencia_kl}
 \end{equation}
-Aquí se emplea el logaritmo natural, con la convención de que los términos con probabilidad anterior nula ($\pi_{\mathrm{old}}(a \mid s)=0$) aportan cero y de que la divergencia es infinita si la política nueva asigna probabilidad cero a una acción que antes tenía probabilidad positiva. Esta magnitud es siempre no negativa, se anula si y solo si ambas distribuciones coinciden y no es simétrica respecto del orden de sus argumentos, por lo que no es una métrica de distancia en sentido estricto.
+Las acciones con probabilidad cero en la política anterior aportan cero a la suma. Si la política candidata asigna probabilidad cero a alguna acción que antes tenía probabilidad positiva, la divergencia es infinita. La KL es no negativa, vale cero si y solo si ambas distribuciones coinciden y, en general, cambia al invertir el orden de sus argumentos.
 
 El análisis teórico utiliza un objetivo sustituto que aproxima el retorno de una política candidata tomando como referencia la política anterior. A este objetivo se le resta una penalización por la divergencia \acrshort{acr-kl} máxima entre ambas políticas, considerando todos los estados. El resultado es una cota inferior: un valor que no supera el retorno esperado de la política candidata. Bajo los supuestos del análisis y con una evaluación exacta de las ventajas, maximizar esta cota garantiza que el retorno esperado no disminuya respecto de la política anterior \cite{schulman2015trust}. Esta garantía se expresa en la Ecuación \eqref{eq:garantia_trpo}.
 \begin{equation}
@@ -1492,7 +1483,7 @@ En esta expresión, $J(\pi)$ es el retorno esperado de la política $\pi$. La po
 
 La implementación de TRPO optimiza el objetivo sustituto sujeto a un límite sobre el cambio entre políticas, en lugar de maximizar directamente esa cota penalizada. Este límite se aplica a la divergencia \acrshort{acr-kl} promedio sobre los estados visitados por la política anterior, y no a la divergencia máxima utilizada en el análisis teórico. Las ventajas se estiman a partir de las trayectorias recolectadas. Con esos mismos datos se calculan los promedios utilizados en la optimización, que se resuelve de forma aproximada. Por estas diferencias, la garantía de retorno no decreciente de la Ecuación \eqref{eq:garantia_trpo} no se aplica automáticamente a las actualizaciones de la implementación \cite{schulman2015trust}.
 
-Como alternativa de primer orden, \acrshort{acr-ppo} \cite{schulman2017ppo} reemplaza la restricción formal por el \glsdisp{acr-clip}{\textit{Clipped Surrogate Objective} (\glsentryshort{acr-clip})}, que busca limitar actualizaciones excesivas, sin transferir automáticamente la garantía teórica de \acrshort{acr-trpo}. Para construir este objetivo, \acrshort{acr-ppo} compara la probabilidad de una misma acción en un mismo estado bajo la política actual y bajo la política que recolectó el lote de transiciones. La razón entre ambas probabilidades se define en la Ecuación \eqref{eq:razon_ppo}.
+En la variante recortada de \acrshort{acr-ppo} \cite{schulman2017ppo}, el control del cambio entre políticas se incorpora al objetivo mediante el \glsdisp{acr-clip}{\textit{Clipped Surrogate Objective} (\glsentryshort{acr-clip})}. Este objetivo utiliza la razón entre la probabilidad de elegir una acción bajo la política actual y su probabilidad bajo la política que recolectó el lote de transiciones, evaluadas en el mismo estado. La Ecuación \eqref{eq:razon_ppo} define esa razón.
 \begin{equation}
     \rho_t(\theta) \doteq \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
     \label{eq:razon_ppo}
@@ -1511,7 +1502,7 @@ En la arquitectura actor-crítico, este objetivo de política se combina con la 
 \end{equation}
 donde $\phi$ son los parámetros del crítico, $\hat{G}_t$ es el retorno objetivo estimado (calculado antes de las actualizaciones como $\hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ con los parámetros previos $\phi_{\text{old}}$ y mantenido fijo durante la optimización de $\phi$), $\mathcal{H}[\pi_\theta](s_t) \doteq -\sum_a \pi_\theta(a \mid s_t) \log \pi_\theta(a \mid s_t)$ es la entropía de Shannon de la política en $s_t$, y $c_1, c_2 > 0$ son coeficientes de ponderación \cite{schulman2017ppo}. La inclusión del término entrópico favorece la exploración activa al penalizar distribuciones excesivamente concentradas, favoreciendo que se consideren distintas fases durante el aprendizaje.
 
-Aunque el objetivo recortado sustituye la restricción explícita de \acrshort{acr-trpo}, no impide incorporar una penalización por divergencia \acrshort{acr-kl} en la función objetivo. En esta tesina, la formulación teórica de \acrshort{acr-ppo} corresponde a la Ecuación \eqref{eq:objetivo_combinado_ppo}, mientras que la configuración experimental de \acrshort{acr-ippo} y \acrshort{acr-mappo} combina el recorte con una penalización \acrshort{acr-kl} adicional (Sección \ref{subsec:hpo_busqueda}).
+Schulman et al. \cite{schulman2017ppo} contemplan incorporar una penalización por divergencia \acrshort{acr-kl} al objetivo recortado. En esta tesina, la configuración experimental de \acrshort{acr-ippo} y \acrshort{acr-mappo} añade esa penalización al objetivo de la Ecuación \eqref{eq:objetivo_combinado_ppo} (Sección \ref{subsec:hpo_busqueda}).
 
 Cada \gls{iteracion_entrenamiento} de \acrshort{acr-ppo} comienza con la recolección de secuencias de transiciones (\glspl{rollout}) mediante la política vigente $\pi_{\theta_{\text{old}}}$. El algoritmo reúne las secuencias en un lote, lo reutiliza durante un número acotado de épocas de optimización y luego lo descarta. De este modo, cada lote nuevo procede de la política vigente en esa iteración. El Algoritmo \ref{alg:ppo} describe el ciclo.
 
