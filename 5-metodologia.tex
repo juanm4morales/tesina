@@ -187,7 +187,7 @@ Para distribuir las solicitudes se definieron hasta tres rutas por par \acrshort
 
 La Figura \ref{fig:construccion_urbana} muestra la demanda horaria esperada y señala las dos ventanas de simulación: de 06:30 a 08:30 y de 06:00 a 18:00. Cada ventana se simula por separado desde una red vacía \cite{Law2015Output}.
 
-La generación de solicitudes es estocástica \cite{SUMO2026_Randomness}, de modo que los conteos varían entre semillas. Si no encuentran una brecha suficiente en el carril de entrada, los vehículos permanecen pendientes de ingreso.
+La generación de solicitudes es estocástica \cite{SUMO2026_Randomness}. Los intervalos entre solicitudes siguen la distribución exponencial de la Ecuación \eqref{eq:intervalo_exponencial} según la tasa horaria de cada flujo (Sección \ref{sec:mendoza_demanda_apendice} del Apéndice \ref{apendice:arquitectura_software}), por lo que los conteos varían entre semillas. Si no encuentran una brecha suficiente en el carril de entrada, los vehículos permanecen pendientes de ingreso.
 
 \begin{figure}[H]
 \centering
@@ -311,7 +311,7 @@ Al iniciar cada experimento, el entorno ejecuta el calentamiento configurado y g
 
 El episodio termina cuando se cumple el horizonte. La opción \texttt{terminate\_on\_}\allowbreak\texttt{empty}, si está activada, también permite finalizarlo cuando no quedan vehículos en la red ni pendientes de ingreso. Esta última condición se comprueba con \texttt{getMinExpectedNumber}.
 
-Gymnasium y RLlib distinguen el final de la tarea (\texttt{terminated}) de un corte externo, como un límite de tiempo ajeno a la tarea (\texttt{truncated}). En los estudios cotejados de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el horizonte forma parte de la tarea: al alcanzarlo, el entorno devuelve \texttt{terminated=True} y \texttt{truncated=False}. Por ello, el último residuo de la Ecuación \eqref{eq:gae} no incorpora el valor estimado del estado siguiente. Este comportamiento corresponde a las versiones del entorno identificadas en la Sección \ref{subsec:espacio_busqueda} del Apéndice \ref{apendice:arquitectura_software}.
+Gymnasium y RLlib distinguen el final de la tarea (\texttt{terminated}) de un corte externo, como un límite de tiempo ajeno a la tarea (\texttt{truncated}). En los estudios documentados de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el horizonte forma parte de la tarea: al alcanzarlo, el entorno devuelve \texttt{terminated=True} y \texttt{truncated=False}. Por ello, el último residuo de la Ecuación \eqref{eq:gae} no incorpora el valor estimado del estado siguiente. Este comportamiento corresponde a las versiones del entorno identificadas en la Sección \ref{subsec:espacio_busqueda} del Apéndice \ref{apendice:arquitectura_software}.
 
 La relación de vecindad se obtiene automáticamente del grafo vial. Dos agentes son vecinos directos si al menos una conexión saliente de un carril controlado por uno desemboca en un carril entrante controlado por el otro. Aunque la conexión vial tenga un solo sentido, la relación de vecindad se registra en ambos.
 
@@ -353,7 +353,7 @@ La Figura \ref{fig:codificacion_carriles} muestra la curva escalonada de $e(x)$ 
 
 A partir de la observación recibida, el agente $i$ selecciona una fase verde dentro del conjunto discreto $\{0, 1, \ldots, |\mathcal{A}_i|-1\}$. Una \gls{mascara_acciones} restringe la elección a las fases compatibles con el tiempo mínimo de verde y las transiciones amarillas.
 
-Los agentes toman decisiones cada $\Delta t=5\,\text{s}$. Al mantener la fase activa, ese intervalo transcurre íntegramente en verde. Si solicitan un cambio permitido, el entorno ejecuta $4\,\text{s}$ de amarillo y $1\,\text{s}$ de verde de la nueva fase dentro del mismo paso de decisión. La nueva fase debe permanecer al menos $5\,\text{s}$ en verde antes de admitir otro cambio. Al comenzar el episodio, el paso del estado inicial de todo rojo al verde se realiza directamente, sin amarillo.
+Los agentes toman decisiones cada $\Delta t=5\,\text{s}$. Al mantener la fase activa, ese intervalo transcurre íntegramente en verde. Si solicitan un cambio permitido, el entorno ejecuta $4\,\text{s}$ de amarillo y $1\,\text{s}$ de verde de la nueva fase dentro del mismo paso de decisión, sin intervalo de todo rojo entre fases verdes (a diferencia del segundo de despeje incluido en los planes fijos de C4 y D1 en la Tabla \ref{tab:tiempos_semaforicos_base}). La nueva fase debe permanecer al menos $5\,\text{s}$ en verde antes de admitir otro cambio. Al comenzar el episodio, el paso del estado inicial de todo rojo al verde se realiza directamente, sin amarillo.
 
 La Figura \ref{fig:cambio_mascara} muestra cómo estas restricciones afectan las decisiones. Si se acepta un cambio a los $0\,\text{s}$, el verde comienza a los $4\,\text{s}$. En la decisión de los $5\,\text{s}$ solo ha transcurrido un segundo de verde y la máscara obliga a mantener la fase. El mínimo se cumple a los $9\,\text{s}$, pero la siguiente oportunidad de decidir llega a los $10\,\text{s}$, tras seis segundos efectivos de verde.
 
@@ -377,7 +377,7 @@ R^{\mathrm{loc}}_{i,t+1} = W_{i,t} - W_{i,t+1}.
 \end{equation}
 Un valor positivo indica que disminuyó la espera atribuida.
 
-Sin descuento ($\gamma=1$), la suma de $R^{\mathrm{loc}}_{i,t+1}$ a lo largo de $T$ pasos se cancela telescópicamente hasta $W_{i,0} - W_{i,T}$; con descuento ($\gamma<1$, como $\gamma=0{,}99$ en la búsqueda cotejada de \acrshort{acr-ippo} y \acrshort{acr-mappo}), también importan los valores intermedios de $W_{i,t}$. Además, como se señaló en el \hyperref[subsec:observaciones_encoder]{apartado «Observaciones y codificación de la espera»}, una reducción de $W_{i,t}$ puede producir una recompensa local positiva sin reducir la espera total por viaje.
+Sin descuento ($\gamma=1$), la suma de $R^{\mathrm{loc}}_{i,t+1}$ a lo largo de $T$ pasos se cancela telescópicamente hasta $W_{i,0} - W_{i,T}$; con descuento ($\gamma<1$, como $\gamma=0{,}99$ en la búsqueda documentada de \acrshort{acr-ippo} y \acrshort{acr-mappo}), también importan los valores intermedios de $W_{i,t}$. Además, como se señaló en el \hyperref[subsec:observaciones_encoder]{apartado «Observaciones y codificación de la espera»}, una reducción de $W_{i,t}$ puede producir una recompensa local positiva sin reducir la espera total por viaje.
 
 En el protocolo de comparación de algoritmos, la recompensa es estrictamente local ($R_{i,t+1}=R^{\mathrm{loc}}_{i,t+1}$). En la condición C de la comparación exploratoria A/C, se divide la variación de espera de cada vecino por su número de carriles entrantes antes de promediar entre vecinos. El coeficiente de cooperación $\omega_{\mathrm{coop}}$ pondera la combinación de la señal local y ese promedio; en la búsqueda se fija en cero. La Sección \ref{sec:comparacion_local_vecinal} del Apéndice \ref{apendice:arquitectura_software} describe ambas condiciones.
 
@@ -393,16 +393,16 @@ Los cuatro algoritmos se implementaron en \texttt{marlTLC} a partir de las formu
     \item \textbf{\acrshort{acr-mappo} y la adaptación de \acrshort{acr-happo}:} cada agente conserva su propio actor $\pi_{\theta_i}(a_i\mid o_i)$. El crítico centralizado $V_\phi$ (Figura \ref{fig:ctde_architecture}) recibe la concatenación de las observaciones de todos los agentes y produce $n$ salidas escalares, una por agente; los valores y las ventajas se calculan por agente.
 
     Antes de actualizar las políticas, las ventajas se estandarizan por agente: se resta su media y se divide por su desviación estándar.
-    \item \textbf{Orden de actualización en \acrshort{acr-happo}:} en cada \glsdisp{epoca_entrenamiento}{época}, se actualiza primero el crítico y después los actores, uno por uno y con el lote completo de transiciones de cada agente. El orden $i_1,\ldots,i_n$ se fija antes de actualizar los actores. En cada posición, \texttt{greedy\_selection\_prob} determina la probabilidad de elegir, entre los agentes pendientes, al que tiene el mayor promedio del valor absoluto de su ventaja estandarizada $|\hat{A}_i|$. En los demás casos, se elige uno al azar.
+    \item \textbf{Orden de actualización en \acrshort{acr-happo}:} en la versión congelada inspeccionada, en cada \glsdisp{epoca_entrenamiento}{época} se actualiza primero el crítico y después los actores, uno por uno y con el lote completo de transiciones de cada agente. El orden $i_1,\ldots,i_n$ se fija antes de actualizar los actores. En cada posición, \texttt{greedy\_selection\_prob} determina la probabilidad de elegir, entre los agentes pendientes, al que tiene el mayor promedio del valor absoluto de su ventaja estandarizada $|\hat{A}_i|$. En los demás casos, se elige uno al azar.
 
-    En la adaptación, cada agente pendiente mantiene un factor propio inicializado con su ventaja individual estandarizada y reiniciado en cada \glsdisp{epoca_entrenamiento}{época}. Tras actualizar cada actor $i_m$, su razón $\rho^{\text{post}}_{i_m,t}$ (calculada por muestra para la misma acción y observación respecto de la política recolectora) multiplica los factores de los agentes restantes, sin recalcular las ventajas ni actualizar por gradiente a los actores pendientes. La garantía de mejora monótona de \acrshort{acr-haml} requiere una recompensa compartida y no se aplica directamente a esta adaptación, que utiliza recompensas individuales (Sección \ref{subsec:happo}). La secuencia implementada se detalla en la Sección \ref{subsec:actualizacion_happo_apendice} del Apéndice \ref{apendice:arquitectura_software}.
+    En esa versión, cada agente pendiente mantiene un factor propio inicializado con su ventaja individual estandarizada y reiniciado en cada \glsdisp{epoca_entrenamiento}{época}. Tras actualizar cada actor $i_m$, su razón $\rho^{\text{post}}_{i_m,t}$ (calculada por muestra para la misma acción y observación respecto de la política recolectora) multiplica los factores de los agentes restantes, sin recalcular las ventajas ni actualizar por gradiente a los actores pendientes. La garantía de mejora monótona de \acrshort{acr-haml} requiere una recompensa compartida y no se aplica directamente a esta adaptación, que utiliza recompensas individuales (Sección \ref{subsec:happo}). La secuencia de esa versión se detalla en la Sección \ref{subsec:actualizacion_happo_apendice} del Apéndice \ref{apendice:arquitectura_software}, que la contrasta con el aprendiz configurado para la búsqueda v3.
 \end{itemize}
 
-La Figura \ref{fig:informacion_controladores} compara la actualización de los actores en ambos métodos con entrenamiento centralizado para un ejemplo de tres agentes ($i_1, i_2, i_3$). En el panel (a), \acrshort{acr-mappo} actualiza los actores en paralelo con las ventajas de cada agente $\hat{A}_i$. En el panel (b), los actores se actualizan uno por uno. Las flechas discontinuas indican que, después de actualizar un actor, la razón de probabilidades del actor actualizado multiplica los factores propios de los agentes que aún no se actualizaron.
+La Figura \ref{fig:informacion_controladores} compara la actualización de los actores para un ejemplo de tres agentes ($i_1, i_2, i_3$). En el panel (a), \acrshort{acr-mappo} actualiza los actores en paralelo con las ventajas de cada agente $\hat{A}_i$. En el panel (b), la versión congelada de \acrshort{acr-happo} los actualiza uno por uno. Las flechas discontinuas indican cómo se reponderan los factores de los agentes pendientes después de cada actualización.
 
 \begin{figure}[H]\centering
 \input{imagenes/metodologia_controladores.tex}
-\caption{Ejemplo de actualización de actores con tres agentes: (a) en paralelo, en \acrshort{acr-mappo}; (b) secuencial, en la adaptación de \acrshort{acr-happo}, reponderando los factores propios de los agentes pendientes.}
+\caption{Ejemplo de actualización de actores con tres agentes: (a) en paralelo, en \acrshort{acr-mappo}; (b) secuencial, en la versión congelada de la adaptación de \acrshort{acr-happo}.}
 \label{fig:informacion_controladores}
 \end{figure}
 
@@ -437,12 +437,10 @@ Función objetivo & Espera media por vehículo insertado \\
 \end{tabular}
 \end{table}
 
-Para \acrshort{acr-happo} e \acrshort{acr-idqn}, los registros locales cotejados documentan la preparación y el envío de los trabajos, pero no acreditan ensayos completados.
-
 \subsection{Condiciones de simulación y entrenamiento}
 \label{subsec:ciclo_episodico}
 
-La Tabla \ref{tab:horizontes_simulacion} distingue el calentamiento de la ventana evaluada en cada procedimiento.
+La Tabla \ref{tab:horizontes_simulacion} distingue el calentamiento de la ventana evaluada en los procedimientos documentados; el alcance de los registros conservados para \acrshort{acr-happo} e \acrshort{acr-idqn} se detalla en la Sección \ref{sec:reproducibilidad_validez}.
 
 \begin{table}[!htbp]\centering\small
 \caption{Calentamiento y duración de la ventana evaluada por procedimiento.}\label{tab:horizontes_simulacion}
@@ -463,7 +461,7 @@ En \acrshort{acr-ippo} y \acrshort{acr-mappo}, una ventana de control de 3.600\,
 \Needspace{3\baselineskip}
 En la búsqueda de configuraciones, cada estudio registra una semilla para el entrenamiento y una para el muestreador \acrshort{acr-tpe}; ambas cumplen funciones distintas y se conservan con los registros del estudio. Las semillas de las configuraciones de referencia para generar las rutas se conservan en los archivos de cada escenario.
 
-Un punto de control (\gls{checkpoint}) guarda el estado del modelo y permite restaurarlo. El protocolo cotejado para \acrshort{acr-ippo} y \acrshort{acr-mappo} guarda un punto de control después de cada iteración de entrenamiento. El punto de control final corresponde a la iteración en la que el ensayo alcanza los 345.600 pasos de entorno.
+Un punto de control (\gls{checkpoint}) guarda el estado del modelo y permite restaurarlo. El protocolo documentado para \acrshort{acr-ippo} y \acrshort{acr-mappo} guarda un punto de control después de cada iteración de entrenamiento. El punto de control final corresponde a la iteración en la que el ensayo alcanza los 345.600 pasos de entorno.
 
 \Needspace{8\baselineskip}
 \subsection{Función objetivo de la búsqueda}
@@ -574,12 +572,12 @@ Cada cociente se informa como indefinido si su denominador es cero. La tasa \acr
 \section{Reproducibilidad y alcance}
 \label{sec:reproducibilidad_validez}
 
-Para identificar las condiciones de cada experimento, el inventario se limita a las especificaciones y registros cotejados: archivos de red y demanda, configuraciones de \acrshort{acr-sumo}, semillas, dominios y valores de hiperparámetros declarados, y los puntos de control que esos registros permiten localizar. El Apéndice \ref{apendice:arquitectura_software} distingue los valores declarados de los usados y reúne el inventario en la Sección \ref{sec:apendice_reproduccion}.
+Para identificar las condiciones de cada experimento, el inventario se limita a las especificaciones y registros conservados: archivos de red y demanda, configuraciones de \acrshort{acr-sumo}, semillas, dominios y valores de hiperparámetros declarados, y los puntos de control que esos registros permiten localizar. En el caso de \acrshort{acr-happo} e \acrshort{acr-idqn}, los registros locales revisados documentan la preparación y el envío de los trabajos, pero no ensayos completados; esta delimitación describe la evidencia disponible y no equivale a afirmar que no se hayan ejecutado. El Apéndice \ref{apendice:arquitectura_software} distingue los valores declarados de los usados y reúne el inventario en la Sección \ref{sec:apendice_reproduccion}.
 
 \subsection{Entorno de cómputo y envío de trabajos}
 \label{subsec:infraestructura_hpc}
 
-Los registros disponibles documentan el envío de trabajos por lotes al clúster de cómputo de alto rendimiento Toko (UNCuyo) mediante \gls{slurm}. Los archivos de ejecución que se conservan están organizados por combinación experimental. La Sección \ref{sec:infraestructura_apendice} del Apéndice \ref{apendice:arquitectura_software} distingue los recursos solicitados de los que pueden acreditarse con registros de asignación y describe dónde se almacenaron los archivos.
+Los registros disponibles documentan el envío de trabajos por lotes al clúster de cómputo de alto rendimiento Toko (UNCuyo) mediante \gls{slurm}. Los archivos de ejecución que se conservan están organizados por combinación experimental. La Sección \ref{sec:infraestructura_apendice} del Apéndice \ref{apendice:arquitectura_software} distingue los recursos solicitados de los que constan en los registros de asignación y describe dónde se almacenaron los archivos.
 
 \subsection{Alcance y limitaciones}
 \label{subsec:alcance_limitaciones}
@@ -590,7 +588,7 @@ La búsqueda fija el mismo presupuesto de pasos para algoritmos que utilizan los
 
 En la red $3\times1$, \acrshort{acr-ippo} y \acrshort{acr-mappo} usan capas ocultas más anchas ($2\times256$ frente a $2\times128$ en \acrshort{acr-happo} e \acrshort{acr-idqn}). La comparación entre procedimientos completos sigue siendo posible, pero no aísla el efecto del algoritmo. Para comparar la desigualdad espacial entre algoritmos se usa una misma red ($n$ fijo), no redes con distinto número de agentes.
 
-En las versiones cotejadas de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el entorno trata el horizonte de 3.600\,s como cierre terminal (\texttt{terminated=True}), lo que corresponde a una tarea de horizonte finito. Cuando el tiempo restante forma parte de la tarea pero se omite de la observación $o_{i,t}$, esta no distingue situaciones iguales en lo demás con distinto tiempo disponible; por ello, los agentes enfrentan observabilidad parcial cerca del límite temporal \cite{pardo2018timelimits}.
+En las versiones documentadas de \acrshort{acr-ippo} y \acrshort{acr-mappo}, el entorno trata el horizonte de 3.600\,s como cierre terminal (\texttt{terminated=True}), lo que corresponde a una tarea de horizonte finito. Cuando el tiempo restante forma parte de la tarea pero se omite de la observación $o_{i,t}$, esta no distingue situaciones iguales en lo demás con distinto tiempo disponible; por ello, los agentes enfrentan observabilidad parcial cerca del límite temporal \cite{pardo2018timelimits}.
 
 \begingroup
 \clubpenalty=10000
